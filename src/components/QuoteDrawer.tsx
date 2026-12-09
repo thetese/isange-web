@@ -1,0 +1,228 @@
+"use client";
+
+import React, { useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ClipboardList,
+  MessageCircle,
+  Minus,
+  Plus,
+  Trash2,
+  X,
+} from "lucide-react";
+import { useQuoteCart } from "@/context/QuoteCartContext";
+import { buildWhatsAppUrl } from "@/lib/site-config";
+
+export function QuoteDrawer() {
+  const {
+    resolvedItems,
+    totalUnits,
+    isDrawerOpen,
+    closeDrawer,
+    updateQuantity,
+    removeItem,
+    clearCart,
+    buildCartWhatsAppMessage,
+  } = useQuoteCart();
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeDrawer();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isDrawerOpen, closeDrawer]);
+
+  if (!isDrawerOpen) {
+    return null;
+  }
+
+  const whatsappUrl = buildWhatsAppUrl(buildCartWhatsAppMessage());
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex justify-end print:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quote list drawer"
+    >
+      <button
+        type="button"
+        onClick={closeDrawer}
+        aria-label="Close quote list"
+        className="fixed inset-0 bg-ink/70 animate-fade-in cursor-pointer"
+      />
+
+      <div className="relative z-10 flex h-full w-full max-w-md flex-col border-l-4 border-brand bg-white shadow-2xl animate-slide-in-right">
+        <div className="flex items-center justify-between border-b border-white/10 bg-ink px-5 py-4 text-white">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center bg-brand text-white">
+              <ClipboardList className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-lg font-extrabold text-white">Your Quote List</h2>
+              <p className="font-mono text-[11px] text-white/60">
+                {resolvedItems.length} {resolvedItems.length === 1 ? "line item" : "line items"} •{" "}
+                {totalUnits} {totalUnits === 1 ? "unit" : "units"}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={closeDrawer}
+            aria-label="Close drawer"
+            className="flex h-9 w-9 items-center justify-center text-white/70 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-5 py-4">
+          {resolvedItems.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center py-12 text-center">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center bg-ink text-white border-b-4 border-brand">
+                <ClipboardList className="h-6 w-6" />
+              </div>
+              <h3 className="font-display text-xl font-extrabold text-ink">
+                Your quote list is empty
+              </h3>
+              <p className="mt-1.5 max-w-xs text-sm text-muted">
+                Add cement, steel, tools, or finishing supplies to build your schedule and request
+                an itemised RWF proforma.
+              </p>
+              <Link href="/catalog" onClick={closeDrawer} className="btn btn-primary mt-5">
+                Browse Catalog
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          ) : (
+            <ul className="divide-y-2 divide-line">
+              {resolvedItems.map((item) => (
+                <li key={item.product.id} className="py-4 first:pt-1">
+                  <div className="flex gap-3.5">
+                    <Link
+                      href={`/product/${item.product.slug}`}
+                      onClick={closeDrawer}
+                      className="relative h-16 w-20 shrink-0 overflow-hidden border-2 border-line bg-concrete"
+                    >
+                      <Image
+                        src={item.product.image}
+                        alt={item.product.name}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    </Link>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          href={`/product/${item.product.slug}`}
+                          onClick={closeDrawer}
+                          className="font-display text-base font-bold uppercase leading-snug text-ink hover:underline decoration-brand decoration-2 underline-offset-4 line-clamp-2"
+                        >
+                          {item.product.name}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item.product.id)}
+                          aria-label={`Remove ${item.product.name}`}
+                          className="shrink-0 p-1 text-muted hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+                        <span className="font-mono">{item.product.sku}</span>
+                        <span>•</span>
+                        <span>per {item.product.unit}</span>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-between">
+                        <div className="inline-flex h-10 border-2 border-line bg-concrete">
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                            aria-label="Decrease quantity"
+                            className="flex w-10 items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors cursor-pointer"
+                          >
+                            <Minus className="h-3.5 w-3.5" />
+                          </button>
+                          <span className="flex min-w-[2.25rem] items-center justify-center font-mono text-xs font-bold text-ink">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                            aria-label="Increase quantity"
+                            className="flex w-10 items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors cursor-pointer"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+
+                        <span className="font-mono text-xs font-semibold text-muted">
+                          {item.quantity} × {item.product.unit}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {resolvedItems.length > 0 ? (
+          <div className="space-y-3.5 border-t-2 border-line bg-concrete px-5 py-4">
+            <div className="space-y-1 text-sm">
+              <p className="font-mono text-xs font-bold text-ink">
+                {resolvedItems.length} {resolvedItems.length === 1 ? "line item" : "line items"} ·{" "}
+                {totalUnits} {totalUnits === 1 ? "unit" : "units"}
+              </p>
+              <p className="text-xs text-muted">Itemised RWF pricing is sent on your proforma.</p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <Link href="/quote" onClick={closeDrawer} className="btn btn-primary w-full">
+                Complete Official Quote Request
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp w-full"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Send List on WhatsApp
+              </a>
+            </div>
+
+            <div className="flex items-center justify-between pt-0.5">
+              <button
+                type="button"
+                onClick={clearCart}
+                className="text-xs font-medium text-muted hover:text-red-600 transition-colors cursor-pointer"
+              >
+                Clear Quote List
+              </button>
+              <span className="text-[11px] text-muted">Excl. site delivery fee</span>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}

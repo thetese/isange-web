@@ -1,0 +1,754 @@
+export type CategorySlug =
+  | "building-materials"
+  | "power-hand-tools"
+  | "plumbing-sanitary"
+  | "electrical-lighting"
+  | "paints-finishes"
+  | "steel-fasteners";
+
+export interface Category {
+  slug: CategorySlug;
+  title: string;
+  shortLabel: string;
+  tradeNames: {
+    fr: string;
+    rw: string;
+  };
+  description: string;
+  highlights: string[];
+  image: string;
+}
+
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
+export type StockStatus = "In Stock" | "Low Stock" | "Bulk Order";
+
+export interface Product {
+  id: string;
+  slug: string;
+  sku: string;
+  name: string;
+  brand: string;
+  category: CategorySlug;
+  priceRwf: number;
+  unit: string;
+  bulkMinQty: number;
+  bulkDiscountPercent: number;
+  stockStatus: StockStatus;
+  featured: boolean;
+  image: string;
+  shortDescription: string;
+  specs: ProductSpec[];
+}
+
+export const CATEGORIES: Category[] = [
+  {
+    slug: "building-materials",
+    title: "Building Materials",
+    shortLabel: "Building",
+    tradeNames: {
+      fr: "Ciment, fer à béton & étanchéité",
+      rw: "Sima, ferabeto n'ibikoresho by'ubwubatsi",
+    },
+    description:
+      "Structural Portland cement, deformed rebar, waterproofing membranes, and masonry supplies stocked for continuous site pours.",
+    highlights: ["32.5R & 42.5N Cement", "BS4449 Deformed Rebar", "Waterproofing"],
+    image: "/images/cat-steel-fasteners.jpg",
+  },
+  {
+    slug: "power-hand-tools",
+    title: "Power & Hand Tools",
+    shortLabel: "Tools",
+    tradeNames: {
+      fr: "Outillage électrique & à main",
+      rw: "Ibikoresho by'amashanyarazi n'iby'intoki",
+    },
+    description:
+      "Jobsite-tested rotary hammers, angle grinders, laser levels, and precision hand tools built for contractors and fabricators.",
+    highlights: ["Brushless Cordless", "Angle Grinders", "Laser & Hand Tools"],
+    image: "/images/cat-tools.jpg",
+  },
+  {
+    slug: "plumbing-sanitary",
+    title: "Plumbing & Sanitary",
+    shortLabel: "Plumbing",
+    tradeNames: {
+      fr: "Plomberie & sanitaires",
+      rw: "Amatiyo n'ibikoresho by'amazi",
+    },
+    description:
+      "PN20 PPR pressure piping, brass isolation valves, drainage PVC, and modern sanitary fixtures for residential and commercial builds.",
+    highlights: ["PN20 PPR Pipes", "Brass Gate Valves", "Chrome Mixers"],
+    image: "/images/cat-plumbing.jpg",
+  },
+  {
+    slug: "electrical-lighting",
+    title: "Electrical & Lighting",
+    shortLabel: "Electrical",
+    tradeNames: {
+      fr: "Électricité & éclairage",
+      rw: "Insinga z'amashanyarazi n'amatara",
+    },
+    description:
+      "Pure copper twin-and-earth cables, armored mains feeders, MCB distribution boards, and high-lumen industrial LED floodlights.",
+    highlights: ["Copper Cables", "DIN Distribution Boards", "IP66 Floodlights"],
+    image: "/images/cat-electrical.jpg",
+  },
+  {
+    slug: "paints-finishes",
+    title: "Paints & Finishes",
+    shortLabel: "Paints",
+    tradeNames: {
+      fr: "Peintures & finitions",
+      rw: "Amarangi n'ibikoresho byo gusiga",
+    },
+    description:
+      "Weather-resistant exterior emulsions, washable interior silks, anti-rust metal primers, polyurethane varnishes, and pro rollers.",
+    highlights: ["Weatherguard Exterior", "Red Oxide Primer", "Varnish & Rollers"],
+    image: "/images/prod-paint-roller.jpg",
+  },
+  {
+    slug: "steel-fasteners",
+    title: "Steel, Roofing & Fasteners",
+    shortLabel: "Steel & Bolts",
+    tradeNames: {
+      fr: "Acier, tôles de toiture & fixations",
+      rw: "Ibyuma, amabati n'imisumari",
+    },
+    description:
+      "Galvanized box-profile roofing sheets, square hollow sections, expansion anchor bolts, and certified PPE safety gear.",
+    highlights: ["28-Gauge Roofing", "SHS Steel Tubes", "Anchors & PPE"],
+    image: "/images/prod-shs-tube.jpg",
+  },
+];
+
+export const PRODUCTS: Product[] = [
+  // Building Materials (4)
+  {
+    id: "prod-bm-01",
+    slug: "cimerwa-portland-cement-32-5r-50kg",
+    sku: "ISG-BM-101",
+    name: "Portland Pozzolana Cement 32.5R (50kg)",
+    brand: "Cimerwa",
+    category: "building-materials",
+    priceRwf: 11800,
+    unit: "50kg bag",
+    bulkMinQty: 50,
+    bulkDiscountPercent: 5,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/prod-cement-32.jpg",
+    shortDescription:
+      "High-consistency general construction cement ideal for concrete slabs, plastering, bricklaying, and mortar.",
+    specs: [
+      { label: "Strength Class", value: "CEM II/B-P 32.5R" },
+      { label: "Bag Weight", value: "50 kg" },
+      { label: "Standard", value: "RS EAS 18-1" },
+      { label: "Recommended Use", value: "Slabs, Plaster, Masonry" },
+    ],
+  },
+  {
+    id: "prod-bm-02",
+    slug: "high-strength-structural-cement-42-5n-50kg",
+    sku: "ISG-BM-102",
+    name: "Structural Portland Cement 42.5N (50kg)",
+    brand: "Prime",
+    category: "building-materials",
+    priceRwf: 13200,
+    unit: "50kg bag",
+    bulkMinQty: 40,
+    bulkDiscountPercent: 6,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-cement-42.jpg",
+    shortDescription:
+      "Rapid-setting high-strength cement engineered for multi-story columns, beams, precast elements, and heavy foundations.",
+    specs: [
+      { label: "Strength Class", value: "CEM I 42.5N" },
+      { label: "Bag Weight", value: "50 kg" },
+      { label: "28-Day Compressive", value: "≥ 42.5 MPa" },
+      { label: "Recommended Use", value: "Columns, Beams, Precast" },
+    ],
+  },
+  {
+    id: "prod-bm-03",
+    slug: "deformed-steel-rebar-y12-12m",
+    sku: "ISG-BM-103",
+    name: "Deformed High-Tensile Steel Rebar Y12 (12m)",
+    brand: "SteelRwa",
+    category: "building-materials",
+    priceRwf: 14500,
+    unit: "12m bar",
+    bulkMinQty: 30,
+    bulkDiscountPercent: 7,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/cat-steel-fasteners.jpg",
+    shortDescription:
+      "Ribbed B500B reinforcing steel bar providing superior concrete bond strength for structural beams and ring beams.",
+    specs: [
+      { label: "Diameter", value: "12 mm (Y12)" },
+      { label: "Length", value: "12 meters" },
+      { label: "Yield Strength", value: "500 MPa (BS 4449)" },
+      { label: "Bar Weight", value: "~10.66 kg" },
+    ],
+  },
+  {
+    id: "prod-bm-04",
+    slug: "sika-waterproof-bitumen-membrane-10m",
+    sku: "ISG-BM-104",
+    name: "Torch-On Waterproofing Bitumen Membrane (4mm)",
+    brand: "Sika",
+    category: "building-materials",
+    priceRwf: 78000,
+    unit: "10m² roll",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 8,
+    stockStatus: "Bulk Order",
+    featured: false,
+    image: "/images/prod-bitumen-membrane.jpg",
+    shortDescription:
+      "APP-modified SBS bituminous waterproofing roll for flat concrete roofs, terraces, and basement retaining walls.",
+    specs: [
+      { label: "Thickness", value: "4.0 mm" },
+      { label: "Roll Coverage", value: "1 m × 10 m (10 m²)" },
+      { label: "Reinforcement", value: "Non-woven polyester" },
+      { label: "Application", value: "Torch-on roofing & foundations" },
+    ],
+  },
+
+  // Power & Hand Tools (4)
+  {
+    id: "prod-tl-01",
+    slug: "bosch-18v-brushless-hammer-drill-kit",
+    sku: "ISG-TL-201",
+    name: "18V Brushless Cordless Hammer Drill Kit (2× 4.0Ah)",
+    brand: "Bosch Pro",
+    category: "power-hand-tools",
+    priceRwf: 245000,
+    unit: "kit",
+    bulkMinQty: 4,
+    bulkDiscountPercent: 8,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/prod-hammer-drill.jpg",
+    shortDescription:
+      "Heavy-duty 65Nm brushless hammer drill driver with two lithium-ion batteries, fast charger, and L-BOXX carrying case.",
+    specs: [
+      { label: "Max Torque", value: "65 Nm (Hard)" },
+      { label: "Chuck Capacity", value: "13 mm Metal Keyless" },
+      { label: "Batteries Included", value: "2 × 18V 4.0Ah Li-Ion" },
+      { label: "Warranty", value: "12 Months Manufacturer" },
+    ],
+  },
+  {
+    id: "prod-tl-02",
+    slug: "makita-230mm-heavy-duty-angle-grinder",
+    sku: "ISG-TL-202",
+    name: "2200W Heavy-Duty Angle Grinder 230mm (9-Inch)",
+    brand: "Makita",
+    category: "power-hand-tools",
+    priceRwf: 185000,
+    unit: "unit",
+    bulkMinQty: 5,
+    bulkDiscountPercent: 6,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-grinder.jpg",
+    shortDescription:
+      "High-power 2200W grinder engineered for cutting steel sections, paving slabs, and heavy masonry on site.",
+    specs: [
+      { label: "Input Power", value: "2,200 W (220-240V)" },
+      { label: "Disc Diameter", value: "230 mm (9 inch)" },
+      { label: "No-Load Speed", value: "6,600 RPM" },
+      { label: "Safety Feature", value: "Anti-restart & soft start" },
+    ],
+  },
+  {
+    id: "prod-tl-03",
+    slug: "total-industrial-1200mm-magnetic-spirit-level",
+    sku: "ISG-TL-203",
+    name: "Industrial Box-Beam Magnetic Spirit Level 1200mm",
+    brand: "Total Tools",
+    category: "power-hand-tools",
+    priceRwf: 34000,
+    unit: "unit",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 10,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-spirit-level.jpg",
+    shortDescription:
+      "Reinforced die-cast aluminum level with shockproof end caps, rare-earth magnets, and 0.5mm/m precision vials.",
+    specs: [
+      { label: "Length", value: "1,200 mm (48 inch)" },
+      { label: "Accuracy", value: "0.5 mm/m" },
+      { label: "Frame Material", value: "1.8 mm Anodized Aluminum" },
+      { label: "Vials", value: "3 (Horizontal, Vertical, 45°)" },
+    ],
+  },
+  {
+    id: "prod-tl-04",
+    slug: "stanley-24pc-chrome-vanadium-socket-wrench-set",
+    sku: "ISG-TL-204",
+    name: "24-Piece 1/2\" Drive Chrome Vanadium Socket Set",
+    brand: "Stanley",
+    category: "power-hand-tools",
+    priceRwf: 92000,
+    unit: "set",
+    bulkMinQty: 5,
+    bulkDiscountPercent: 8,
+    stockStatus: "Low Stock",
+    featured: false,
+    image: "/images/prod-socket-set.jpg",
+    shortDescription:
+      "72-tooth quick-release ratchet with metric sockets 10mm–32mm, extension bars, and universal joint in steel case.",
+    specs: [
+      { label: "Drive Size", value: "1/2 inch Square" },
+      { label: "Socket Range", value: "10 mm – 32 mm (Metric)" },
+      { label: "Steel Grade", value: "Cr-V Matte Chrome" },
+      { label: "Pieces", value: "24 Pieces + Metal Case" },
+    ],
+  },
+
+  // Plumbing & Sanitary (4)
+  {
+    id: "prod-pl-01",
+    slug: "ppr-pn20-pressure-pipe-25mm-4m",
+    sku: "ISG-PL-301",
+    name: "Green PPR Hot & Cold Pressure Pipe Ø25mm (4m)",
+    brand: "Aquatherm",
+    category: "plumbing-sanitary",
+    priceRwf: 6800,
+    unit: "4m pipe",
+    bulkMinQty: 30,
+    bulkDiscountPercent: 10,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/cat-plumbing.jpg",
+    shortDescription:
+      "Virgin polypropylene random copolymer pipe rated PN20 for potable hot and cold water supply risers and distribution.",
+    specs: [
+      { label: "Outer Diameter", value: "25 mm (3/4\" equiv.)" },
+      { label: "Length", value: "4 meters" },
+      { label: "Pressure Rating", value: "PN20 (20 bar at 20°C)" },
+      { label: "Max Temp", value: "95°C Continuous" },
+    ],
+  },
+  {
+    id: "prod-pl-02",
+    slug: "peglar-heavy-brass-gate-valve-1-inch",
+    sku: "ISG-PL-302",
+    name: "Heavy Forged Brass Gate Valve 1\" BSP",
+    brand: "Pegler",
+    category: "plumbing-sanitary",
+    priceRwf: 18500,
+    unit: "unit",
+    bulkMinQty: 15,
+    bulkDiscountPercent: 10,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-gate-valve.jpg",
+    shortDescription:
+      "Full-bore forged brass isolation gate valve with non-rising stem and red cast-iron wheel handle for main water lines.",
+    specs: [
+      { label: "Thread Size", value: "1 inch BSP Female" },
+      { label: "Body Material", value: "Forged Brass CW617N" },
+      { label: "Pressure Rating", value: "PN16" },
+      { label: "Handle", value: "Epoxy-coated Wheel" },
+    ],
+  },
+  {
+    id: "prod-pl-03",
+    slug: "upvc-drainage-waste-pipe-110mm-6m",
+    sku: "ISG-PL-303",
+    name: "Heavy-Wall uPVC Soil & Drainage Pipe 110mm (6m)",
+    brand: "RwaPipe",
+    category: "plumbing-sanitary",
+    priceRwf: 24500,
+    unit: "6m pipe",
+    bulkMinQty: 20,
+    bulkDiscountPercent: 8,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-upvc-pipe.jpg",
+    shortDescription:
+      "Ring-seal socketed 110mm uPVC underground and vertical stack drainage pipe engineered for long-term corrosion resistance.",
+    specs: [
+      { label: "Nominal Diameter", value: "110 mm" },
+      { label: "Length", value: "6 meters" },
+      { label: "Wall Thickness", value: "3.2 mm (SN4)" },
+      { label: "Joint Type", value: "Rubber Ring Push-Fit" },
+    ],
+  },
+  {
+    id: "prod-pl-04",
+    slug: "grohe-brushed-chrome-basin-mixer-tap",
+    sku: "ISG-PL-304",
+    name: "Single-Lever Brushed Chrome Basin Mixer Tap",
+    brand: "Grohe",
+    category: "plumbing-sanitary",
+    priceRwf: 69000,
+    unit: "unit",
+    bulkMinQty: 6,
+    bulkDiscountPercent: 12,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-basin-tap.jpg",
+    shortDescription:
+      "Solid brass-core architectural bathroom mixer with ceramic disc cartridge, aerator, and braided stainless supply hoses.",
+    specs: [
+      { label: "Cartridge", value: "35 mm Ceramic Disc" },
+      { label: "Finish", value: "Brushed Chrome" },
+      { label: "Connections", value: "2 × 1/2\" Braided Flex" },
+      { label: "Flow Rate", value: "5.7 L/min Eco Aerator" },
+    ],
+  },
+
+  // Electrical & Lighting (4)
+  {
+    id: "prod-el-01",
+    slug: "pure-copper-twin-earth-cable-2-5mm-100m",
+    sku: "ISG-EL-401",
+    name: "Pure Copper Twin & Earth Cable 2.5mm² (100m)",
+    brand: "EastAfrica Cable",
+    category: "electrical-lighting",
+    priceRwf: 112000,
+    unit: "100m coil",
+    bulkMinQty: 5,
+    bulkDiscountPercent: 6,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/prod-copper-cable.jpg",
+    shortDescription:
+      "100% annealed electrolytic copper PVC-insulated socket ring main cable compliant with IEC and BS 6004 standards.",
+    specs: [
+      { label: "Conductor Area", value: "2 × 2.5 mm² + 1.5 mm² CPC" },
+      { label: "Coil Length", value: "100 meters" },
+      { label: "Voltage Rating", value: "300 / 500 V" },
+      { label: "Core Material", value: "99.9% Pure Copper" },
+    ],
+  },
+  {
+    id: "prod-el-02",
+    slug: "schneider-12-way-mcb-distribution-board",
+    sku: "ISG-EL-402",
+    name: "12-Way Flush Steel MCB Distribution Board + Isolator",
+    brand: "Schneider",
+    category: "electrical-lighting",
+    priceRwf: 64000,
+    unit: "unit",
+    bulkMinQty: 6,
+    bulkDiscountPercent: 8,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-mcb-board.jpg",
+    shortDescription:
+      "Powder-coated steel consumer unit pre-fitted with 100A main isolator, neutral/earth terminal bars, and DIN rail.",
+    specs: [
+      { label: "Ways / Modules", value: "12-Way Single Phase" },
+      { label: "Main Incomer", value: "100A DP Isolator Included" },
+      { label: "Enclosure Rating", value: "IP40 Powder-Coated Steel" },
+      { label: "Mounting", value: "Flush / Recessed Wall" },
+    ],
+  },
+  {
+    id: "prod-el-03",
+    slug: "philips-100w-ip66-industrial-led-floodlight",
+    sku: "ISG-EL-403",
+    name: "100W Industrial IP66 LED Site & Compound Floodlight",
+    brand: "Philips",
+    category: "electrical-lighting",
+    priceRwf: 48000,
+    unit: "unit",
+    bulkMinQty: 8,
+    bulkDiscountPercent: 10,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/prod-led-floodlight.jpg",
+    shortDescription:
+      "Die-cast aluminum 13,000-lumen daylight floodlight with surge protection for construction yards, warehouses, and perimeters.",
+    specs: [
+      { label: "Power / Output", value: "100 W / 13,000 lm" },
+      { label: "Color Temp", value: "6500K Cool Daylight" },
+      { label: "Ingress Rating", value: "IP66 Weatherproof" },
+      { label: "Surge Protection", value: "4 kV Integrated" },
+    ],
+  },
+  {
+    id: "prod-el-04",
+    slug: "legrand-matte-slate-2gang-switch-socket-bundle",
+    sku: "ISG-EL-404",
+    name: "13A Switched Double Socket + USB-C (Matte Slate)",
+    brand: "Legrand",
+    category: "electrical-lighting",
+    priceRwf: 16500,
+    unit: "unit",
+    bulkMinQty: 20,
+    bulkDiscountPercent: 12,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-wall-socket.jpg",
+    shortDescription:
+      "Architectural brushed slate double wall socket with integrated 20W USB-C fast charging port and child-safe shutters.",
+    specs: [
+      { label: "Rating", value: "13A 250V AC (BS 1363)" },
+      { label: "USB Output", value: "5V/3A, 9V/2.22A (20W PD)" },
+      { label: "Plate Finish", value: "Matte Charcoal Polycarbonate" },
+      { label: "Back Box Depth", value: "35 mm Minimum" },
+    ],
+  },
+
+  // Paints & Finishes (4)
+  {
+    id: "prod-pt-01",
+    slug: "ameki-weatherguard-exterior-emulsion-20l",
+    sku: "ISG-PT-501",
+    name: "Weatherguard UV-Shield Exterior Emulsion (20L)",
+    brand: "Ameki",
+    category: "paints-finishes",
+    priceRwf: 68000,
+    unit: "20L bucket",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 8,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/prod-paint-exterior.jpg",
+    shortDescription:
+      "High-opacity tropical exterior acrylic paint formulated to resist Kigali UV sun, heavy rain, and fungal growth.",
+    specs: [
+      { label: "Container Size", value: "20 Liters" },
+      { label: "Coverage", value: "10–12 m² per Liter / Coat" },
+      { label: "Finish", value: "Low-Sheen Smooth Matte" },
+      { label: "Touch Dry", value: "30 Minutes (Recoat 3 hrs)" },
+    ],
+  },
+  {
+    id: "prod-pt-02",
+    slug: "crown-washable-interior-silk-vinyl-20l",
+    sku: "ISG-PT-502",
+    name: "Washable Interior Silk Vinyl Emulsion (20L)",
+    brand: "Crown",
+    category: "paints-finishes",
+    priceRwf: 74500,
+    unit: "20L bucket",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 8,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/cat-paint.jpg",
+    shortDescription:
+      "Low-VOC wipeable interior silk finish ideal for living rooms, corridors, offices, schools, and hospitality interiors.",
+    specs: [
+      { label: "Container Size", value: "20 Liters" },
+      { label: "Washability", value: "Class 1 Scrub Resistant" },
+      { label: "Finish", value: "Mid-Sheen Architectural Silk" },
+      { label: "Base", value: "Water-Based Low Odor" },
+    ],
+  },
+  {
+    id: "prod-pt-03",
+    slug: "plascon-anti-corrosive-red-oxide-primer-5l",
+    sku: "ISG-PT-503",
+    name: "Anti-Corrosive Red Oxide Steel Primer (5L)",
+    brand: "Plascon",
+    category: "paints-finishes",
+    priceRwf: 26500,
+    unit: "5L tin",
+    bulkMinQty: 12,
+    bulkDiscountPercent: 10,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-red-oxide-primer.jpg",
+    shortDescription:
+      "Fast-drying alkyd zinc-phosphate rust-inhibiting primer for gates, roof trusses, window grills, and structural steel.",
+    specs: [
+      { label: "Container Size", value: "5 Liters" },
+      { label: "Theoretical Spread", value: "9–11 m²/L" },
+      { label: "Thinner", value: "Mineral Turpentine" },
+      { label: "Application", value: "Brush, Roller, Airless Spray" },
+    ],
+  },
+  {
+    id: "prod-pt-04",
+    slug: "pro-microfiber-roller-brush-finishing-kit",
+    sku: "ISG-PT-504",
+    name: "Pro Contractor 9\" Microfiber Roller & Brush Set (6-Pc)",
+    brand: "Ingco Pro",
+    category: "paints-finishes",
+    priceRwf: 22000,
+    unit: "set",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 12,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-paint-roller.jpg",
+    shortDescription:
+      "Lint-free 12mm nap rollers, heavy-duty steel frame, paint tray, and angled cutting-in brush for crisp wall finishes.",
+    specs: [
+      { label: "Roller Width", value: "230 mm (9 inch)" },
+      { label: "Nap Depth", value: "12 mm High-Density Microfiber" },
+      { label: "Includes", value: "2 Sleeves, Frame, Tray, 2 Brushes" },
+      { label: "Extension Fit", value: "Standard Threaded Pole" },
+    ],
+  },
+
+  // Steel, Roofing & Fasteners (4)
+  {
+    id: "prod-sf-01",
+    slug: "galvanized-box-profile-roofing-sheet-28g-3m",
+    sku: "ISG-SF-601",
+    name: "Pre-Painted Box-Profile Roofing Sheet 28G (3.0m)",
+    brand: "Safintra",
+    category: "steel-fasteners",
+    priceRwf: 23500,
+    unit: "3m sheet",
+    bulkMinQty: 25,
+    bulkDiscountPercent: 6,
+    stockStatus: "In Stock",
+    featured: true,
+    image: "/images/prod-roof-sheets.jpg",
+    shortDescription:
+      "AZ150 aluminium-zinc coated charcoal box-profile roofing sheet offering long-life corrosion resistance and clean ribs.",
+    specs: [
+      { label: "Gauge / Thickness", value: "28 Gauge (0.40 mm TCT)" },
+      { label: "Sheet Dimensions", value: "3.0 m × 0.87 m Cover" },
+      { label: "Coating", value: "AZ150 Aluzinc + Matte Charcoal" },
+      { label: "Profile", value: "IT4 Box Rib" },
+    ],
+  },
+  {
+    id: "prod-sf-02",
+    slug: "square-hollow-section-steel-tube-40x40x2mm-6m",
+    sku: "ISG-SF-602",
+    name: "Square Hollow Section Steel Tube 40×40×2.0mm (6m)",
+    brand: "SteelRwa",
+    category: "steel-fasteners",
+    priceRwf: 29800,
+    unit: "6m length",
+    bulkMinQty: 20,
+    bulkDiscountPercent: 7,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-shs-tube.jpg",
+    shortDescription:
+      "Cold-formed structural mild steel square tube for perimeter gates, roof purlins, shelving frames, and fabrication.",
+    specs: [
+      { label: "Section Size", value: "40 × 40 mm" },
+      { label: "Wall Thickness", value: "2.0 mm" },
+      { label: "Length", value: "6 meters" },
+      { label: "Steel Grade", value: "S235JR Mild Steel" },
+    ],
+  },
+  {
+    id: "prod-sf-03",
+    slug: "m12x100-heavy-duty-sleeve-anchor-bolts-box-25",
+    sku: "ISG-SF-603",
+    name: "M12×100mm Zinc-Plated Concrete Anchor Bolts (Box of 25)",
+    brand: "Fischer",
+    category: "steel-fasteners",
+    priceRwf: 28000,
+    unit: "box of 25",
+    bulkMinQty: 8,
+    bulkDiscountPercent: 10,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-screws.jpg",
+    shortDescription:
+      "High-load expansion sleeve anchors for securing steel baseplates, machinery, handrails, and structural brackets into concrete.",
+    specs: [
+      { label: "Anchor Size", value: "M12 × 100 mm" },
+      { label: "Drill Bit Needed", value: "12 mm SDS-Plus" },
+      { label: "Pack Quantity", value: "25 Anchors" },
+      { label: "Finish", value: "Yellow Zinc Passivated" },
+    ],
+  },
+  {
+    id: "prod-sf-04",
+    slug: "contractor-ppe-safety-kit-helmet-vest-gloves",
+    sku: "ISG-SF-604",
+    name: "EN397 Site Safety Kit (Helmet, Hi-Vis Vest & Gloves)",
+    brand: "Delta Plus",
+    category: "steel-fasteners",
+    priceRwf: 19500,
+    unit: "kit",
+    bulkMinQty: 15,
+    bulkDiscountPercent: 12,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/prod-ppe-kit.jpg",
+    shortDescription:
+      "Complete site compliance bundle with ratchet-adjust ABS hard hat, reflective contractor vest, and cut-resistant grip gloves.",
+    specs: [
+      { label: "Helmet Standard", value: "EN 397 ABS Shell" },
+      { label: "Vest Class", value: "EN ISO 20471 Class 2" },
+      { label: "Gloves", value: "Nitrile-Coated Cut Level 3" },
+      { label: "Color", value: "Safety Yellow / High-Vis" },
+    ],
+  },
+];
+
+const CATEGORY_MAP = new Map<CategorySlug, Category>(
+  CATEGORIES.map((category) => [category.slug, category]),
+);
+
+const PRODUCT_BY_SLUG = new Map<string, Product>(
+  PRODUCTS.map((product) => [product.slug, product]),
+);
+
+export const PRODUCT_BY_ID = new Map<string, Product>(
+  PRODUCTS.map((product) => [product.id, product]),
+);
+
+export function getCategoryBySlug(slug: CategorySlug): Category | undefined {
+  return CATEGORY_MAP.get(slug);
+}
+
+export function getCategoryIndex(slug: CategorySlug): number {
+  return CATEGORIES.findIndex((category) => category.slug === slug);
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCT_BY_SLUG.get(slug);
+}
+
+export function getProductsByCategory(slug: CategorySlug): Product[] {
+  return PRODUCTS.filter((product) => product.category === slug);
+}
+
+export function getFeaturedProducts(): Product[] {
+  return PRODUCTS.filter((product) => product.featured);
+}
+
+export interface LinePricing {
+  unitPrice: number;
+  discountPercent: number;
+  effectiveUnitPrice: number;
+  lineSubtotal: number;
+  lineSavings: number;
+  lineTotal: number;
+  bulkApplied: boolean;
+}
+
+export function calculateLinePricing(product: Product, quantity: number): LinePricing {
+  const safeQty = Math.max(1, Math.floor(quantity));
+  const bulkApplied = safeQty >= product.bulkMinQty && product.bulkDiscountPercent > 0;
+  const discountPercent = bulkApplied ? product.bulkDiscountPercent : 0;
+  const effectiveUnitPrice = Math.round(product.priceRwf * (1 - discountPercent / 100));
+  const lineSubtotal = product.priceRwf * safeQty;
+  const lineTotal = effectiveUnitPrice * safeQty;
+  const lineSavings = lineSubtotal - lineTotal;
+
+  return {
+    unitPrice: product.priceRwf,
+    discountPercent,
+    effectiveUnitPrice,
+    lineSubtotal,
+    lineSavings,
+    lineTotal,
+    bulkApplied,
+  };
+}
