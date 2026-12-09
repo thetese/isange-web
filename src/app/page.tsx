@@ -45,14 +45,14 @@ const APPLICATIONS: Array<{
     num: "01",
     title: "Foundations & structure",
     tagline: "Pour the base.",
-    image: "/images/prod-rebar.jpg",
+    image: "/images/prod-cement-42.jpg",
     categories: ["building-materials"],
   },
   {
     num: "02",
     title: "Roofing & steelwork",
     tagline: "Close the roof.",
-    image: "/images/prod-roof-steel.jpg",
+    image: "/images/yard-u-channels.webp",
     categories: ["steel-fasteners"],
   },
   {
@@ -509,8 +509,8 @@ export default function HomePage() {
 
           <div className="relative min-h-[260px] border-t-4 border-ink lg:col-span-5 lg:border-t-0 lg:border-l-4">
             <Image
-              src="/images/cat-plumbing.jpg"
-              alt="PPR pipes, brass valves, and architectural hardware fittings"
+              src="/images/yard-rhs-tubes.webp"
+              alt="Stacked structural hollow steel sections at Isange Hardware yard"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover"

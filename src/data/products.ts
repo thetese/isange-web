@@ -56,7 +56,7 @@ export const CATEGORIES: Category[] = [
     description:
       "Structural Portland cement, deformed rebar, waterproofing membranes, and masonry supplies stocked for continuous site pours.",
     highlights: ["32.5R & 42.5N Cement", "BS4449 Deformed Rebar", "Waterproofing"],
-    image: "/images/cat-steel-fasteners.jpg",
+    image: "/images/yard-rebar-mesh.webp",
   },
   {
     slug: "power-hand-tools",
@@ -121,7 +121,7 @@ export const CATEGORIES: Category[] = [
     description:
       "Galvanized box-profile roofing sheets, square hollow sections, expansion anchor bolts, and certified PPE safety gear.",
     highlights: ["28-Gauge Roofing", "SHS Steel Tubes", "Anchors & PPE"],
-    image: "/images/prod-shs-tube.jpg",
+    image: "/images/yard-steel-beams.webp",
   },
 ];
 
@@ -633,7 +633,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 7,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-shs-tube.jpg",
+    image: "/images/yard-shs-tubes.webp",
     shortDescription:
       "Cold-formed structural mild steel square tube for perimeter gates, roof purlins, shelving frames, and fabrication.",
     specs: [
