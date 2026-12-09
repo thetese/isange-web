@@ -21,6 +21,7 @@ import {
   getCategoryBySlug,
   getFeaturedProducts,
   getProductsByCategory,
+  PRODUCTS,
 } from "@/data/products";
 import { HeroSearch } from "@/components/HeroSearch";
 import { MaterialCalculators } from "@/components/MaterialCalculators";
@@ -28,7 +29,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
 const TRUST_METRICS = [
-  { label: "Stocked hardware SKUs", value: "24 Core Lines" },
+  { label: "Stocked hardware SKUs", value: `${PRODUCTS.length} Core Lines` },
   { label: "Gisozi depot dispatch", value: "Same-Day Kigali" },
   { label: "Itemised quotes in < 2 hrs", value: "BOQ → Proforma" },
   { label: "Collection or nationwide delivery", value: "Yard or Site" },
@@ -347,7 +348,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link href="/catalog" className="btn btn-outline btn-sm self-start sm:self-auto">
-              Browse all 24 items
+              Browse all {PRODUCTS.length} items
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

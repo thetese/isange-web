@@ -19,6 +19,17 @@ const CONCRETE_MIXES: Record<
   "1:3:6": { label: "1:3:6 — C15 blinding & floors", c: 1, s: 3, a: 6 },
 };
 
+const CEMENT_OPTIONS = [
+  { slug: "cimerwa-portland-cement-32-5r-50kg", label: "CIMERWA SURECEM 32.5N (50kg)" },
+  { slug: "cimerwa-surebuild-42-5n-50kg", label: "CIMERWA SUREBUILD 42.5N (50kg)" },
+  { slug: "prime-rutare-32-5n-50kg", label: "Prime Rutare 32.5N (50kg)" },
+  { slug: "high-strength-structural-cement-42-5n-50kg", label: "Prime Ramba 42.5N (50kg)" },
+  { slug: "anjia-cem-ii-32-5n-50kg", label: "Anjia CEM II/B-M 32.5N (50kg)" },
+  { slug: "anjia-cem-ii-42-5n-50kg", label: "Anjia CEM II/A-M 42.5N (50kg)" },
+  { slug: "hima-multipurpose-32-5n-50kg", label: "Hima Multipurpose 32.5N (50kg)" },
+  { slug: "simba-cement-32-5r-50kg", label: "Simba Cement 32.5R (50kg)" },
+] as const;
+
 const REBAR_DIAMETERS = [8, 10, 12, 14, 16, 20, 25, 32] as const;
 const REBAR_LENGTHS = [12, 6, 4, 3] as const;
 
@@ -66,6 +77,7 @@ export function MaterialCalculators() {
   const [widthM, setWidthM] = useState("4");
   const [thicknessMm, setThicknessMm] = useState("150");
   const [mixKey, setMixKey] = useState<MixKey>("1:2:4");
+  const [cementSlug, setCementSlug] = useState<string>(CEMENT_OPTIONS[0].slug);
 
   // Rebar Weight state
   const [rebarDiameter, setRebarDiameter] = useState<number>(12);
@@ -93,6 +105,8 @@ export function MaterialCalculators() {
     : 0;
   const sandM3 = concreteValid ? dryVol * (mix.s / partSum) * 1.05 : 0;
   const aggregateM3 = concreteValid ? dryVol * (mix.a / partSum) * 1.05 : 0;
+  const selectedCement =
+    CEMENT_OPTIONS.find((option) => option.slug === cementSlug) ?? CEMENT_OPTIONS[0];
 
   // Derived Rebar values
   const rebarCount = Number(rebarBars) || 0;
@@ -240,6 +254,23 @@ export function MaterialCalculators() {
                     ))}
                   </select>
                 </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="calc-cement-brand" className="label">
+                    Preferred Cement Brand &amp; Grade
+                  </label>
+                  <select
+                    id="calc-cement-brand"
+                    value={cementSlug}
+                    onChange={(e) => setCementSlug(e.target.value)}
+                    className="input mt-1.5"
+                  >
+                    {CEMENT_OPTIONS.map((option) => (
+                      <option key={option.slug} value={option.slug}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
               <p className="mt-4 text-xs text-muted">
                 Includes 1.54× dry-volume factor and 5% site wastage (50 kg cement bag ≈ 0.0347 m³).
@@ -285,19 +316,17 @@ export function MaterialCalculators() {
                   <div className="mt-6 flex flex-col gap-2.5">
                     <button
                       type="button"
-                      onClick={() =>
-                        handleAddProduct("cimerwa-portland-cement-32-5r-50kg", cementBags)
-                      }
+                      onClick={() => handleAddProduct(selectedCement.slug, cementBags)}
                       className="btn btn-dark border-2 border-white/25 w-full"
                     >
                       <Plus className="h-4 w-4 text-brand-bright" />
-                      Add {cementBags} cement bags to Quote List
+                      Add {cementBags} × {selectedCement.label.split(" (")[0]} to Quote List
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         sendToQuote(
-                          `[Calculator] Concrete ${lenVal}×${widVal} m × ${thickVal} mm, mix ${mixKey} → ${wetVol.toFixed(2)} m³: ${cementBags} bags cement, ${sandM3.toFixed(2)} m³ sand, ${aggregateM3.toFixed(2)} m³ aggregate`,
+                          `[Calculator] Concrete ${lenVal}×${widVal} m × ${thickVal} mm, mix ${mixKey} → ${wetVol.toFixed(2)} m³: ${cementBags} bags ${selectedCement.label}, ${sandM3.toFixed(2)} m³ sand, ${aggregateM3.toFixed(2)} m³ aggregate`,
                         )
                       }
                       className="btn btn-primary w-full"
