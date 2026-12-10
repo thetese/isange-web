@@ -126,7 +126,7 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const PRODUCTS: Product[] = [
-  // Building Materials (12)
+  // Building Materials (16)
   {
     id: "prod-bm-01",
     slug: "cimerwa-portland-cement-32-5r-50kg",
@@ -189,7 +189,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-brick.jpg",
+    image: "/images/shop-cement-delivery-truck.webp",
     shortDescription:
       "Specially formulated masonry and rendering cement with high workability and water retention for smooth, crack-resistant plastering and brick joinery.",
     specs: [
@@ -335,7 +335,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-brick.jpg",
+    image: "/images/shop-cement-delivery-truck.webp",
     shortDescription:
       "Dedicated masonry and plastering cement designed for easy troweling, minimal rebound waste, and smooth interior/exterior wall finishes.",
     specs: [
@@ -383,7 +383,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 7,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/cat-steel-fasteners.jpg",
+    image: "/images/shop-rebar-bundles.webp",
     shortDescription:
       "Ribbed B500B reinforcing steel bar providing superior concrete bond strength for structural beams and ring beams.",
     specs: [
@@ -417,7 +417,97 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // Power & Hand Tools (4)
+  // --- Added from shop photos. TODO: confirm brand, unit, stock and specs, and enter priceRwf.
+  // priceRwf: 0 means "price not entered yet": the site already shows "Price on request",
+  // but quote totals exclude these lines until a real price is set. ---
+  {
+    id: "prod-bm-13",
+    slug: "jk-white-cement",
+    sku: "ISG-BM-113",
+    name: "JK White Cement (White Cement)",
+    brand: "JK White",
+    category: "building-materials",
+    priceRwf: 0,
+    unit: "bag",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-jk-white-cement.webp",
+    shortDescription:
+      "White cement for decorative finishes, tile joints, terrazzo and architectural precast work.",
+    specs: [
+      { label: "Type", value: "White Portland cement" },
+      { label: "Packaging", value: "Bagged" },
+      { label: "Recommended Use", value: "Decorative finishes, tile joints, terrazzo & precast" },
+    ],
+  },
+  {
+    id: "prod-bm-14",
+    slug: "vogel-kop-gypsum-joint-compound",
+    sku: "ISG-BM-114",
+    name: "Vogel Kop Gypsum Board Joint Compound",
+    brand: "Vogel Kop",
+    category: "building-materials",
+    priceRwf: 0,
+    unit: "bucket",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-vogel-kop-joint-compound.webp",
+    shortDescription:
+      "Joint compound for taping and finishing gypsum board seams and screw heads.",
+    specs: [
+      { label: "Product Type", value: "Gypsum board joint compound" },
+      { label: "Packaging", value: "Bucket" },
+      { label: "Recommended Use", value: "Seam taping & skim finishing" },
+    ],
+  },
+  {
+    id: "prod-bm-15",
+    slug: "film-faced-shuttering-plywood",
+    sku: "ISG-BM-115",
+    name: "Black Film-Faced Shuttering Plywood (Tiplex)",
+    brand: "Guohau",
+    category: "building-materials",
+    priceRwf: 0,
+    unit: "sheet",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-film-faced-plywood.webp",
+    shortDescription:
+      "Film-faced plywood for concrete formwork. The smooth black film gives a clean concrete finish and allows repeated reuse.",
+    specs: [
+      { label: "Face", value: "Black phenolic film" },
+      { label: "Recommended Use", value: "Slab, beam & column formwork" },
+    ],
+  },
+  {
+    id: "prod-bm-16",
+    slug: "gypsum-plasterboard-ceiling-partition",
+    sku: "ISG-BM-116",
+    name: "Gypsum Plasterboard (Ceiling & Partition)",
+    brand: "Assorted",
+    category: "building-materials",
+    priceRwf: 0,
+    unit: "board",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-gypsum-plasterboard.webp",
+    shortDescription:
+      "Paper-faced gypsum boards for suspended ceilings and drywall partitions, finished with joint compound.",
+    specs: [
+      { label: "Core", value: "Gypsum" },
+      { label: "Recommended Use", value: "Suspended ceilings & drywall partitions" },
+    ],
+  },
+
+  // Power & Hand Tools (6)
   {
     id: "prod-tl-01",
     slug: "bosch-18v-brushless-hammer-drill-kit",
@@ -511,7 +601,55 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // Plumbing & Sanitary (4)
+  // --- Added from shop photos. TODO: confirm brand, unit, stock and specs, and enter priceRwf.
+  // priceRwf: 0 means "price not entered yet": the site already shows "Price on request",
+  // but quote totals exclude these lines until a real price is set. ---
+  {
+    id: "prod-tl-05",
+    slug: "heavy-duty-steel-wheelbarrow",
+    sku: "ISG-TL-205",
+    name: "Heavy-Duty Steel Wheelbarrow",
+    brand: "Assorted",
+    category: "power-hand-tools",
+    priceRwf: 0,
+    unit: "unit",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-steel-wheelbarrows.webp",
+    shortDescription:
+      "Green painted steel-tray site wheelbarrow with a rubber-tyred wheel for hauling sand, aggregate, blocks and mortar.",
+    specs: [
+      { label: "Tray", value: "Painted steel" },
+      { label: "Colour", value: "Green" },
+      { label: "Recommended Use", value: "Sand, aggregate, blocks & mortar" },
+    ],
+  },
+  {
+    id: "prod-tl-06",
+    slug: "abrasive-cutting-grinding-discs",
+    sku: "ISG-TL-206",
+    name: "Abrasive Cutting & Grinding Discs (Assorted Sizes)",
+    brand: "Assorted",
+    category: "power-hand-tools",
+    priceRwf: 0,
+    unit: "piece",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-cutting-grinding-discs.webp",
+    shortDescription:
+      "Thin cutting discs and thicker grinding discs for angle grinders, stocked in several diameters for metal fabrication and site work.",
+    specs: [
+      { label: "Fits", value: "Angle grinders" },
+      { label: "Types", value: "Cutting & grinding" },
+      { label: "Sizes", value: "Assorted: tell us the diameter you need" },
+    ],
+  },
+
+  // Plumbing & Sanitary (6)
   {
     id: "prod-pl-01",
     slug: "ppr-pn20-pressure-pipe-25mm-4m",
@@ -548,7 +686,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 10,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-gate-valve.jpg",
+    image: "/images/shop-brass-gate-valve.webp",
     shortDescription:
       "Full-bore forged brass isolation gate valve with non-rising stem and red cast-iron wheel handle for main water lines.",
     specs: [
@@ -605,7 +743,55 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // Electrical & Lighting (4)
+  // --- Added from shop photos. TODO: confirm brand, unit, stock and specs, and enter priceRwf.
+  // priceRwf: 0 means "price not entered yet": the site already shows "Price on request",
+  // but quote totals exclude these lines until a real price is set. ---
+  {
+    id: "prod-pl-05",
+    slug: "green-ppr-fittings-assortment",
+    sku: "ISG-PL-305",
+    name: "Green PPR Fittings (Elbows, Tees, Unions & Valves)",
+    brand: "Assorted",
+    category: "plumbing-sanitary",
+    priceRwf: 0,
+    unit: "piece",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "Bulk Order",
+    featured: false,
+    image: "/images/shop-ppr-fittings.webp",
+    shortDescription:
+      "Green PPR pressure fittings including elbows, tees, couplers, threaded unions, pipe clips and stop valves, to match PPR hot and cold pipe.",
+    specs: [
+      { label: "Material", value: "PPR" },
+      { label: "Joining Method", value: "Heat fusion" },
+      { label: "Compatible With", value: "Green PPR pressure pipe" },
+    ],
+  },
+  {
+    id: "prod-pl-06",
+    slug: "brass-ball-valve-threaded",
+    sku: "ISG-PL-306",
+    name: "Brass Ball Valve (Threaded, Lever Handle)",
+    brand: "Assorted",
+    category: "plumbing-sanitary",
+    priceRwf: 0,
+    unit: "unit",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "Bulk Order",
+    featured: false,
+    image: "/images/shop-brass-ball-valve.webp",
+    shortDescription:
+      "Brass ball valve with female threaded ends and a lever handle, for isolating water lines.",
+    specs: [
+      { label: "Body", value: "Brass" },
+      { label: "Ends", value: "Female threaded" },
+      { label: "Handle", value: "Lever" },
+    ],
+  },
+
+  // Electrical & Lighting (5)
   {
     id: "prod-el-01",
     slug: "pure-copper-twin-earth-cable-2-5mm-100m",
@@ -696,6 +882,32 @@ export const PRODUCTS: Product[] = [
       { label: "USB Output", value: "5V/3A, 9V/2.22A (20W PD)" },
       { label: "Plate Finish", value: "Matte Charcoal Polycarbonate" },
       { label: "Back Box Depth", value: "35 mm Minimum" },
+    ],
+  },
+
+  // --- Added from shop photos. TODO: confirm brand, unit, stock and specs, and enter priceRwf.
+  // priceRwf: 0 means "price not entered yet": the site already shows "Price on request",
+  // but quote totals exclude these lines until a real price is set. ---
+  {
+    id: "prod-el-05",
+    slug: "pvc-insulated-electrical-wire-coils",
+    sku: "ISG-EL-405",
+    name: "PVC-Insulated Electrical Wire Coils (Colour-Coded)",
+    brand: "Assorted",
+    category: "electrical-lighting",
+    priceRwf: 0,
+    unit: "coil",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-electrical-wire-coils.webp",
+    shortDescription:
+      "Colour-coded PVC-insulated wire coils, including red, black, blue and green/yellow earth, for domestic and commercial wiring.",
+    specs: [
+      { label: "Insulation", value: "PVC" },
+      { label: "Colours", value: "Red, black, blue, green/yellow" },
+      { label: "Sold", value: "Per coil" },
     ],
   },
 
@@ -793,7 +1005,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // Steel, Roofing & Fasteners (4)
+  // Steel, Roofing & Fasteners (9)
   {
     id: "prod-sf-01",
     slug: "galvanized-box-profile-roofing-sheet-28g-3m",
@@ -876,7 +1088,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 12,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-ppe-kit.jpg",
+    image: "/images/shop-hard-hats.webp",
     shortDescription:
       "Complete site compliance bundle with ratchet-adjust ABS hard hat, reflective contractor vest, and cut-resistant grip gloves.",
     specs: [
@@ -884,6 +1096,119 @@ export const PRODUCTS: Product[] = [
       { label: "Vest Class", value: "EN ISO 20471 Class 2" },
       { label: "Gloves", value: "Nitrile-Coated Cut Level 3" },
       { label: "Color", value: "Safety Yellow / High-Vis" },
+    ],
+  },
+
+  // --- Added from shop photos. TODO: confirm brand, unit, stock and specs, and enter priceRwf.
+  // priceRwf: 0 means "price not entered yet": the site already shows "Price on request",
+  // but quote totals exclude these lines until a real price is set. ---
+  {
+    id: "prod-sf-05",
+    slug: "welded-wire-reinforcement-mesh-sheets",
+    sku: "ISG-SF-605",
+    name: "Welded Wire Reinforcement Mesh Sheets",
+    brand: "Assorted",
+    category: "steel-fasteners",
+    priceRwf: 0,
+    unit: "sheet",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-welded-mesh-sheets.webp",
+    shortDescription:
+      "Flat welded steel mesh sheets for reinforcing slabs, screeds, paving and floors.",
+    specs: [
+      { label: "Form", value: "Flat sheets" },
+      { label: "Recommended Use", value: "Slabs, screeds & floors" },
+    ],
+  },
+  {
+    id: "prod-sf-06",
+    slug: "pvc-coated-green-welded-wire-mesh-roll",
+    sku: "ISG-SF-606",
+    name: "PVC-Coated Green Welded Wire Mesh (Roll)",
+    brand: "Assorted",
+    category: "steel-fasteners",
+    priceRwf: 0,
+    unit: "roll",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "Bulk Order",
+    featured: false,
+    image: "/images/shop-pvc-coated-wire-mesh.webp",
+    shortDescription:
+      "Green PVC-coated welded wire mesh in rolls for fencing, gardens, enclosures and animal pens.",
+    specs: [
+      { label: "Coating", value: "Green PVC" },
+      { label: "Form", value: "Roll" },
+      { label: "Recommended Use", value: "Fencing & enclosures" },
+    ],
+  },
+  {
+    id: "prod-sf-07",
+    slug: "common-wire-nails",
+    sku: "ISG-SF-607",
+    name: "Common Wire Nails (Sold by Weight)",
+    brand: "Assorted",
+    category: "steel-fasteners",
+    priceRwf: 0,
+    unit: "kg",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-wire-nails.webp",
+    shortDescription:
+      "Steel wire nails for carpentry, formwork and general construction, sold loose by the kilogram.",
+    specs: [
+      { label: "Material", value: "Steel wire" },
+      { label: "Sold", value: "Loose, per kg" },
+      { label: "Recommended Use", value: "Carpentry & formwork" },
+    ],
+  },
+  {
+    id: "prod-sf-08",
+    slug: "leather-welding-gloves",
+    sku: "ISG-SF-608",
+    name: "Heavy-Duty Leather Welding Gloves (Long Cuff)",
+    brand: "Assorted",
+    category: "steel-fasteners",
+    priceRwf: 0,
+    unit: "pair",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "Bulk Order",
+    featured: false,
+    image: "/images/shop-leather-welding-gloves.webp",
+    shortDescription:
+      "Red split-leather long-cuff gloves for welding, grinding and heavy site handling.",
+    specs: [
+      { label: "Material", value: "Leather" },
+      { label: "Cuff", value: "Long" },
+      { label: "Colour", value: "Red" },
+    ],
+  },
+  {
+    id: "prod-sf-09",
+    slug: "safety-ear-muffs",
+    sku: "ISG-SF-609",
+    name: "Safety Ear Muffs (Hearing Protection)",
+    brand: "Assorted",
+    category: "steel-fasteners",
+    priceRwf: 0,
+    unit: "unit",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-safety-ear-muffs.webp",
+    shortDescription:
+      "Adjustable headband ear defenders for noisy work such as grinding, drilling and demolition.",
+    specs: [
+      { label: "Type", value: "Headband ear defenders" },
+      { label: "Colour", value: "Red & black" },
+      { label: "Recommended Use", value: "Grinding, drilling & demolition" },
     ],
   },
 ];
