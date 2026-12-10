@@ -32,9 +32,11 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
   return (
     <div className="space-y-4 print:hidden">
       {product.bulkDiscountPercent > 0 ? (
-        <div className="flex items-center justify-between gap-3 border-l-4 border-brand bg-brand/10 px-4 py-3 text-sm text-ink">
-          <div className="flex items-center gap-2.5">
-            <Tag className="h-4 w-4 shrink-0 text-brand" />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand/20 bg-brand/[0.04] px-4 py-3.5 text-sm text-ink">
+          <div className="flex items-start gap-2.5 sm:items-center">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+              <Tag className="h-4 w-4" />
+            </span>
             <span>
               <strong>Contractor volumes:</strong> ordering{" "}
               <strong>
@@ -46,24 +48,24 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           <button
             type="button"
             onClick={() => setQuantity(product.bulkMinQty)}
-            className="btn btn-dark btn-sm h-9 shrink-0 font-mono"
+            className="btn btn-dark btn-sm h-9 shrink-0 font-mono text-xs"
           >
             Set {product.bulkMinQty}
           </button>
         </div>
       ) : null}
 
-      <div className="card flex flex-wrap items-center justify-between gap-4 bg-concrete p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 shadow-soft">
         <div>
           <label htmlFor="detail-qty" className="label">
             Quantity ({product.unit})
           </label>
-          <div className="mt-1.5 inline-flex h-12 border-2 border-ink bg-white">
+          <div className="mt-2 inline-flex h-12 items-center rounded-full border border-line bg-concrete/60 p-1">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="Decrease quantity"
-              className="flex w-12 items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors cursor-pointer"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-white"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -74,24 +76,22 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
               max={9999}
               value={quantity}
               onChange={(e) => handleQtyChange(e.target.value)}
-              className="w-20 border-x-2 border-ink text-center font-mono text-base font-bold text-ink focus:outline-none"
+              className="w-20 bg-transparent text-center font-mono text-base font-bold tabular-nums text-ink focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(9999, q + 1))}
               aria-label="Increase quantity"
-              className="flex w-12 items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors cursor-pointer"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-white"
             >
               <Plus className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="text-right">
-          <span className="block font-display text-xs font-bold uppercase tracking-wide text-muted">
-            Pricing
-          </span>
-          <p className="mt-1 text-xs text-muted">Itemised on your RWF proforma</p>
+        <div className="text-left sm:text-right">
+          <span className="eyebrow text-muted">Proforma pricing</span>
+          <p className="mt-1 text-xs text-muted">Itemised in RWF with EBM VAT</p>
         </div>
       </div>
 
@@ -104,7 +104,7 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           }}
           className="btn btn-primary"
         >
-          Request a Quote
+          Request a quote
           <ArrowRight className="h-4 w-4" />
         </button>
 
@@ -117,7 +117,7 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           className="btn btn-dark"
         >
           <ShoppingBag className="h-4 w-4" />
-          Add to Quote List
+          Add to quote list
         </button>
 
         <a

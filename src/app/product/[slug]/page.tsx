@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, ChevronRight, ShieldCheck, Truck } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, ShieldCheck, Truck } from "lucide-react";
 import {
   CATEGORIES,
   getCategoryBySlug,
@@ -54,43 +54,58 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     .filter((item) => item.id !== product.id)
     .slice(0, 3);
 
+  const badgeStyle =
+    product.stockStatus === "In Stock"
+      ? "bg-white/95 text-emerald-800 ring-1 ring-ink/10"
+      : product.stockStatus === "Low Stock"
+        ? "bg-brand text-white shadow-hard-brand"
+        : "bg-ink/85 text-white ring-1 ring-white/15";
+
+  const dotClass =
+    product.stockStatus === "In Stock"
+      ? "bg-emerald-500"
+      : product.stockStatus === "Low Stock"
+        ? "bg-white"
+        : "bg-amber-400";
+
   return (
-    <div className="bg-white">
-      <div className="border-b-2 border-line bg-concrete print:hidden">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+    <div className="bg-paper">
+      {/* Breadcrumb Bar */}
+      <div className="border-b border-line bg-white/80 backdrop-blur print:hidden">
+        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs uppercase tracking-wide text-muted"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-muted"
           >
-            <Link href="/" className="hover:text-ink transition-colors">
+            <Link href="/" className="transition-colors hover:text-ink">
               Home
             </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/catalog" className="hover:text-ink transition-colors">
+            <ChevronRight className="h-3.5 w-3.5 text-muted/50" />
+            <Link href="/catalog" className="transition-colors hover:text-ink">
               Catalog
             </Link>
             {category ? (
               <>
-                <ChevronRight className="h-3.5 w-3.5" />
+                <ChevronRight className="h-3.5 w-3.5 text-muted/50" />
                 <Link
                   href={`/catalog?category=${category.slug}`}
-                  className="hover:text-ink transition-colors"
+                  className="transition-colors hover:text-ink"
                 >
                   {category.title}
                 </Link>
               </>
             ) : null}
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="max-w-[12rem] truncate font-semibold text-ink sm:max-w-xs">
+            <ChevronRight className="h-3.5 w-3.5 text-muted/50" />
+            <span className="max-w-[14rem] truncate font-semibold text-ink sm:max-w-sm">
               {product.name}
             </span>
           </nav>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {/* Print-only Spec Sheet Header */}
-        <div className="hidden print:flex items-center justify-between gap-4 border-b-2 border-ink pb-3 mb-6">
+        <div className="mb-6 hidden items-center justify-between gap-4 border-b border-ink pb-3 print:flex">
           <div>
             <p className="font-display text-2xl font-extrabold uppercase text-ink">
               ISANGE HARDWARE LTD — Product Spec Sheet
@@ -108,10 +123,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Product Gallery */}
-          <div className="lg:col-span-6">
-            <div className="relative aspect-square w-full overflow-hidden border-2 border-line bg-concrete sm:aspect-[4/3]">
+          <div className="lg:col-span-6 lg:sticky lg:top-24 lg:self-start">
+            <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] border border-line bg-white shadow-lift sm:aspect-[4/3]">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -121,87 +136,87 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 className="object-cover"
               />
               <span
-                className={`absolute left-0 top-0 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider ${
-                  product.stockStatus === "Low Stock"
-                    ? "bg-brand text-white"
-                    : "bg-ink text-white"
-                }`}
+                className={`absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider backdrop-blur-md ${badgeStyle}`}
               >
+                <span className={`h-2 w-2 rounded-full ${dotClass}`} />
                 {product.stockStatus}
               </span>
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 print:hidden">
-              <div className="card flex items-start gap-3 p-4">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-ink text-white border-b-4 border-brand">
-                  <Truck className="h-4 w-4" />
+              <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 shadow-soft">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                  <Truck className="h-4 w-4 text-brand-bright" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-ink">
+                  <p className="text-xs font-bold tracking-tight text-ink">
                     Same-Day Kigali Dispatch
                   </p>
-                  <p className="text-xs text-muted">Or Gisozi depot yard pickup</p>
+                  <p className="mt-0.5 text-xs text-muted">Or Gisozi depot yard pickup</p>
                 </div>
               </div>
-              <div className="card flex items-start gap-3 p-4">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-ink text-white border-b-4 border-brand">
-                  <ShieldCheck className="h-4 w-4" />
+              <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 shadow-soft">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                  <ShieldCheck className="h-4 w-4 text-brand-bright" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-ink">
+                  <p className="text-xs font-bold tracking-tight text-ink">
                     EBM &amp; Proforma Ready
                   </p>
-                  <p className="text-xs text-muted">Official VAT invoices issued</p>
+                  <p className="mt-0.5 text-xs text-muted">Official VAT invoices issued</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Right: Specs & Quote Actions */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="space-y-6 lg:col-span-6">
             <div>
               {category && categoryIndex >= 0 ? (
-                <p className="eyebrow text-muted mb-2">
-                  <span className="h-2.5 w-2.5 bg-brand" />
-                  {category.title} — {String(categoryIndex + 1).padStart(2, "0")} /{" "}
+                <p className="eyebrow mb-3 text-brand">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                  {category.title} · {String(categoryIndex + 1).padStart(2, "0")} /{" "}
                   {String(CATEGORIES.length).padStart(2, "0")}
                 </p>
               ) : null}
 
-              <div className="flex items-center gap-3 text-xs">
-                <span className="bg-brand px-2.5 py-1 font-mono font-bold uppercase tracking-wider text-white">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full bg-brand px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-white">
                   {product.brand}
                 </span>
-                <span className="font-mono text-muted">SKU: {product.sku}</span>
+                <span className="inline-flex items-center rounded-full border border-line bg-white px-3 py-1 font-mono text-xs text-muted">
+                  SKU: {product.sku}
+                </span>
               </div>
 
-              <h1 className="mt-3 font-display text-3xl font-extrabold leading-[0.95] text-ink sm:text-4xl">
+              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] text-ink font-wide sm:text-4xl lg:text-[2.6rem]">
                 {product.name}
               </h1>
 
               {category ? (
-                <div className="mt-3 border-l-4 border-brand bg-concrete px-4 py-3 text-sm space-y-1">
-                  <p>
-                    <span className="font-mono font-bold text-ink">FR:</span>{" "}
-                    <span className="text-ink/85">{category.tradeNames.fr}</span>
-                  </p>
-                  <p>
-                    <span className="font-mono font-bold text-ink">RW:</span>{" "}
-                    <span className="text-ink/85">{category.tradeNames.rw}</span>
-                  </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="chip">
+                    <span className="font-mono text-[10px] font-bold text-brand">FR</span>
+                    {category.tradeNames.fr}
+                  </span>
+                  <span className="chip">
+                    <span className="font-mono text-[10px] font-bold text-brand">RW</span>
+                    {category.tradeNames.rw}
+                  </span>
                 </div>
               ) : null}
 
-              <p className="mt-3 text-base leading-relaxed text-muted">
+              <p className="mt-4 text-base leading-relaxed text-muted">
                 {product.shortDescription}
               </p>
 
-              <div className="mt-5 border-y-2 border-ink py-4">
-                <p className="font-display text-3xl font-extrabold uppercase text-ink">
+              <div className="mt-6 rounded-2xl border border-line bg-white p-5 shadow-soft">
+                <p className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                   Price on request
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  Sold per {product.unit} · Itemised RWF proforma within 2 business hours
+                  Sold per <span className="font-semibold text-ink">{product.unit}</span> · Itemised
+                  RWF proforma returned within 2 business hours
                 </p>
               </div>
             </div>
@@ -209,17 +224,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <ProductDetailActions product={product} />
 
             {/* Technical Specifications Table */}
-            <div className="overflow-hidden border-2 border-ink bg-white">
-              <div className="bg-ink px-4 py-3 text-white">
-                <h2 className="font-display text-base font-bold tracking-wider">
-                  Technical Specifications
+            <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
+              <div className="flex items-center justify-between border-b border-line bg-ink px-5 py-4 text-white">
+                <h2 className="font-display text-base font-bold tracking-tight">
+                  Technical specifications
                 </h2>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                  {product.specs.length} specs
+                </span>
               </div>
               <dl className="divide-y divide-line">
                 {product.specs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="grid grid-cols-1 gap-1 px-4 py-3 text-sm odd:bg-concrete/60 sm:grid-cols-3"
+                    className="grid grid-cols-1 gap-1 px-5 py-3.5 text-sm odd:bg-paper/70 sm:grid-cols-3"
                   >
                     <dt className="font-medium text-muted">{spec.label}</dt>
                     <dd className="font-mono text-xs font-semibold text-ink sm:col-span-2 sm:text-sm">
@@ -232,15 +250,15 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-muted print:hidden">
               <span className="inline-flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                 Available at {SITE_CONFIG.location}
               </span>
               <Link
                 href="/catalog"
-                className="inline-flex items-center gap-1.5 font-display text-sm font-bold uppercase text-ink underline decoration-brand decoration-2 underline-offset-4"
+                className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-ink transition-colors hover:text-brand"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to Catalog
+                <ArrowLeft className="h-4 w-4" />
+                Back to catalog
               </Link>
             </div>
           </div>
@@ -249,23 +267,29 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         {/* Previous / Next Product Navigation */}
         <nav
           aria-label="Adjacent products"
-          className="mt-10 grid grid-cols-2 gap-3 border-t-2 border-line pt-6 print:hidden"
+          className="mt-12 grid grid-cols-1 gap-4 border-t border-line pt-8 sm:grid-cols-2 print:hidden"
         >
           <Link
             href={`/product/${prevProduct.slug}`}
-            className="card p-4 hover:border-ink transition-colors"
+            className="group rounded-2xl border border-line bg-white p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-lift"
           >
-            <span className="eyebrow text-muted">← Previous</span>
-            <p className="mt-1 font-display text-base font-bold uppercase text-ink line-clamp-2">
+            <span className="eyebrow text-muted">
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+              Previous product
+            </span>
+            <p className="mt-1.5 line-clamp-2 font-display text-base font-bold tracking-tight text-ink group-hover:text-brand">
               {prevProduct.name}
             </p>
           </Link>
           <Link
             href={`/product/${nextProduct.slug}`}
-            className="card p-4 text-right hover:border-ink transition-colors"
+            className="group rounded-2xl border border-line bg-white p-5 text-right shadow-soft transition-all hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-lift"
           >
-            <span className="eyebrow justify-end text-muted">Next →</span>
-            <p className="mt-1 font-display text-base font-bold uppercase text-ink line-clamp-2">
+            <span className="eyebrow justify-end text-muted">
+              Next product
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+            </span>
+            <p className="mt-1.5 line-clamp-2 font-display text-base font-bold tracking-tight text-ink group-hover:text-brand">
               {nextProduct.name}
             </p>
           </Link>
@@ -273,22 +297,29 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* Related Products */}
         {relatedProducts.length > 0 ? (
-          <section className="mt-16 border-t-2 border-line pt-12 print:hidden">
+          <section className="mt-16 border-t border-line pt-12 print:hidden">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2 className="font-display text-3xl font-extrabold text-ink">
-                More in {category?.title ?? "This Department"}
-              </h2>
+              <div>
+                <p className="eyebrow text-brand">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                  Same department
+                </p>
+                <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-ink">
+                  More in {category?.title ?? "this department"}
+                </h2>
+              </div>
               {category ? (
                 <Link
                   href={`/catalog?category=${category.slug}`}
                   className="btn btn-outline btn-sm"
                 >
-                  View Department →
+                  View department
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               ) : null}
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-3">
               {relatedProducts.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}

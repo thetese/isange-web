@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { QuoteCartProvider } from "@/context/QuoteCartContext";
 import { Header } from "@/components/Header";
@@ -9,17 +9,17 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { QuoteDrawer } from "@/components/QuoteDrawer";
 import { Toast } from "@/components/Toast";
 
-const barlowCondensed = Barlow_Condensed({
+// Variable Archivo with the width axis: lets headlines run wide and industrial.
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-barlow-condensed",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const barlow = Barlow({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-barlow",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -31,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#001e56",
+  themeColor: "#06112b",
 };
 
 export const metadata: Metadata = {
@@ -60,9 +60,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${barlowCondensed.variable} ${barlow.variable} ${jetbrainsMono.variable}`}
+      className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-ink font-sans overflow-x-hidden pb-16 md:pb-0 print:pb-0">
+      <body className="min-h-screen flex flex-col bg-paper text-ink font-sans overflow-x-hidden pb-24 md:pb-0 print:pb-0">
         <QuoteCartProvider>
           <Header />
           <main className="flex-1">{children}</main>

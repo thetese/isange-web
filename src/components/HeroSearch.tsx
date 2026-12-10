@@ -20,16 +20,16 @@ export function HeroSearch() {
     <div className="w-full max-w-xl">
       <SearchBar size="lg" />
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-white/60">
-          Popular:
+      <div className="mt-3.5 flex flex-wrap items-center gap-2">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-white/55">
+          Popular
         </span>
         {QUICK_SEARCH_TAGS.map((tag) => (
           <button
             key={tag}
             type="button"
             onClick={() => router.push(`/catalog?q=${encodeURIComponent(tag)}`)}
-            className="min-h-9 border border-white/25 px-3 text-xs font-semibold uppercase tracking-wide text-white/85 hover:border-brand hover:bg-brand hover:text-white transition-colors cursor-pointer"
+            className="inline-flex h-8 cursor-pointer items-center rounded-full bg-white/10 px-3 text-xs font-medium text-white/85 ring-1 ring-white/15 backdrop-blur-md transition-all hover:bg-white hover:text-ink"
           >
             {tag}
           </button>

@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function QuotePage() {
   return (
-    <div className="bg-white">
+    <div className="bg-paper">
       <PageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Bulk Quote & BOQ" }]}
-        title="Contractor Bulk Quote & BOQ Request"
+        title="Contractor bulk quote & BOQ request"
         description="Review your selected hardware supplies, add unlisted BOQ materials, and generate an official proforma reference from our Gisozi depot."
       />
 

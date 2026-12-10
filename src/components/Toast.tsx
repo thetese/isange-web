@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, X } from "lucide-react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 
 export function Toast() {
@@ -12,27 +12,34 @@ export function Toast() {
   }
 
   return (
-    <div className="fixed bottom-20 left-4 right-4 z-50 max-w-sm sm:left-auto md:bottom-24 print:hidden">
-      <div className="flex items-center gap-3 border-l-4 border-brand bg-ink px-4 py-3 text-sm text-white shadow-hard-brand animate-fade-in">
-        <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-bright" />
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-24 left-4 right-4 z-50 sm:left-auto sm:max-w-sm md:bottom-24 md:right-6 print:hidden"
+    >
+      <div className="flex items-center gap-3 rounded-2xl glass-dark p-3 pr-2 text-sm text-white shadow-lift ring-1 ring-white/10 animate-fade-up">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+          <CheckCircle2 className="h-5 w-5" />
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium leading-snug text-white">{toastMessage}</p>
+          <p className="text-[13px] font-medium leading-snug text-white">{toastMessage}</p>
           <button
             type="button"
             onClick={() => {
               dismissToast();
               openDrawer();
             }}
-            className="mt-1 text-xs font-semibold text-brand-bright hover:text-white hover:underline cursor-pointer"
+            className="mt-0.5 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-brand-bright transition-colors hover:text-white"
           >
-            Open Quote List →
+            Open quote list
+            <ArrowRight className="h-3 w-3" />
           </button>
         </div>
         <button
           type="button"
           onClick={dismissToast}
           aria-label="Dismiss notification"
-          className="p-1 text-white/60 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>

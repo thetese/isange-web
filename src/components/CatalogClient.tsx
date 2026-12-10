@@ -124,22 +124,24 @@ export function CatalogClient() {
     selectedBrand !== "all" || stockFilter !== "all" || sortBy !== "featured";
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Department Tabs — Horizontal Scroll on Mobile */}
-      <div className="-mx-4 flex gap-2 overflow-x-auto scrollbar-none snap-x border-b-2 border-line px-4 pb-4 sm:mx-0 sm:flex-wrap sm:px-0">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      {/* Department Pills — Horizontal Scroll on Mobile */}
+      <div className="-mx-4 flex gap-2 overflow-x-auto scrollbar-none snap-x px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
         <button
           type="button"
           onClick={() => handleCategoryChange("all")}
-          className={`shrink-0 snap-start inline-flex h-10 items-center gap-2 border-2 px-4 font-display text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${
+          className={`inline-flex h-10 shrink-0 snap-start cursor-pointer items-center gap-2 rounded-full px-4 font-display text-sm font-semibold tracking-tight transition-all ${
             selectedCategory === "all"
-              ? "border-ink bg-ink text-white"
-              : "border-line bg-white text-ink hover:border-ink"
+              ? "bg-ink text-white shadow-soft"
+              : "border border-line bg-white text-ink hover:border-ink/30 hover:bg-concrete"
           }`}
         >
           <span>All Departments</span>
           <span
-            className={`font-mono text-xs ${
-              selectedCategory === "all" ? "text-brand-bright" : "text-muted"
+            className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${
+              selectedCategory === "all"
+                ? "bg-white/15 text-brand-bright"
+                : "bg-concrete text-muted"
             }`}
           >
             {PRODUCTS.length}
@@ -154,14 +156,18 @@ export function CatalogClient() {
               key={category.slug}
               type="button"
               onClick={() => handleCategoryChange(category.slug)}
-              className={`shrink-0 snap-start inline-flex h-10 items-center gap-2 border-2 px-4 font-display text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${
+              className={`inline-flex h-10 shrink-0 snap-start cursor-pointer items-center gap-2 rounded-full px-4 font-display text-sm font-semibold tracking-tight transition-all ${
                 isActive
-                  ? "border-ink bg-ink text-white"
-                  : "border-line bg-white text-ink hover:border-ink"
+                  ? "bg-ink text-white shadow-soft"
+                  : "border border-line bg-white text-ink hover:border-ink/30 hover:bg-concrete"
               }`}
             >
               <span>{category.shortLabel}</span>
-              <span className={`font-mono text-xs ${isActive ? "text-brand-bright" : "text-muted"}`}>
+              <span
+                className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                  isActive ? "bg-white/15 text-brand-bright" : "bg-concrete text-muted"
+                }`}
+              >
                 {count}
               </span>
             </button>
@@ -170,9 +176,9 @@ export function CatalogClient() {
       </div>
 
       {/* Filter Bar */}
-      <div className="mt-4 card p-3">
+      <div className="mt-5 rounded-3xl border border-line bg-white p-3.5 shadow-soft sm:p-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-center">
-          <div className="flex gap-2 md:col-span-5">
+          <div className="flex gap-2 md:col-span-4">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
               <input
@@ -183,7 +189,7 @@ export function CatalogClient() {
                   setSearchInput(val);
                   syncUrl(selectedCategory, val, stockFilter);
                 }}
-                placeholder="Search by product name, SKU, brand, or spec..."
+                placeholder="Search product, SKU, brand, or spec..."
                 aria-label="Filter catalog products"
                 className="input pl-10 pr-10"
               />
@@ -195,7 +201,7 @@ export function CatalogClient() {
                     syncUrl(selectedCategory, "", stockFilter);
                   }}
                   aria-label="Clear search text"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-ink cursor-pointer"
+                  className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-concrete hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -206,20 +212,22 @@ export function CatalogClient() {
               type="button"
               onClick={() => setFiltersOpen((prev) => !prev)}
               aria-expanded={filtersOpen}
-              className="md:hidden btn btn-outline btn-sm h-12 shrink-0 px-3.5"
+              className="btn btn-outline btn-sm h-12 shrink-0 px-4 md:hidden"
             >
               <SlidersHorizontal className="h-4 w-4" />
               <span>Filters</span>
-              {hasSecondaryFilters ? <span className="h-2 w-2 bg-brand" /> : null}
+              {hasSecondaryFilters ? (
+                <span className="h-2 w-2 rounded-full bg-brand" />
+              ) : null}
             </button>
           </div>
 
           <div
             className={`${
               filtersOpen ? "grid" : "hidden"
-            } md:grid grid-cols-1 gap-3 md:col-span-7 md:grid-cols-7`}
+            } grid-cols-1 gap-3 md:col-span-8 md:grid md:grid-cols-8`}
           >
-            <div className="md:col-span-2">
+            <div className="md:col-span-3">
               <label htmlFor="brand-filter" className="sr-only">
                 Filter by brand
               </label>
@@ -238,8 +246,8 @@ export function CatalogClient() {
               </select>
             </div>
 
-            <div className="md:col-span-3">
-              <div className="flex h-12 border-2 border-line bg-concrete p-1">
+            <div className="md:col-span-2">
+              <div className="flex h-12 items-center rounded-full bg-concrete p-1 ring-1 ring-line">
                 {(
                   [
                     { id: "all", label: "All" },
@@ -250,9 +258,9 @@ export function CatalogClient() {
                     key={option.id}
                     type="button"
                     onClick={() => handleStockFilterChange(option.id)}
-                    className={`flex-1 font-display text-sm font-bold uppercase transition-colors cursor-pointer ${
+                    className={`flex h-full flex-1 cursor-pointer items-center justify-center rounded-full font-display text-xs font-semibold tracking-tight transition-all sm:text-sm ${
                       stockFilter === option.id
-                        ? "bg-ink text-white"
+                        ? "bg-ink text-white shadow-soft"
                         : "text-muted hover:text-ink"
                     }`}
                   >
@@ -262,17 +270,17 @@ export function CatalogClient() {
               </div>
             </div>
 
-            <div className="md:col-span-2">
+            <div className="md:col-span-3">
               <label htmlFor="sort-select" className="sr-only">
                 Sort products
               </label>
               <div className="relative">
-                <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <SlidersHorizontal className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                 <select
                   id="sort-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="input pl-9"
+                  className="input pl-10"
                 >
                   <option value="featured">Featured First</option>
                   <option value="name-asc">Name: A to Z</option>
@@ -286,21 +294,36 @@ export function CatalogClient() {
 
       {/* Category Banner with Trilingual Trade Terms */}
       {activeCategory ? (
-        <div className="mt-5 card border-l-4 border-l-brand p-4">
-          <h2 className="font-display text-xl font-extrabold uppercase text-ink">
-            {activeCategory.title}
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            <span className="font-mono font-bold text-ink">FR:</span> {activeCategory.tradeNames.fr}{" "}
-            · <span className="font-mono font-bold text-ink">RW:</span>{" "}
-            {activeCategory.tradeNames.rw}
+        <div className="mt-5 overflow-hidden rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="eyebrow text-brand">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                Department overview
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
+                {activeCategory.title}
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <span className="chip">
+                <span className="font-mono text-[10px] font-bold text-brand">FR</span>
+                {activeCategory.tradeNames.fr}
+              </span>
+              <span className="chip">
+                <span className="font-mono text-[10px] font-bold text-brand">RW</span>
+                {activeCategory.tradeNames.rw}
+              </span>
+            </div>
+          </div>
+          <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+            {activeCategory.description}
           </p>
-          <p className="mt-1.5 text-sm text-ink/80">{activeCategory.description}</p>
         </div>
       ) : null}
 
       {/* Results Bar */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted">
           Showing{" "}
           <span className="font-mono font-bold text-ink">{filteredProducts.length}</span> of{" "}
@@ -321,26 +344,26 @@ export function CatalogClient() {
 
       {/* Grid or Empty State */}
       {filteredProducts.length > 0 ? (
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
-        <div className="mt-10 card border-dashed bg-concrete px-6 py-16 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center bg-ink text-white border-b-4 border-brand">
-            <Filter className="h-5 w-5" />
+        <div className="mt-10 rounded-3xl border border-dashed border-line bg-white px-6 py-16 text-center shadow-soft">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-white shadow-soft">
+            <Filter className="h-5 w-5 text-brand-bright" />
           </div>
-          <h3 className="mt-4 font-display text-2xl font-extrabold text-ink">
+          <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-ink">
             No matching hardware items found
           </h3>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-muted">
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
             Try clearing your active filters, or request unlisted items directly through our
             contractor BOQ quote form.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button type="button" onClick={handleResetAll} className="btn btn-dark">
-              Reset All Filters
+              Reset all filters
             </button>
           </div>
         </div>

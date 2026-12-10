@@ -156,7 +156,7 @@ export function MaterialCalculators() {
       <div
         role="tablist"
         aria-label="Material calculators"
-        className="-mx-4 flex gap-2 overflow-x-auto scrollbar-none px-4 pb-3 sm:mx-0 sm:px-0"
+        className="flex w-full gap-1 overflow-x-auto scrollbar-none rounded-full bg-concrete p-1 ring-1 ring-line sm:inline-flex sm:w-auto"
       >
         {(
           [
@@ -173,10 +173,10 @@ export function MaterialCalculators() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveTab(tab.id)}
-              className={`shrink-0 inline-flex h-11 items-center gap-2 border-2 px-5 font-display text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${
+              className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 font-display text-sm font-semibold tracking-tight whitespace-nowrap transition-all duration-200 sm:px-5 ${
                 isSelected
-                  ? "border-ink bg-ink text-white"
-                  : "border-line bg-white text-ink hover:border-ink"
+                  ? "bg-ink text-white shadow-soft"
+                  : "text-muted hover:bg-white/70 hover:text-ink"
               }`}
             >
               <Calculator className={`h-4 w-4 ${isSelected ? "text-brand-bright" : "text-muted"}`} />
@@ -187,10 +187,10 @@ export function MaterialCalculators() {
       </div>
 
       {/* Calculator Panel */}
-      <div className="card border-ink shadow-hard mt-1">
+      <div className="card mt-5 overflow-hidden rounded-3xl shadow-lift">
         {activeTab === "concrete" ? (
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="p-5 sm:p-6 lg:col-span-7">
+            <div className="p-5 sm:p-7 lg:col-span-7">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="calc-length" className="label">
@@ -272,41 +272,49 @@ export function MaterialCalculators() {
                   </select>
                 </div>
               </div>
-              <p className="mt-4 text-xs text-muted">
+              <p className="mt-5 rounded-xl bg-concrete px-3.5 py-2.5 text-xs leading-relaxed text-muted">
                 Includes 1.54× dry-volume factor and 5% site wastage (50 kg cement bag ≈ 0.0347 m³).
               </p>
             </div>
 
-            <div className="flex flex-col justify-between bg-ink p-5 text-white sm:p-6 lg:col-span-5">
+            <div className="relative isolate flex flex-col justify-between overflow-hidden bg-ink p-5 text-white sm:p-7 lg:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-70"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
+              />
               {concreteValid ? (
                 <>
                   <div>
                     <p className="eyebrow text-white/75">
-                      <span className="h-2 w-2 bg-brand" />
+                      <span className="h-2 w-2 rounded-full bg-brand" />
                       Estimated Quantities
                     </p>
-                    <div className="mt-4 grid grid-cols-2 gap-4">
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Wet Volume</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Wet Volume</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {wetVol.toFixed(2)} m³
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Cement (50kg)</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Cement (50kg)</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {cementBags} bags
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">River Sand</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">River Sand</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {sandM3.toFixed(2)} m³
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Aggregate</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Aggregate</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {aggregateM3.toFixed(2)} m³
                         </p>
                       </div>
@@ -317,7 +325,7 @@ export function MaterialCalculators() {
                     <button
                       type="button"
                       onClick={() => handleAddProduct(selectedCement.slug, cementBags)}
-                      className="btn btn-dark border-2 border-white/25 w-full"
+                      className="btn btn-outline-light h-auto min-h-12 w-full py-3 text-center leading-snug whitespace-normal"
                     >
                       <Plus className="h-4 w-4 text-brand-bright" />
                       Add {cementBags} × {selectedCement.label.split(" (")[0]} to Quote List
@@ -347,7 +355,7 @@ export function MaterialCalculators() {
 
         {activeTab === "rebar" ? (
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="p-5 sm:p-6 lg:col-span-7">
+            <div className="p-5 sm:p-7 lg:col-span-7">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="rebar-diameter" className="label">
@@ -399,39 +407,47 @@ export function MaterialCalculators() {
                   />
                 </div>
               </div>
-              <p className="mt-4 text-xs text-muted">BS 4449 nominal mass (d²/162)</p>
+              <p className="mt-5 rounded-xl bg-concrete px-3.5 py-2.5 text-xs leading-relaxed text-muted">BS 4449 nominal mass (d²/162)</p>
             </div>
 
-            <div className="flex flex-col justify-between bg-ink p-5 text-white sm:p-6 lg:col-span-5">
+            <div className="relative isolate flex flex-col justify-between overflow-hidden bg-ink p-5 text-white sm:p-7 lg:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-70"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
+              />
               {rebarValid ? (
                 <>
                   <div>
                     <p className="eyebrow text-white/75">
-                      <span className="h-2 w-2 bg-brand" />
+                      <span className="h-2 w-2 rounded-full bg-brand" />
                       Rebar Mass &amp; Tonnage
                     </p>
-                    <div className="mt-4 grid grid-cols-2 gap-4">
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Mass / Metre</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Mass / Metre</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {rebarKgPerM.toFixed(2)} kg/m
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Weight / Bar</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Weight / Bar</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {rebarPerBar.toFixed(2)} kg
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Total Weight</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Total Weight</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {rebarTotalKg.toFixed(2)} kg
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Metric Tonnes</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Metric Tonnes</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {rebarTonnes.toFixed(3)} t
                         </p>
                       </div>
@@ -446,7 +462,7 @@ export function MaterialCalculators() {
                       <button
                         type="button"
                         onClick={() => handleAddProduct("deformed-steel-rebar-y12-12m", rebarCount)}
-                        className="btn btn-dark border-2 border-white/25 w-full"
+                        className="btn btn-outline-light h-auto min-h-12 w-full py-3 text-center leading-snug whitespace-normal"
                       >
                         <Plus className="h-4 w-4 text-brand-bright" />
                         Add {Math.ceil(rebarCount)} × Y12 12 m bars to Quote List
@@ -477,7 +493,7 @@ export function MaterialCalculators() {
 
         {activeTab === "hollow" ? (
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="p-5 sm:p-6 lg:col-span-7">
+            <div className="p-5 sm:p-7 lg:col-span-7">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="hollow-profile" className="label">
@@ -558,39 +574,47 @@ export function MaterialCalculators() {
                   />
                 </div>
               </div>
-              <p className="mt-4 text-xs text-muted">EN 10219 approx., steel 7.85 g/cm³</p>
+              <p className="mt-5 rounded-xl bg-concrete px-3.5 py-2.5 text-xs leading-relaxed text-muted">EN 10219 approx., steel 7.85 g/cm³</p>
             </div>
 
-            <div className="flex flex-col justify-between bg-ink p-5 text-white sm:p-6 lg:col-span-5">
+            <div className="relative isolate flex flex-col justify-between overflow-hidden bg-ink p-5 text-white sm:p-7 lg:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-70"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
+              />
               {hollowValid ? (
                 <>
                   <div>
                     <p className="eyebrow text-white/75">
-                      <span className="h-2 w-2 bg-brand" />
+                      <span className="h-2 w-2 rounded-full bg-brand" />
                       Section Weight &amp; Tonnage
                     </p>
-                    <div className="mt-4 grid grid-cols-2 gap-4">
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Mass / Metre</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Mass / Metre</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {hollowKgPerM.toFixed(2)} kg/m
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Weight / Bar</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Weight / Bar</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {hollowPerBar.toFixed(2)} kg
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Total Weight</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Total Weight</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {hollowTotalKg.toFixed(2)} kg
                         </p>
                       </div>
-                      <div className="border-l-2 border-brand pl-3">
-                        <p className="text-xs uppercase text-white/65">Metric Tonnes</p>
-                        <p className="font-mono text-2xl font-bold text-white">
+                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Metric Tonnes</p>
+                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
                           {hollowTonnes.toFixed(3)} t
                         </p>
                       </div>
@@ -610,7 +634,7 @@ export function MaterialCalculators() {
                             hollowCount,
                           )
                         }
-                        className="btn btn-dark border-2 border-white/25 w-full"
+                        className="btn btn-outline-light h-auto min-h-12 w-full py-3 text-center leading-snug whitespace-normal"
                       >
                         <Plus className="h-4 w-4 text-brand-bright" />
                         Add {Math.ceil(hollowCount)} × SHS 40×40×2mm (6 m) to Quote List

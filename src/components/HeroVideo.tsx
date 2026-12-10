@@ -93,8 +93,6 @@ export function HeroVideo() {
       if (i === index && shouldPlay) {
         video.muted = true;
         if (video.ended) video.currentTime = 0;
-        // Autoplay can still be refused (for example iOS low-power mode). That is fine:
-        // the hero image underneath simply stays visible.
         video.play().catch(() => {});
       } else {
         video.pause();
@@ -138,10 +136,10 @@ export function HeroVideo() {
           type="button"
           onClick={() => setUserPaused((paused) => !paused)}
           aria-label={userPaused ? "Play background video" : "Pause background video"}
-          className="pointer-events-auto absolute bottom-3 right-3 z-10 flex h-10 w-10 items-center justify-center border-2 border-white/70 bg-ink/70 text-white transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="pointer-events-auto absolute bottom-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full glass-dark text-white ring-1 ring-white/25 transition-all hover:scale-105 hover:bg-ink/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {userPaused ? (
-            <Play className="h-4 w-4" aria-hidden="true" />
+            <Play className="h-4 w-4 translate-x-0.5" aria-hidden="true" />
           ) : (
             <Pause className="h-4 w-4" aria-hidden="true" />
           )}
