@@ -9,10 +9,14 @@ export const QUOTE_LIMITS = {
   maxQuantityPerLine: 100_000,
   fullName: 100,
   companyName: 150,
+  tinNumber: 20,
   phone: 30,
   email: 254,
+  fulfillmentMethod: 60,
   deliveryLocation: 120,
+  truckAccess: 80,
   projectType: 120,
+  paymentPreference: 80,
   notes: 5_000,
   customDescription: 200,
   customQuantity: 40,
@@ -22,10 +26,14 @@ export const QUOTE_LIMITS = {
 export interface QuoteCustomer {
   fullName: string;
   companyName: string;
+  tinNumber: string;
   phone: string;
   email: string;
+  fulfillmentMethod: string;
   deliveryLocation: string;
+  truckAccess: string;
   projectType: string;
+  paymentPreference: string;
   neededByDate: string;
   notes: string;
 }
@@ -102,6 +110,14 @@ function validatePhone(phone: string): void {
 function validateEmail(email: string): void {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     invalid("Please enter a valid email address or leave it blank.");
+  }
+}
+
+function validateTinNumber(tinNumber: string): void {
+  if (!tinNumber) return;
+  const digits = tinNumber.replace(/\D/g, "");
+  if (!/^[\d\s-]+$/.test(tinNumber) || digits.length < 6 || digits.length > 15) {
+    invalid("Please enter a valid RRA TIN number (6–15 digits) or leave it blank.");
   }
 }
 
@@ -206,15 +222,29 @@ export function parseQuoteRequest(input: unknown, now: Date = new Date()): Parse
     const customer: QuoteCustomer = {
       fullName: readText(input, "fullName", "Full name", QUOTE_LIMITS.fullName),
       companyName: readText(input, "companyName", "Company name", QUOTE_LIMITS.companyName),
+      tinNumber: readText(input, "tinNumber", "TIN number", QUOTE_LIMITS.tinNumber),
       phone: readText(input, "phone", "Phone number", QUOTE_LIMITS.phone),
       email: readText(input, "email", "Email", QUOTE_LIMITS.email),
+      fulfillmentMethod: readText(
+        input,
+        "fulfillmentMethod",
+        "Fulfillment method",
+        QUOTE_LIMITS.fulfillmentMethod,
+      ),
       deliveryLocation: readText(
         input,
         "deliveryLocation",
         "Delivery location",
         QUOTE_LIMITS.deliveryLocation,
       ),
+      truckAccess: readText(input, "truckAccess", "Truck access", QUOTE_LIMITS.truckAccess),
       projectType: readText(input, "projectType", "Project type", QUOTE_LIMITS.projectType),
+      paymentPreference: readText(
+        input,
+        "paymentPreference",
+        "Payment preference",
+        QUOTE_LIMITS.paymentPreference,
+      ),
       neededByDate: readText(input, "neededByDate", "Target delivery date", 10),
       notes: readText(input, "notes", "Notes", QUOTE_LIMITS.notes),
     };
@@ -224,6 +254,7 @@ export function parseQuoteRequest(input: unknown, now: Date = new Date()): Parse
     }
     validatePhone(customer.phone);
     validateEmail(customer.email);
+    validateTinNumber(customer.tinNumber);
     validateNeededByDate(customer.neededByDate, now);
 
     const items = parseCatalogItems(input.items);

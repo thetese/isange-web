@@ -4,19 +4,21 @@ import { PageHeader } from "@/components/PageHeader";
 import { QuoteFormClient } from "@/components/QuoteFormClient";
 
 export const metadata: Metadata = {
-  title: "Request Contractor & BOQ Quote",
+  title: "Official Contractor Quote & BOQ Proforma Request",
   description:
-    "Submit your construction Bill of Quantities (BOQ) or Quote List to Isange Hardware in Gisozi, Kigali for fast RWF proforma pricing and bulk delivery.",
+    "Build your hardware material schedule, paste or upload a Bill of Quantities (BOQ), and generate an official EBM-ready proforma quote request from Isange Hardware in Gisozi, Kigali.",
 };
 
 export default function QuotePage() {
   return (
     <div className="bg-paper">
-      <PageHeader
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Bulk Quote & BOQ" }]}
-        title="Contractor Bulk Quote & BOQ Request"
-        description="Review your selected hardware supplies, add unlisted BOQ materials, and generate an official proforma reference from our Gisozi depot."
-      />
+      <div className="print:hidden">
+        <PageHeader
+          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Official Quote & BOQ" }]}
+          title="Contractor Quote & BOQ Builder"
+          description="Build your material schedule, import unlisted BOQ lines or drawings, and generate an official printable proforma request from our Gisozi procurement desk."
+        />
+      </div>
 
       <QuoteFormClient />
     </div>

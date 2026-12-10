@@ -8,9 +8,12 @@ export function formatQuoteSummary(quote: Quote): string {
   const lines = [
     `New quote request ${quote.quoteReference}`,
     `Name: ${customer.fullName}${customer.companyName ? ` (${customer.companyName})` : ""}`,
+    customer.tinNumber ? `RRA TIN: ${customer.tinNumber}` : null,
     `Phone: ${customer.phone}${customer.email ? ` | Email: ${customer.email}` : ""}`,
-    `Delivery: ${customer.deliveryLocation}`,
+    `${customer.fulfillmentMethod ? `${customer.fulfillmentMethod}: ` : "Delivery: "}${customer.deliveryLocation}`,
+    customer.truckAccess ? `Vehicle / Access: ${customer.truckAccess}` : null,
     customer.projectType ? `Project: ${customer.projectType}` : null,
+    customer.paymentPreference ? `Payment: ${customer.paymentPreference}` : null,
     customer.neededByDate ? `Needed by: ${customer.neededByDate}` : null,
   ];
 

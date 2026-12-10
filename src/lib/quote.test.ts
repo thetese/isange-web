@@ -113,6 +113,23 @@ describe("parseQuoteRequest", () => {
     expect(parseOk(validBody({ email: "" })).customer.email).toBe("");
   });
 
+  it("validates optional commercial procurement fields and TIN number", () => {
+    expect(parseError(validBody({ tinNumber: "ABC-123" }))).toMatch(/TIN/);
+    expect(parseError(validBody({ tinNumber: "12345" }))).toMatch(/TIN/);
+    const value = parseOk(
+      validBody({
+        tinNumber: "102345678",
+        fulfillmentMethod: "Site Delivery",
+        truckAccess: "5-Ton Flatbed",
+        paymentPreference: "Bank Transfer / EFT",
+      }),
+    );
+    expect(value.customer.tinNumber).toBe("102345678");
+    expect(value.customer.fulfillmentMethod).toBe("Site Delivery");
+    expect(value.customer.truckAccess).toBe("5-Ton Flatbed");
+    expect(value.customer.paymentPreference).toBe("Bank Transfer / EFT");
+  });
+
   it("validates the optional target date", () => {
     expect(parseOk(validBody({ neededByDate: "2026-12-20" })).customer.neededByDate).toBe("2026-12-20");
     expect(parseError(validBody({ neededByDate: "2026-02-30" }))).toMatch(/valid date/);
