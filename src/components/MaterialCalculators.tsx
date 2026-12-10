@@ -20,14 +20,15 @@ const CONCRETE_MIXES: Record<
 };
 
 const CEMENT_OPTIONS = [
-  { slug: "cimerwa-portland-cement-32-5r-50kg", label: "CIMERWA SURECEM 32.5N (50kg)" },
-  { slug: "cimerwa-surebuild-42-5n-50kg", label: "CIMERWA SUREBUILD 42.5N (50kg)" },
-  { slug: "prime-rutare-32-5n-50kg", label: "Prime Rutare 32.5N (50kg)" },
-  { slug: "high-strength-structural-cement-42-5n-50kg", label: "Prime Ramba 42.5N (50kg)" },
-  { slug: "anjia-cem-ii-32-5n-50kg", label: "Anjia CEM II/B-M 32.5N (50kg)" },
-  { slug: "anjia-cem-ii-42-5n-50kg", label: "Anjia CEM II/A-M 42.5N (50kg)" },
-  { slug: "hima-multipurpose-32-5n-50kg", label: "Hima Multipurpose 32.5N (50kg)" },
-  { slug: "simba-cement-32-5r-50kg", label: "Simba Cement 32.5R (50kg)" },
+  { slug: "cimerwa-portland-cement-32-5r-50kg", label: "CIMERWA SURECEM 32.5N — Sima 32.5 (50kg)" },
+  { slug: "cimerwa-surebuild-42-5n-50kg", label: "CIMERWA SUREBUILD 42.5N — Sima Béton / Dalle (50kg)" },
+  { slug: "prime-rutare-32-5n-50kg", label: "Prime Rutare 32.5N — Sima ya Prime 32.5 (50kg)" },
+  { slug: "high-strength-structural-cement-42-5n-50kg", label: "Prime Ramba 42.5N — Sima Béton / Dalle (50kg)" },
+  { slug: "anjia-cem-ii-32-5n-50kg", label: "Anjia 32.5N — Sima ya Anjia 32.5 (50kg)" },
+  { slug: "anjia-cem-ii-42-5n-50kg", label: "Anjia 42.5N — Sima Béton / Dalle (50kg)" },
+  { slug: "twiga-cement-plus-32-5n-50kg", label: "Twiga Cement Plus 32.5N — Sima ya Twiga (50kg)" },
+  { slug: "hima-multipurpose-32-5n-50kg", label: "Hima Multipurpose 32.5N — Sima ya Hima (50kg)" },
+  { slug: "simba-cement-32-5r-50kg", label: "Simba 32.5R — Sima ya Simba (50kg)" },
 ] as const;
 
 const REBAR_DIAMETERS = [8, 10, 12, 14, 16, 20, 25, 32] as const;

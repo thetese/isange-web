@@ -47,7 +47,10 @@ export function QuoteCatalogPicker() {
         product.name.toLowerCase().includes(q) ||
         product.sku.toLowerCase().includes(q) ||
         product.brand.toLowerCase().includes(q) ||
-        product.shortDescription.toLowerCase().includes(q)
+        product.shortDescription.toLowerCase().includes(q) ||
+        product.specs.some(
+          (spec) => spec.label.toLowerCase().includes(q) || spec.value.toLowerCase().includes(q),
+        )
       );
     }).slice(0, 8);
   }, [query, category]);
