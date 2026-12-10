@@ -24,6 +24,7 @@ import {
   PRODUCTS,
 } from "@/data/products";
 import { HeroSearch } from "@/components/HeroSearch";
+import { HeroVideo } from "@/components/HeroVideo";
 import { MaterialCalculators } from "@/components/MaterialCalculators";
 import { ProductCard } from "@/components/ProductCard";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
@@ -167,7 +168,8 @@ export default function HomePage() {
             sizes="100vw"
             className="object-cover object-center opacity-60"
           />
-          <div className="absolute inset-0 bg-ink/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/85 lg:to-ink/20" />
+          <HeroVideo />
+          <div className="pointer-events-none absolute inset-0 bg-ink/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/75 lg:to-ink/10" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-20 sm:pb-20 lg:px-8">
