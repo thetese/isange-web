@@ -23,7 +23,6 @@ import {
   getProductsByCategory,
   PRODUCTS,
 } from "@/data/products";
-import { HeroSearch } from "@/components/HeroSearch";
 import { HeroVideo } from "@/components/HeroVideo";
 import { MaterialCalculators } from "@/components/MaterialCalculators";
 import { ProductCard } from "@/components/ProductCard";
@@ -187,33 +186,29 @@ export default function HomePage() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy/65 to-transparent" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <div className="max-w-2xl">
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+          <div className="max-w-xl">
             <p className="eyebrow text-white/80">
               <span className="h-[2px] w-6 bg-brand" />
-              Gisozi, Kigali · Direct Hardware Importer
+              Gisozi, Kigali · Trade &amp; Contractor Supply
             </p>
 
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.75rem]">
-              Hardware &amp; building supply for Kigali sites.
+            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.03] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
+              Hardware &amp; building supply for Kigali.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              CIMERWA &amp; Prime cement, BS 4449 deformed rebar, Bosch &amp; Makita power tools,
-              PPR piping and finishes — priced to your BOQ with same-day dispatch from Gisozi.
+            <p className="mt-4 max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
+              Cement, steel rebar, power tools, plumbing and finishes — same-day dispatch from our
+              Gisozi yard.
             </p>
 
-            <div className="mt-7">
-              <HeroSearch />
-            </div>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href="/catalog" className="btn btn-primary btn-lg w-full sm:w-auto">
-                Browse {PRODUCTS.length} Products
+                Browse Catalog
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/quote" className="btn btn-outline-light btn-lg w-full sm:w-auto">
-                Submit BOQ for Quote
+                Request a Quote
               </Link>
             </div>
           </div>
