@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 
 interface SearchBarProps {
   size?: "md" | "lg";
@@ -34,7 +34,7 @@ export function SearchBar({ size = "md", variant = "dark", className = "" }: Sea
         <div className="relative flex flex-1 items-center">
           <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-muted" />
           <input
-            type="search"
+            type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search cement, rebar, Makita, PPR pipes, SKU..."
@@ -53,36 +53,36 @@ export function SearchBar({ size = "md", variant = "dark", className = "" }: Sea
     );
   }
 
-  const borderClass =
+  const surfaceClass =
     variant === "light"
-      ? "border-line-strong bg-paper focus-within:border-ink focus-within:bg-white"
+      ? "border-line bg-paper hover:border-line-strong focus-within:border-ink focus-within:bg-white focus-within:ring-2 focus-within:ring-ink/10"
       : "border-white/25 bg-white/10 focus-within:border-white";
 
   return (
     <form
       role="search"
       onSubmit={handleSubmit}
-      className={`flex h-10 w-full overflow-hidden rounded-md border transition-colors ${borderClass} ${className}`.trim()}
+      className={`relative flex h-10 w-full items-center rounded-md border transition-all ${surfaceClass} ${className}`.trim()}
     >
-      <div className="relative flex flex-1 items-center">
-        <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search products, SKU..."
-          aria-label="Search hardware catalog"
-          className={`h-full w-full min-w-0 bg-transparent pl-9 pr-2 text-sm focus:outline-none ${
-            variant === "light" ? "text-ink placeholder:text-muted/75" : "text-white placeholder:text-white/60"
-          }`}
-        />
-      </div>
+      <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted" />
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search cement, rebar, SKU..."
+        aria-label="Search hardware catalog"
+        className={`h-full w-full min-w-0 bg-transparent pl-9 pr-10 text-sm focus:outline-none ${
+          variant === "light"
+            ? "text-ink placeholder:text-muted/75"
+            : "text-white placeholder:text-white/60"
+        }`}
+      />
       <button
         type="submit"
         aria-label="Search"
-        className="flex h-full w-10 shrink-0 cursor-pointer items-center justify-center border-l border-line bg-white text-ink transition-colors hover:bg-ink hover:text-white"
+        className="absolute right-1.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-white text-ink ring-1 ring-line transition-colors hover:bg-ink hover:text-white hover:ring-ink"
       >
-        <Search className="h-4 w-4" />
+        <ArrowRight className="h-3.5 w-3.5" />
       </button>
     </form>
   );

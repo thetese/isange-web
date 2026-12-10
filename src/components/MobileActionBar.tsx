@@ -29,7 +29,7 @@ export function MobileActionBar() {
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-white transition-colors hover:bg-steel"
         >
-          <MessageCircle className="h-4 w-4 text-whatsapp" />
+          <MessageCircle className="h-4 w-4 text-emerald-400" />
           <span>WhatsApp</span>
         </a>
 

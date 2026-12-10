@@ -169,7 +169,7 @@ export default function HomePage() {
 
   return (
     <div className="bg-white">
-      {/* 1. Full-Bleed Architectural Hero — Video Clearly Visible */}
+      {/* 1. Full-Bleed Architectural Hero — All 3 Yard Videos */}
       <section className="relative overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute inset-0">
           <Image
@@ -180,13 +180,10 @@ export default function HomePage() {
             sizes="100vw"
             className="object-cover object-center opacity-75"
           />
-          <HeroVideo />
-          {/* Clean directional scrim: readable left column, unobstructed right-side yard footage */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/68 to-navy/20" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy/65 to-transparent" />
         </div>
+        <HeroVideo />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
           <div className="max-w-xl">
             <p className="eyebrow text-white/80">
               <span className="h-[2px] w-6 bg-brand" />
