@@ -911,7 +911,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // Paints & Finishes (4)
+  // Paints & Finishes (5)
   {
     id: "prod-pt-01",
     slug: "ameki-weatherguard-exterior-emulsion-20l",
@@ -1002,6 +1002,30 @@ export const PRODUCTS: Product[] = [
       { label: "Nap Depth", value: "12 mm High-Density Microfiber" },
       { label: "Includes", value: "2 Sleeves, Frame, Tray, 2 Brushes" },
       { label: "Extension Fit", value: "Standard Threaded Pole" },
+    ],
+  },
+
+  // --- Added from shop photo. TODO: confirm stock and enter priceRwf (0 = price not entered yet). ---
+  {
+    id: "prod-pt-05",
+    slug: "amaco-paints-matt-emulsion-20l",
+    sku: "ISG-PT-505",
+    name: "Amaco Paints Matt Emulsion (20L)",
+    brand: "Amaco Paints",
+    category: "paints-finishes",
+    priceRwf: 0,
+    unit: "20L jerrycan",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-amaco-matt-emulsion.webp",
+    shortDescription:
+      "Matt emulsion (latex) wall paint supplied in 20-litre jerrycans, for painting walls and ceilings.",
+    specs: [
+      { label: "Finish", value: "Matt" },
+      { label: "Type", value: "Emulsion (latex)" },
+      { label: "Pack Size", value: "20 L jerrycan" },
     ],
   },
 
