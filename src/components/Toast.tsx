@@ -15,23 +15,21 @@ export function Toast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-24 left-4 right-4 z-50 sm:left-auto sm:max-w-sm md:bottom-24 md:right-6 print:hidden"
+      className="fixed bottom-20 left-4 right-4 z-50 sm:left-auto sm:max-w-sm md:bottom-20 md:right-5 print:hidden"
     >
-      <div className="flex items-center gap-3 rounded-2xl glass-dark p-3 pr-2 text-sm text-white shadow-lift ring-1 ring-white/10 animate-fade-up">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
-          <CheckCircle2 className="h-5 w-5" />
-        </span>
+      <div className="flex items-center gap-3 rounded-md border-l-4 border-brand bg-ink px-4 py-3 text-sm text-white shadow-card-hover animate-fade-in">
+        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-medium leading-snug text-white">{toastMessage}</p>
+          <p className="text-xs font-medium leading-snug text-white">{toastMessage}</p>
           <button
             type="button"
             onClick={() => {
               dismissToast();
               openDrawer();
             }}
-            className="mt-0.5 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-brand-bright transition-colors hover:text-white"
+            className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-white underline decoration-brand underline-offset-4 hover:text-white/90"
           >
-            Open quote list
+            Open Quote List
             <ArrowRight className="h-3 w-3" />
           </button>
         </div>
@@ -39,7 +37,7 @@ export function Toast() {
           type="button"
           onClick={dismissToast}
           aria-label="Dismiss notification"
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+          className="cursor-pointer rounded p-1 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>

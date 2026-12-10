@@ -1,39 +1,36 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Isange Hardware — design tokens
-   Deep navy + signal red from the logo, warm concrete neutrals,
-   wide industrial display type, soft depth and glass surfaces.
+   Isange Hardware — Architectural Trade Merchant Design System
+   Grounded in the real Isange Hardware brand:
+   Crisp white & warm limestone, true Isange Navy (#001e56),
+   solid signal Red (#d40001), 1px hairline rules, subtle 4-8px radii.
 ------------------------------------------------------------------- */
 @theme inline {
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-ink: #06112b;
-  --color-steel: #0c1d47;
-  --color-graphite: #1b3272;
-  --color-navy: #0b2a6f;
-  --color-concrete: #f3f4f6;
-  --color-paper: #fafaf7;
-  --color-line: #e2e6ee;
-  --color-muted: #586581;
-  --color-brand: #dc0a14;
-  --color-brand-dark: #b00710;
-  --color-brand-bright: #ff4d57;
-  --color-ember: #ff8a3d;
+  --color-ink: #001e56;
+  --color-steel: #0b2a66;
+  --color-graphite: #1a3a7a;
+  --color-navy: #00153d;
+  --color-concrete: #f4f3ef;
+  --color-paper: #faf9f6;
+  --color-line: #dedcd5;
+  --color-line-strong: #c5c2b8;
+  --color-muted: #5a606d;
+  --color-brand: #d40001;
+  --color-brand-dark: #a80001;
+  --color-brand-bright: #e6393a;
   --color-whatsapp: #25d366;
-  --color-whatsapp-dark: #1ebe5b;
+  --color-whatsapp-dark: #1db954;
 }
 
 @theme {
-  --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-fade-in: fade-in 0.25s ease-out;
-  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  --animate-drop-in: drop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in-right: slide-in-right 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-marquee: marquee 44s linear infinite;
 
   @keyframes slide-in-right {
     from {
@@ -51,26 +48,6 @@
       opacity: 1;
     }
   }
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes drop-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.98);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -79,135 +56,22 @@
       transform: translateX(-50%);
     }
   }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes pulse-ring {
-    0% {
-      transform: scale(1);
-      opacity: 0.55;
-    }
-    100% {
-      transform: scale(1.6);
-      opacity: 0;
-    }
-  }
 }
 
 /* ------------------------------------------------------------------
    Utilities
 ------------------------------------------------------------------- */
-
-/* Thin brand accent bar (red → ember → navy) */
-@utility brand-stripes {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-brand) 0%,
-    var(--color-ember) 35%,
-    var(--color-graphite) 70%,
-    var(--color-ink) 100%
-  );
+@utility shadow-subtle {
+  box-shadow: 0 1px 2px rgb(0 21 61 / 0.05), 0 4px 12px -4px rgb(0 21 61 / 0.08);
 }
 
-/* Hazard-tape accent, used sparingly */
-@utility hazard-stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--color-brand) 0 10px,
-    var(--color-ink) 10px 20px
-  );
-}
-
-/* Soft elevated shadows (legacy names kept for existing components) */
-@utility shadow-hard {
-  box-shadow:
-    0 1px 2px rgb(6 17 43 / 0.06),
-    0 12px 32px -12px rgb(6 17 43 / 0.22);
-}
-
-@utility shadow-hard-brand {
-  box-shadow: 0 18px 40px -14px rgb(220 10 20 / 0.55);
-}
-
-@utility shadow-soft {
-  box-shadow:
-    0 1px 2px rgb(6 17 43 / 0.04),
-    0 8px 24px -10px rgb(6 17 43 / 0.12);
-}
-
-@utility shadow-lift {
-  box-shadow:
-    0 2px 4px rgb(6 17 43 / 0.04),
-    0 24px 48px -18px rgb(6 17 43 / 0.28);
-}
-
-@utility shadow-glow {
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.08),
-    0 20px 60px -20px rgb(220 10 20 / 0.6);
-}
-
-@utility glass {
-  background-color: rgb(255 255 255 / 0.72);
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-}
-
-@utility glass-dark {
-  background-color: rgb(6 17 43 / 0.55);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-}
-
-/* Blueprint grid backgrounds */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(6 17 43 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(6 17 43 / 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-@utility bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-@utility mask-fade-b {
-  mask-image: linear-gradient(to bottom, black 40%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent);
+@utility shadow-card-hover {
+  box-shadow: 0 2px 4px rgb(0 21 61 / 0.05), 0 12px 24px -10px rgb(0 21 61 / 0.14);
 }
 
 @utility mask-fade-x {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-
-@utility text-gradient-brand {
-  background-image: linear-gradient(100deg, var(--color-brand-bright) 10%, var(--color-ember) 90%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-@utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.14);
-}
-
-@utility font-wide {
-  font-stretch: 118%;
-}
-
-@utility font-extra-wide {
-  font-stretch: 125%;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 @utility scrollbar-none {
@@ -226,14 +90,13 @@
   }
 
   [id] {
-    scroll-margin-top: 6.5rem;
+    scroll-margin-top: 6rem;
   }
 
   body {
-    background-color: var(--color-paper);
+    background-color: #ffffff;
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -241,7 +104,7 @@
 
   ::selection {
     background: var(--color-brand);
-    color: #fff;
+    color: #ffffff;
   }
 
   h1,
@@ -256,7 +119,7 @@
   h2,
   h3,
   h4 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -266,7 +129,7 @@
 
   :focus-visible {
     outline: 2px solid var(--color-brand);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -284,92 +147,64 @@
 }
 
 /* ------------------------------------------------------------------
-   Components
+   Components — Clean architectural merchant controls
 ------------------------------------------------------------------- */
 @layer components {
   .btn {
-    @apply relative inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-display text-[15px] font-semibold tracking-tight whitespace-nowrap transition-all duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-5 font-display text-sm font-semibold tracking-tight whitespace-nowrap transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-sm {
-    @apply h-10 px-4 text-sm;
+    @apply h-9 px-3.5 text-[13px];
   }
   .btn-lg {
-    @apply h-14 px-8 text-base;
+    @apply h-12 px-6 text-[15px];
   }
   .btn-primary {
-    @apply bg-brand text-white shadow-[0_10px_30px_-10px_rgb(220_10_20/0.7)] hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_16px_36px_-12px_rgb(220_10_20/0.75)];
+    @apply bg-brand text-white hover:bg-brand-dark;
   }
   .btn-dark {
-    @apply bg-ink text-white shadow-[0_10px_30px_-12px_rgb(6_17_43/0.6)] hover:-translate-y-0.5 hover:bg-steel;
+    @apply bg-ink text-white hover:bg-steel;
   }
   .btn-light {
-    @apply bg-white text-ink shadow-soft hover:-translate-y-0.5 hover:bg-concrete;
+    @apply bg-white text-ink hover:bg-concrete;
   }
   .btn-outline {
-    @apply border border-ink/15 bg-white text-ink hover:border-ink/40 hover:bg-concrete;
+    @apply border border-ink/25 bg-white text-ink hover:border-ink hover:bg-concrete/60;
   }
   .btn-outline-light {
-    @apply border border-white/25 bg-white/5 text-white backdrop-blur-md hover:border-white/50 hover:bg-white/15;
+    @apply border border-white/45 bg-transparent text-white hover:border-white hover:bg-white hover:text-ink;
   }
   .btn-whatsapp {
-    @apply bg-whatsapp text-ink shadow-[0_10px_30px_-12px_rgb(37_211_102/0.7)] hover:-translate-y-0.5 hover:bg-whatsapp-dark;
-  }
-  .btn-ghost {
-    @apply text-ink hover:bg-ink/5;
+    @apply bg-whatsapp text-navy font-semibold hover:bg-whatsapp-dark;
   }
 
   .input {
-    @apply h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink shadow-[inset_0_1px_2px_rgb(6_17_43/0.04)] transition-[border-color,box-shadow] duration-150 placeholder:text-muted/60 focus:border-brand/60 focus:ring-4 focus:ring-brand/10 focus:outline-none;
+    @apply h-11 w-full rounded-md border border-line-strong bg-white px-3.5 text-sm text-ink transition-colors duration-150 placeholder:text-muted/65 focus:border-ink focus:ring-2 focus:ring-ink/10 focus:outline-none;
   }
   textarea.input {
-    @apply h-auto py-3;
+    @apply h-auto py-2.5;
   }
   select.input {
-    @apply cursor-pointer truncate pr-10;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23586581'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
-    background-size: 1.25rem;
-    background-position: right 0.85rem center;
-    background-repeat: no-repeat;
+    @apply cursor-pointer truncate pr-8;
   }
+
   .label {
-    @apply block text-[13px] font-semibold tracking-tight text-ink;
+    @apply block text-xs font-semibold tracking-wide text-ink;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.2em] uppercase;
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase;
   }
   .card {
-    @apply rounded-2xl border border-line bg-white;
+    @apply rounded-lg border border-line bg-white;
   }
 
-  /* Section headings */
   .section-title {
-    @apply font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl;
-    font-stretch: 112%;
+    @apply font-display text-3xl leading-[1.05] font-bold tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem];
   }
   .section-lead {
-    @apply mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg;
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-muted;
   }
-
-  /* Pill tag / chip */
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink;
-  }
-
-  /* Scroll-driven reveal (progressive enhancement; no JS) */
-  .reveal {
-    opacity: 1;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
-    }
+    @apply inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink;
   }
 }

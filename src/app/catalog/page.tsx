@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 function CatalogFallback() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
         {Array.from({ length: 8 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-96 animate-pulse rounded-3xl border border-line bg-white p-4"
+            className="h-88 animate-pulse rounded-lg border border-line bg-paper p-4"
           />
         ))}
       </div>
@@ -32,11 +32,11 @@ export default function CatalogPage() {
     <div className="bg-paper">
       <PageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Catalog" }]}
-        title="Hardware & materials catalog"
+        title="Hardware & Materials Catalog"
         description={`Browse ${PRODUCTS.length} stocked lines by department. Add items to your Quote List and receive itemised RWF pricing on a formal proforma.`}
         action={
           <Link href="/quote" className="btn btn-primary">
-            Custom BOQ quote
+            Custom BOQ Quote
             <ArrowRight className="h-4 w-4" />
           </Link>
         }

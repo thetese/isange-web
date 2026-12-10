@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 interface SearchBarProps {
   size?: "md" | "lg";
@@ -29,53 +29,60 @@ export function SearchBar({ size = "md", variant = "dark", className = "" }: Sea
       <form
         role="search"
         onSubmit={handleSubmit}
-        className={`group relative flex w-full items-center rounded-full bg-white p-1.5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] ring-1 ring-white/20 transition-shadow focus-within:ring-4 focus-within:ring-brand/30 ${className}`.trim()}
+        className={`flex w-full overflow-hidden rounded-md bg-white shadow-card-hover ring-1 ring-black/15 focus-within:ring-2 focus-within:ring-brand ${className}`.trim()}
       >
-        <Search className="pointer-events-none ml-4 h-5 w-5 shrink-0 text-muted" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search cement, rebar, Makita, PPR pipes, SKU..."
-          aria-label="Search hardware catalog"
-          className="h-12 w-full min-w-0 bg-transparent px-3 text-base text-ink placeholder:text-muted/70 focus:outline-none"
-        />
-        <button type="submit" aria-label="Search" className="btn btn-primary h-12 shrink-0 px-5 sm:px-6">
-          <span className="hidden sm:inline">Search</span>
-          <ArrowRight className="h-4 w-4" />
+        <div className="relative flex flex-1 items-center">
+          <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-muted" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search cement, rebar, Makita, PPR pipes, SKU..."
+            aria-label="Search hardware catalog"
+            className="h-12 w-full min-w-0 bg-transparent pl-10 pr-3 text-sm text-ink placeholder:text-muted/75 focus:outline-none sm:text-[15px]"
+          />
+        </div>
+        <button
+          type="submit"
+          aria-label="Search"
+          className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 bg-brand px-5 font-display text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:px-6"
+        >
+          <span>Search</span>
         </button>
       </form>
     );
   }
 
-  const surface =
+  const borderClass =
     variant === "light"
-      ? "bg-concrete/80 ring-line hover:bg-concrete focus-within:bg-white focus-within:ring-brand/40"
-      : "bg-white/10 ring-white/15 focus-within:ring-white/40";
+      ? "border-line-strong bg-paper focus-within:border-ink focus-within:bg-white"
+      : "border-white/25 bg-white/10 focus-within:border-white";
 
   return (
     <form
       role="search"
       onSubmit={handleSubmit}
-      className={`relative flex h-11 w-full items-center rounded-full ring-1 transition-all ${surface} ${className}`.trim()}
+      className={`flex h-10 w-full overflow-hidden rounded-md border transition-colors ${borderClass} ${className}`.trim()}
     >
-      <Search className="pointer-events-none absolute left-4 h-4 w-4 text-muted" />
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search products, brands, SKU..."
-        aria-label="Search hardware catalog"
-        className={`h-full w-full min-w-0 rounded-full bg-transparent pl-10 pr-11 text-sm focus:outline-none ${
-          variant === "light" ? "text-ink placeholder:text-muted/80" : "text-white placeholder:text-white/60"
-        }`}
-      />
+      <div className="relative flex flex-1 items-center">
+        <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted" />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search products, SKU..."
+          aria-label="Search hardware catalog"
+          className={`h-full w-full min-w-0 bg-transparent pl-9 pr-2 text-sm focus:outline-none ${
+            variant === "light" ? "text-ink placeholder:text-muted/75" : "text-white placeholder:text-white/60"
+          }`}
+        />
+      </div>
       <button
         type="submit"
         aria-label="Search"
-        className="absolute right-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-brand"
+        className="flex h-full w-10 shrink-0 cursor-pointer items-center justify-center border-l border-line bg-white text-ink transition-colors hover:bg-ink hover:text-white"
       >
-        <ArrowRight className="h-4 w-4" />
+        <Search className="h-4 w-4" />
       </button>
     </form>
   );

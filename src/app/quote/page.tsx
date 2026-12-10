@@ -14,7 +14,7 @@ export default function QuotePage() {
     <div className="bg-paper">
       <PageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Bulk Quote & BOQ" }]}
-        title="Contractor bulk quote & BOQ request"
+        title="Contractor Bulk Quote & BOQ Request"
         description="Review your selected hardware supplies, add unlisted BOQ materials, and generate an official proforma reference from our Gisozi depot."
       />
 

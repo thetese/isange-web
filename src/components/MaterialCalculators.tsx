@@ -152,11 +152,11 @@ export function MaterialCalculators() {
 
   return (
     <div className="mt-8">
-      {/* Tab Strip */}
+      {/* Structured Tab Strip */}
       <div
         role="tablist"
         aria-label="Material calculators"
-        className="flex w-full gap-1 overflow-x-auto scrollbar-none rounded-full bg-concrete p-1 ring-1 ring-line sm:inline-flex sm:w-auto"
+        className="flex gap-2 overflow-x-auto scrollbar-none border-b border-line"
       >
         {(
           [
@@ -173,13 +173,13 @@ export function MaterialCalculators() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 font-display text-sm font-semibold tracking-tight whitespace-nowrap transition-all duration-200 sm:px-5 ${
+              className={`-mb-px inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 border-b-2 px-4 font-display text-sm font-semibold whitespace-nowrap transition-colors ${
                 isSelected
-                  ? "bg-ink text-white shadow-soft"
-                  : "text-muted hover:bg-white/70 hover:text-ink"
+                  ? "border-brand text-ink"
+                  : "border-transparent text-muted hover:text-ink"
               }`}
             >
-              <Calculator className={`h-4 w-4 ${isSelected ? "text-brand-bright" : "text-muted"}`} />
+              <Calculator className={`h-4 w-4 ${isSelected ? "text-brand" : "text-muted"}`} />
               {tab.label}
             </button>
           );
@@ -187,7 +187,7 @@ export function MaterialCalculators() {
       </div>
 
       {/* Calculator Panel */}
-      <div className="card mt-5 overflow-hidden rounded-3xl shadow-lift">
+      <div className="mt-5 overflow-hidden rounded-lg border border-line bg-white shadow-subtle">
         {activeTab === "concrete" ? (
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="p-5 sm:p-7 lg:col-span-7">
@@ -272,62 +272,59 @@ export function MaterialCalculators() {
                   </select>
                 </div>
               </div>
-              <p className="mt-5 rounded-xl bg-concrete px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+              <p className="mt-5 border-t border-line pt-4 text-xs text-muted">
                 Includes 1.54× dry-volume factor and 5% site wastage (50 kg cement bag ≈ 0.0347 m³).
               </p>
             </div>
 
-            <div className="relative isolate flex flex-col justify-between overflow-hidden bg-ink p-5 text-white sm:p-7 lg:col-span-5">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-70"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
-              />
+            <div className="flex flex-col justify-between bg-ink p-5 text-white sm:p-7 lg:col-span-5">
               {concreteValid ? (
                 <>
                   <div>
-                    <p className="eyebrow text-white/75">
-                      <span className="h-2 w-2 rounded-full bg-brand" />
-                      Estimated Quantities
-                    </p>
-                    <div className="mt-4 grid grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Wet Volume</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                    <p className="eyebrow text-white/60">Estimated Quantities</p>
+                    <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-white/15 py-5">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Wet Volume
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {wetVol.toFixed(2)} m³
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Cement (50kg)</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Cement (50kg)
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {cementBags} bags
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">River Sand</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          River Sand
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {sandM3.toFixed(2)} m³
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Aggregate</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Aggregate
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {aggregateM3.toFixed(2)} m³
-                        </p>
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="mt-6 flex flex-col gap-2.5">
                     <button
                       type="button"
                       onClick={() => handleAddProduct(selectedCement.slug, cementBags)}
-                      className="btn btn-outline-light h-auto min-h-12 w-full py-3 text-center leading-snug whitespace-normal"
+                      className="btn btn-outline-light h-auto min-h-11 w-full py-2.5 text-center leading-snug whitespace-normal"
                     >
-                      <Plus className="h-4 w-4 text-brand-bright" />
+                      <Plus className="h-4 w-4 shrink-0" />
                       Add {cementBags} × {selectedCement.label.split(" (")[0]} to Quote List
                     </button>
                     <button
@@ -407,51 +404,50 @@ export function MaterialCalculators() {
                   />
                 </div>
               </div>
-              <p className="mt-5 rounded-xl bg-concrete px-3.5 py-2.5 text-xs leading-relaxed text-muted">BS 4449 nominal mass (d²/162)</p>
+              <p className="mt-5 border-t border-line pt-4 text-xs text-muted">
+                BS 4449 nominal mass calculation (d² / 162).
+              </p>
             </div>
 
-            <div className="relative isolate flex flex-col justify-between overflow-hidden bg-ink p-5 text-white sm:p-7 lg:col-span-5">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-70"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
-              />
+            <div className="flex flex-col justify-between bg-ink p-5 text-white sm:p-7 lg:col-span-5">
               {rebarValid ? (
                 <>
                   <div>
-                    <p className="eyebrow text-white/75">
-                      <span className="h-2 w-2 rounded-full bg-brand" />
-                      Rebar Mass &amp; Tonnage
-                    </p>
-                    <div className="mt-4 grid grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Mass / Metre</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                    <p className="eyebrow text-white/60">Rebar Mass &amp; Tonnage</p>
+                    <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-white/15 py-5">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Mass / Metre
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {rebarKgPerM.toFixed(2)} kg/m
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Weight / Bar</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Weight / Bar
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {rebarPerBar.toFixed(2)} kg
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Total Weight</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Total Weight
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {rebarTotalKg.toFixed(2)} kg
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Metric Tonnes</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Metric Tonnes
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {rebarTonnes.toFixed(3)} t
-                        </p>
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                     <p className="mt-3 font-mono text-xs text-white/75">
                       Est. binding wire (~1.2%): ~{bindingWireKg.toFixed(2)} kg
                     </p>
@@ -462,9 +458,9 @@ export function MaterialCalculators() {
                       <button
                         type="button"
                         onClick={() => handleAddProduct("deformed-steel-rebar-y12-12m", rebarCount)}
-                        className="btn btn-outline-light h-auto min-h-12 w-full py-3 text-center leading-snug whitespace-normal"
+                        className="btn btn-outline-light h-auto min-h-11 w-full py-2.5 text-center leading-snug whitespace-normal"
                       >
-                        <Plus className="h-4 w-4 text-brand-bright" />
+                        <Plus className="h-4 w-4 shrink-0" />
                         Add {Math.ceil(rebarCount)} × Y12 12 m bars to Quote List
                       </button>
                     ) : null}
@@ -574,51 +570,50 @@ export function MaterialCalculators() {
                   />
                 </div>
               </div>
-              <p className="mt-5 rounded-xl bg-concrete px-3.5 py-2.5 text-xs leading-relaxed text-muted">EN 10219 approx., steel 7.85 g/cm³</p>
+              <p className="mt-5 border-t border-line pt-4 text-xs text-muted">
+                EN 10219 approx., structural steel density 7.85 g/cm³.
+              </p>
             </div>
 
-            <div className="relative isolate flex flex-col justify-between overflow-hidden bg-ink p-5 text-white sm:p-7 lg:col-span-5">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-grid-light opacity-70"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-brand/30 blur-3xl"
-              />
+            <div className="flex flex-col justify-between bg-ink p-5 text-white sm:p-7 lg:col-span-5">
               {hollowValid ? (
                 <>
                   <div>
-                    <p className="eyebrow text-white/75">
-                      <span className="h-2 w-2 rounded-full bg-brand" />
-                      Section Weight &amp; Tonnage
-                    </p>
-                    <div className="mt-4 grid grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Mass / Metre</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                    <p className="eyebrow text-white/60">Section Weight &amp; Tonnage</p>
+                    <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-white/15 py-5">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Mass / Metre
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {hollowKgPerM.toFixed(2)} kg/m
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Weight / Bar</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Weight / Bar
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {hollowPerBar.toFixed(2)} kg
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Total Weight</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Total Weight
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {hollowTotalKg.toFixed(2)} kg
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Metric Tonnes</p>
-                        <p className="mt-1 font-display text-xl font-bold tracking-tight tabular-nums text-white sm:text-2xl">
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+                          Metric Tonnes
+                        </dt>
+                        <dd className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                           {hollowTonnes.toFixed(3)} t
-                        </p>
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="mt-6 flex flex-col gap-2.5">
@@ -634,9 +629,9 @@ export function MaterialCalculators() {
                             hollowCount,
                           )
                         }
-                        className="btn btn-outline-light h-auto min-h-12 w-full py-3 text-center leading-snug whitespace-normal"
+                        className="btn btn-outline-light h-auto min-h-11 w-full py-2.5 text-center leading-snug whitespace-normal"
                       >
-                        <Plus className="h-4 w-4 text-brand-bright" />
+                        <Plus className="h-4 w-4 shrink-0" />
                         Add {Math.ceil(hollowCount)} × SHS 40×40×2mm (6 m) to Quote List
                       </button>
                     ) : null}

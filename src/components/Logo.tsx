@@ -8,13 +8,13 @@ interface LogoProps {
 export function Logo({ variant = "dark" }: LogoProps) {
   if (variant === "light") {
     return (
-      <span className="inline-flex select-none items-center rounded-2xl bg-white px-4 py-2.5 shadow-soft">
+      <span className="inline-flex select-none items-center rounded bg-white px-3 py-2">
         <Image
           src="/images/isange-logo.png"
           alt="Isange Hardware Ltd"
           width={770}
           height={534}
-          className="h-12 w-auto object-contain"
+          className="h-11 w-auto object-contain"
         />
       </span>
     );
@@ -28,7 +28,7 @@ export function Logo({ variant = "dark" }: LogoProps) {
         width={770}
         height={534}
         priority
-        className="h-10 w-auto object-contain mix-blend-multiply sm:h-12"
+        className="h-10 w-auto object-contain sm:h-11"
       />
     </span>
   );

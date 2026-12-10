@@ -24,17 +24,7 @@ function useMediaQuery(query: string, initial: boolean): boolean {
   return matches;
 }
 
-/**
- * Decorative looping background video for the homepage hero.
- *
- * - Renders nothing server-side; the hero's static image stays visible underneath and is
- *   what shows if video is skipped, blocked or still loading.
- * - Starts only after the page is idle so it never competes with the hero image (LCP).
- * - Skipped for users who prefer reduced motion, enabled data-saver, or are on 2G.
- * - Pauses while scrolled out of view, and has a visible pause button (WCAG 2.2.2).
- */
 export function HeroVideo() {
-  // Assume reduced motion until we know otherwise, so nothing autoplays before the check.
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", true);
   const portrait = useMediaQuery("(orientation: portrait)", false);
 
@@ -52,7 +42,6 @@ export function HeroVideo() {
   const enabled = ready && !reducedMotion;
   const shouldPlay = enabled && inView && !userPaused;
 
-  // Wait for an idle moment, and skip entirely on slow or data-saving connections.
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
     if (
@@ -71,12 +60,10 @@ export function HeroVideo() {
     return () => window.clearTimeout(id);
   }, []);
 
-  // Start over from the first clip when the device is rotated.
   useEffect(() => {
     setActive(0);
   }, [portrait]);
 
-  // Pause when the hero is scrolled out of view to save battery and data.
   useEffect(() => {
     const element = wrapperRef.current;
     if (!element || typeof IntersectionObserver === "undefined") return;
@@ -136,12 +123,12 @@ export function HeroVideo() {
           type="button"
           onClick={() => setUserPaused((paused) => !paused)}
           aria-label={userPaused ? "Play background video" : "Pause background video"}
-          className="pointer-events-auto absolute bottom-4 right-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full glass-dark text-white ring-1 ring-white/25 transition-all hover:scale-105 hover:bg-ink/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="pointer-events-auto absolute right-4 top-4 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/35 bg-navy/75 text-white transition-colors hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {userPaused ? (
-            <Play className="h-4 w-4 translate-x-0.5" aria-hidden="true" />
+            <Play className="h-3.5 w-3.5 translate-x-0.5" aria-hidden="true" />
           ) : (
-            <Pause className="h-4 w-4" aria-hidden="true" />
+            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
           )}
         </button>
       ) : null}

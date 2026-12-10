@@ -9,10 +9,9 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { QuoteDrawer } from "@/components/QuoteDrawer";
 import { Toast } from "@/components/Toast";
 
-// Variable Archivo with the width axis: lets headlines run wide and industrial.
 const archivo = Archivo({
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["600", "700", "800"],
   variable: "--font-archivo",
   display: "swap",
 });
@@ -31,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#06112b",
+  themeColor: "#001e56",
 };
 
 export const metadata: Metadata = {
@@ -62,7 +61,7 @@ export default function RootLayout({
       lang="en"
       className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-paper text-ink font-sans overflow-x-hidden pb-24 md:pb-0 print:pb-0">
+      <body className="min-h-screen flex flex-col bg-white text-ink font-sans overflow-x-hidden pb-16 md:pb-0 print:pb-0">
         <QuoteCartProvider>
           <Header />
           <main className="flex-1">{children}</main>

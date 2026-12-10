@@ -301,21 +301,17 @@ export function QuoteFormClient() {
 
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="card animate-fade-up overflow-hidden rounded-3xl shadow-lift">
-          <div className="relative isolate flex flex-col gap-5 overflow-hidden bg-linear-to-br from-emerald-500 to-emerald-700 px-6 py-7 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-20 -z-10 h-56 w-56 rounded-full bg-white/15 blur-3xl"
-            />
+        <div className="card overflow-hidden shadow-subtle">
+          <div className="flex flex-col gap-5 bg-emerald-700 px-6 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/30">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white/15 text-white">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/80">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/80">
                   Quote Request Logged
                 </span>
-                <h2 className="mt-1 font-display font-wide text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
                   Proforma Request Received
                 </h2>
                 <p className="mt-1 text-sm text-white/90">
@@ -325,7 +321,7 @@ export function QuoteFormClient() {
               </div>
             </div>
 
-            <div className="shrink-0 rounded-xl bg-white/95 px-4 py-3 text-left text-ink shadow-soft ring-1 ring-white/40 sm:text-right">
+            <div className="shrink-0 rounded-md bg-white px-4 py-3 text-left text-ink sm:text-right">
               <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted">
                 Quote Reference
               </span>
@@ -350,7 +346,7 @@ export function QuoteFormClient() {
           </div>
 
           <div className="p-6 sm:p-8">
-            <div className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-concrete/70 p-5 text-sm sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 rounded-md border border-line bg-paper p-5 text-sm sm:grid-cols-3">
               <div>
                 <span className="block font-mono text-[11px] uppercase tracking-wider text-muted">
                   Contact
@@ -386,7 +382,7 @@ export function QuoteFormClient() {
             </div>
 
             {confirmation.items.length > 0 ? (
-              <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+              <div className="mt-6 overflow-x-auto rounded-md border border-line">
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-line bg-concrete font-mono text-[11px] uppercase tracking-wider text-muted">
                     <tr>
@@ -412,7 +408,7 @@ export function QuoteFormClient() {
             ) : null}
 
             {confirmation.customItems.length > 0 ? (
-              <div className="mt-5 rounded-2xl border border-line p-5">
+              <div className="mt-5 rounded-md border border-line p-5">
                 <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                   Additional Unlisted BOQ Items
                 </h3>
@@ -428,12 +424,12 @@ export function QuoteFormClient() {
             ) : null}
 
             {attachments.length > 0 ? (
-              <div className="card mt-6 border-brand/20 bg-brand/[0.03] p-5">
+              <div className="card mt-6 border-l-4 border-l-brand bg-paper p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold tracking-tight text-ink">
+                  <h3 className="font-display text-lg font-bold text-ink">
                     Send your {attachments.length} BOQ file(s)
                   </h3>
-                  <span className="rounded-full bg-ink px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
+                  <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
                     {confirmation.quoteReference}
                   </span>
                 </div>
@@ -507,10 +503,10 @@ export function QuoteFormClient() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Column: Selected Quote List + Unlisted BOQ & Files */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="card overflow-hidden shadow-soft">
-            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-7 sm:py-5">
+          <div className="card overflow-hidden shadow-subtle">
+            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-semibold text-white shadow-soft">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ink font-mono text-xs font-bold text-white">
                   01
                 </span>
                 <div>
@@ -532,7 +528,7 @@ export function QuoteFormClient() {
 
             <div className="p-5 sm:p-7">
               {resolvedItems.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-line bg-concrete/50 px-4 py-8 text-center">
+                <div className="rounded-md border border-dashed border-line-strong bg-paper px-4 py-8 text-center">
                   <p className="text-sm text-muted">No catalog items in your Quote List yet.</p>
                   <p className="mt-1 text-xs text-muted">
                     Add catalog items or enter custom BOQ lines and attachments below.
@@ -545,7 +541,7 @@ export function QuoteFormClient() {
                 <div className="divide-y divide-line">
                   {resolvedItems.map((item) => (
                     <div key={item.product.id} className="flex gap-3 py-3.5 first:pt-0">
-                      <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-concrete">
+                      <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded border border-line bg-concrete">
                         <Image
                           src={item.product.image}
                           alt={item.product.name}
@@ -572,23 +568,23 @@ export function QuoteFormClient() {
                           {item.product.sku} • per {item.product.unit}
                         </p>
                         <div className="mt-2 flex items-center justify-between">
-                          <div className="inline-flex h-11 items-center rounded-full border border-line bg-white p-1">
+                          <div className="inline-flex h-9 items-center overflow-hidden rounded border border-line-strong bg-white">
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                               aria-label="Decrease quantity"
-                              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-concrete"
+                              className="flex h-full w-9 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-concrete"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <span className="flex min-w-9 items-center justify-center font-mono text-sm font-semibold tabular-nums text-ink">
+                            <span className="flex min-w-9 items-center justify-center border-x border-line font-mono text-xs font-bold tabular-nums text-ink">
                               {item.quantity}
                             </span>
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                               aria-label="Increase quantity"
-                              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-concrete"
+                              className="flex h-full w-9 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-concrete"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -613,9 +609,9 @@ export function QuoteFormClient() {
             </div>
           </div>
 
-          <div className="card overflow-hidden bg-concrete/60 shadow-soft">
-            <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-7 sm:py-5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-semibold text-white shadow-soft">
+          <div className="card overflow-hidden bg-white shadow-subtle">
+            <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ink font-mono text-xs font-bold text-white">
                 02
               </span>
               <div>
@@ -690,11 +686,9 @@ export function QuoteFormClient() {
                 />
                 <label
                   htmlFor="boq-files"
-                  className="flex w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-line bg-white/70 px-4 py-6 text-center font-display text-sm font-semibold tracking-tight text-ink transition-colors hover:border-brand/50 hover:bg-brand/5 peer-focus-visible:border-brand/60 peer-focus-visible:ring-4 peer-focus-visible:ring-brand/15"
+                  className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-line-strong bg-paper px-4 py-6 text-center font-display text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-concrete/70 peer-focus-visible:border-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ink/15"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                    <Paperclip className="h-4 w-4" />
-                  </span>
+                  <Paperclip className="h-5 w-5 text-brand" />
                   Attach BOQ / drawings / photo of list
                 </label>
 
@@ -740,9 +734,9 @@ export function QuoteFormClient() {
 
         {/* Right Column: Contractor / Customer Details Form */}
         <div className="lg:col-span-7">
-          <form onSubmit={handleSubmit} className="card overflow-hidden shadow-soft">
-            <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-7 sm:py-5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-xs font-semibold text-white shadow-soft">
+          <form onSubmit={handleSubmit} className="card overflow-hidden shadow-subtle">
+            <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ink font-mono text-xs font-bold text-white">
                 03
               </span>
               <div>
@@ -902,7 +896,7 @@ export function QuoteFormClient() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn btn-primary h-14 flex-1"
+                  className="btn btn-primary btn-lg flex-1"
                 >
                   <Send className="h-4 w-4" />
                   {isSubmitting ? "Submitting Quote Request..." : "Submit Official Quote Request"}
@@ -912,7 +906,7 @@ export function QuoteFormClient() {
                   href={buildWhatsAppUrl(buildFullWhatsAppSummary())}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-whatsapp h-14"
+                  className="btn btn-whatsapp btn-lg"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Send via WhatsApp

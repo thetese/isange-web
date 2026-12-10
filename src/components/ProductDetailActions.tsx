@@ -32,11 +32,9 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
   return (
     <div className="space-y-4 print:hidden">
       {product.bulkDiscountPercent > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand/20 bg-brand/[0.04] px-4 py-3.5 text-sm text-ink">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line border-l-4 border-l-brand bg-paper px-4 py-3 text-sm text-ink">
           <div className="flex items-start gap-2.5 sm:items-center">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-              <Tag className="h-4 w-4" />
-            </span>
+            <Tag className="mt-0.5 h-4 w-4 shrink-0 text-brand sm:mt-0" />
             <span>
               <strong>Contractor volumes:</strong> ordering{" "}
               <strong>
@@ -48,24 +46,24 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           <button
             type="button"
             onClick={() => setQuantity(product.bulkMinQty)}
-            className="btn btn-dark btn-sm h-9 shrink-0 font-mono text-xs"
+            className="btn btn-dark btn-sm shrink-0 font-mono text-xs"
           >
             Set {product.bulkMinQty}
           </button>
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 shadow-soft">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-paper p-4">
         <div>
           <label htmlFor="detail-qty" className="label">
             Quantity ({product.unit})
           </label>
-          <div className="mt-2 inline-flex h-12 items-center rounded-full border border-line bg-concrete/60 p-1">
+          <div className="mt-1.5 inline-flex h-11 items-center overflow-hidden rounded-md border border-line-strong bg-white">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="Decrease quantity"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-white"
+              className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-concrete"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -76,13 +74,13 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
               max={9999}
               value={quantity}
               onChange={(e) => handleQtyChange(e.target.value)}
-              className="w-20 bg-transparent text-center font-mono text-base font-bold tabular-nums text-ink focus:outline-none"
+              className="h-full w-20 border-x border-line bg-white text-center font-mono text-sm font-bold tabular-nums text-ink focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(9999, q + 1))}
               aria-label="Increase quantity"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-white"
+              className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-concrete"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -90,12 +88,12 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
         </div>
 
         <div className="text-left sm:text-right">
-          <span className="eyebrow text-muted">Proforma pricing</span>
+          <span className="eyebrow text-muted">Proforma Pricing</span>
           <p className="mt-1 text-xs text-muted">Itemised in RWF with EBM VAT</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <button
           type="button"
           onClick={() => {
@@ -104,7 +102,7 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           }}
           className="btn btn-primary"
         >
-          Request a quote
+          Request a Quote
           <ArrowRight className="h-4 w-4" />
         </button>
 
@@ -117,7 +115,7 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           className="btn btn-dark"
         >
           <ShoppingBag className="h-4 w-4" />
-          Add to quote list
+          Add to Quote List
         </button>
 
         <a
@@ -130,13 +128,9 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           Order on WhatsApp
         </a>
 
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="btn btn-outline"
-        >
+        <button type="button" onClick={() => window.print()} className="btn btn-outline">
           <Printer className="h-4 w-4" />
-          Print spec sheet
+          Print Spec Sheet
         </button>
       </div>
     </div>
