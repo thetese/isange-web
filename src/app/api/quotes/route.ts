@@ -61,10 +61,15 @@ export async function POST(request: Request) {
     channels = await deliverQuote(quote);
   } catch (error) {
     // The customer's input was fine; our hand-off to the sales team failed.
-    console.error("[quotes] Failed to deliver quote request", quote.quoteReference, error);
+    const errCode =
+      typeof error === "object" && error !== null && "code" in error && typeof error.code === "string"
+        ? error.code
+        : "UNKNOWN";
+    console.error("[quotes] Failed to deliver quote request", quote.quoteReference, errCode, error);
     return jsonError(
       "We couldn't register your quote request right now. Please try again, or send it via WhatsApp.",
       502,
+      { "X-Quote-Delivery-Error": errCode },
     );
   }
 

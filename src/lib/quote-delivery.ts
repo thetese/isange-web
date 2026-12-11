@@ -1,6 +1,9 @@
+import dns from "node:dns";
 import nodemailer from "nodemailer";
 import type { Quote } from "@/lib/quote";
 import { SITE_CONFIG } from "@/lib/site-config";
+
+dns.setDefaultResultOrder("ipv4first");
 
 const WEBHOOK_TIMEOUT_MS = 8_000;
 const SMTP_TIMEOUT_MS = 10_000;
@@ -156,28 +159,34 @@ function renderQuoteEmailHtml(quote: Quote, heading: string, intro: string): str
     </div>`;
 }
 
+function cleanEnv(value: string | undefined): string {
+  if (!value) return "";
+  return value.trim().replace(/^["']+|["']+$/g, "").trim();
+}
+
 function getSmtpConfig() {
-  const rawPass = (
-    process.env.SMTP_PASS ||
-    process.env.SMTP_PASSWORD
-  )?.trim();
+  const rawPass = cleanEnv(process.env.SMTP_PASS || process.env.SMTP_PASSWORD);
   if (!rawPass) return null;
 
-  const user = (
+  const user = cleanEnv(
     process.env.SMTP_USER ||
-    process.env.SMTP_USERNAME ||
-    process.env.SMTP_EMAIL ||
-    process.env.QUOTE_TO_EMAIL ||
-    SITE_CONFIG.email
-  ).trim();
+      process.env.SMTP_USERNAME ||
+      process.env.SMTP_EMAIL ||
+      process.env.QUOTE_TO_EMAIL ||
+      SITE_CONFIG.email,
+  );
   if (!user) return null;
 
-  const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
-  const parsedPort = Number(process.env.SMTP_PORT?.trim() || "465");
-  const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 465;
+  const rawHost = cleanEnv(process.env.SMTP_HOST) || "smtp.gmail.com";
+  const host =
+    rawHost.toLowerCase() === "gmail.com" || rawHost.toLowerCase() === "mail.gmail.com"
+      ? "smtp.gmail.com"
+      : rawHost;
+  const parsedPort = Number(cleanEnv(process.env.SMTP_PORT) || "465");
+  const port = Number.isFinite(parsedPort) && parsedPort > 0 && parsedPort !== 25 ? parsedPort : 465;
   const pass = rawPass.replace(/\s+/g, "");
-  const from = process.env.SMTP_FROM?.trim() || `"${SITE_CONFIG.name}" <${user}>`;
-  const to = process.env.QUOTE_TO_EMAIL?.trim() || SITE_CONFIG.email;
+  const from = cleanEnv(process.env.SMTP_FROM) || `"${SITE_CONFIG.name}" <${user}>`;
+  const to = cleanEnv(process.env.QUOTE_TO_EMAIL) || SITE_CONFIG.email;
 
   return {
     host,
@@ -205,6 +214,9 @@ async function sendQuoteEmails(quote: Quote): Promise<boolean> {
     connectionTimeout: SMTP_TIMEOUT_MS,
     greetingTimeout: SMTP_TIMEOUT_MS,
     socketTimeout: SMTP_TIMEOUT_MS,
+    tls: {
+      servername: smtp.host,
+    },
   });
 
   const plainText = formatQuoteSummary(quote);
