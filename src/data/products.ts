@@ -216,7 +216,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cement-prime-rutare-32.jpg",
+    image: "/images/cement-prime-rutare-32.webp",
     shortDescription:
       "Locally milled Musanze composite cement (Sima ya Prime 32.5) offering smooth workability for everyday kubaka, masonry mortar, blocs-ciment, and residential concrete.",
     specs: [
@@ -267,7 +267,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cement-anjia-32.jpg",
+    image: "/images/cement-anjia-32.webp",
     shortDescription:
       "Versatile Muhanga composite cement (Sima ya Anjia 32.5) widely used for kubaka, concrete block-making (blocs-ciment), chape/screeding, and residential slabs.",
     specs: [
@@ -292,7 +292,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cement-anjia-42.jpg",
+    image: "/images/cement-anjia-42.webp",
     shortDescription:
       "High-performance 42.5N Muhanga cement (Sima ya Anjia 42.5 / Ciment Béton) for reinforced concrete dalle, columns, commercial builds, water tanks, and civil works.",
     specs: [
@@ -318,7 +318,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cement-hima-multipurpose-32.jpg",
+    image: "/images/cement-hima-multipurpose-32.webp",
     shortDescription:
       "Trusted East African multipurpose cement (Sima ya Hima 32.5) balancing smooth workability and steady strength gain for everyday kubaka, chape, and general concrete.",
     specs: [
@@ -343,7 +343,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cement-hima-fundi-22.jpg",
+    image: "/images/cement-hima-fundi-22.webp",
     shortDescription:
       "Dedicated masonry and plastering cement (Sima ya Fundi 22.5) designed for easy troweling, minimal rebound waste, and smooth guhoma / crépissage wall finishes.",
     specs: [
@@ -368,7 +368,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cement-simba-32.jpg",
+    image: "/images/cement-simba-32.webp",
     shortDescription:
       "Rapid early-strength 32.5R cement (Sima ya Simba) preferred by Kigali contractors for quick formwork turnaround, blocs-ciment yards, and fast site schedules.",
     specs: [
