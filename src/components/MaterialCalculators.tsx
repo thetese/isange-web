@@ -26,7 +26,7 @@ const CEMENT_OPTIONS = [
   { slug: "high-strength-structural-cement-42-5n-50kg", label: "Prime Ramba 42.5N — Sima Béton / Dalle (50kg)" },
   { slug: "anjia-cem-ii-32-5n-50kg", label: "Anjia 32.5N — Sima ya Anjia 32.5 (50kg)" },
   { slug: "anjia-cem-ii-42-5n-50kg", label: "Anjia 42.5N — Sima Béton / Dalle (50kg)" },
-  { slug: "twiga-cement-plus-32-5n-50kg", label: "Twiga Cement Plus 32.5N — Sima ya Twiga (50kg)" },
+  { slug: "twiga-cement-plus-32-5n-50kg", label: "Twiga Cement PLUS+ 32.5R — Sima ya Twiga (50kg)" },
   { slug: "hima-multipurpose-32-5n-50kg", label: "Hima Multipurpose 32.5N — Sima ya Hima (50kg)" },
   { slug: "simba-cement-32-5r-50kg", label: "Simba 32.5R — Sima ya Simba (50kg)" },
 ] as const;

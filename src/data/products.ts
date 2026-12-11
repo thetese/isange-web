@@ -140,7 +140,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/shop-cement-bags-stack.webp",
+    image: "/images/cement-cimerwa-surecem.webp",
     shortDescription:
       "Rwanda's everyday general-purpose cement (Sima ya 32.5 / Ciment 32.5) from CIMERWA Bugarama — ideal for kubaka (masonry), blocs-ciment, chape, floor slabs, and plastering.",
     specs: [
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/prod-cement-42.jpg",
+    image: "/images/cement-cimerwa-surebuild.webp",
     shortDescription:
       "CIMERWA's high-strength 42.5N structural cement (Sima ya 42.5 / Ciment Béton) engineered for dalle (suspended slabs), poteaux (columns), poutres (beams), and heavy foundations.",
     specs: [
@@ -384,7 +384,7 @@ export const PRODUCTS: Product[] = [
     id: "prod-bm-22",
     slug: "twiga-cement-plus-32-5n-50kg",
     sku: "ISG-BM-122",
-    name: "Twiga Cement Plus 32.5N — Sima ya Twiga (50kg)",
+    name: "Twiga Cement PLUS+ 32.5R — Sima ya Twiga (50kg)",
     brand: "Twiga Cement",
     category: "building-materials",
     priceRwf: 0,
@@ -393,14 +393,14 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 0,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-cement-delivery-truck.webp",
+    image: "/images/cement-twiga-plus.webp",
     shortDescription:
-      "Well-known regional Twiga Cement Plus 32.5N (Sima ya Twiga) delivered in full truckloads for general concrete, kubaka, plastering, chape, and block-making.",
+      "Heidelberg Materials Twiga Cement PLUS+ Portland Limestone Cement (CEM II/B-L 32.5R · Sima ya Twiga) — rapid early-strength cement for kubaka, blocs-ciment, chape, slabs, and plastering.",
     specs: [
-      { label: "Strength Class", value: "CEM II/B-P 32.5N (Twiga Plus)" },
-      { label: "Local Trade Terms", value: "Sima ya Twiga · Twiga Plus 32.5 · Ciment 32.5" },
-      { label: "Bag Weight", value: "50 kg (Umufuka)" },
-      { label: "Origin", value: "East Africa (Regional Import)" },
+      { label: "Strength Class", value: "CEM II/B-L 32.5R (Portland Limestone)" },
+      { label: "Local Trade Terms", value: "Sima ya Twiga · Twiga PLUS+ 32.5R · Ciment 32.5" },
+      { label: "Manufacturer", value: "Heidelberg Materials Group (Twiga Cement)" },
+      { label: "Bag Weight", value: "50 kg net (Umufuka)" },
       { label: "Recommended Use", value: "Kubaka, Chape, Slabs, Blocs-ciment & Plastering" },
     ],
   },
