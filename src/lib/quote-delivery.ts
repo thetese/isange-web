@@ -157,16 +157,20 @@ function renderQuoteEmailHtml(quote: Quote, heading: string, intro: string): str
 }
 
 function getSmtpConfig() {
-  const user = (
-    process.env.SMTP_USER ||
-    process.env.SMTP_USERNAME ||
-    process.env.SMTP_EMAIL
-  )?.trim();
   const rawPass = (
     process.env.SMTP_PASS ||
     process.env.SMTP_PASSWORD
   )?.trim();
-  if (!user || !rawPass) return null;
+  if (!rawPass) return null;
+
+  const user = (
+    process.env.SMTP_USER ||
+    process.env.SMTP_USERNAME ||
+    process.env.SMTP_EMAIL ||
+    process.env.QUOTE_TO_EMAIL ||
+    SITE_CONFIG.email
+  ).trim();
+  if (!user) return null;
 
   const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
   const parsedPort = Number(process.env.SMTP_PORT?.trim() || "465");
