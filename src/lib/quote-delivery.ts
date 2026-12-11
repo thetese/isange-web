@@ -6,7 +6,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 dns.setDefaultResultOrder("ipv4first");
 
 const WEBHOOK_TIMEOUT_MS = 8_000;
-const SMTP_TIMEOUT_MS = 10_000;
+const SMTP_TIMEOUT_MS = 6_000;
 
 function escapeHtml(value: string): string {
   return value
@@ -177,13 +177,17 @@ function getSmtpConfig() {
   );
   if (!user) return null;
 
+  const isGmailUser = user.toLowerCase().endsWith("@gmail.com");
   const rawHost = cleanEnv(process.env.SMTP_HOST) || "smtp.gmail.com";
-  const host =
-    rawHost.toLowerCase() === "gmail.com" || rawHost.toLowerCase() === "mail.gmail.com"
-      ? "smtp.gmail.com"
-      : rawHost;
+  const host = isGmailUser ? "smtp.gmail.com" : rawHost;
   const parsedPort = Number(cleanEnv(process.env.SMTP_PORT) || "465");
-  const port = Number.isFinite(parsedPort) && parsedPort > 0 && parsedPort !== 25 ? parsedPort : 465;
+  const port = isGmailUser
+    ? parsedPort === 587
+      ? 587
+      : 465
+    : Number.isFinite(parsedPort) && parsedPort > 0 && parsedPort !== 25
+      ? parsedPort
+      : 465;
   const pass = rawPass.replace(/\s+/g, "");
   const from = cleanEnv(process.env.SMTP_FROM) || `"${SITE_CONFIG.name}" <${user}>`;
   const to = cleanEnv(process.env.QUOTE_TO_EMAIL) || SITE_CONFIG.email;
@@ -192,6 +196,7 @@ function getSmtpConfig() {
     host,
     port,
     secure: port === 465,
+    isGmailUser,
     user,
     pass,
     from,
@@ -199,14 +204,23 @@ function getSmtpConfig() {
   };
 }
 
-async function sendQuoteEmails(quote: Quote): Promise<boolean> {
-  const smtp = getSmtpConfig();
-  if (!smtp) return false;
+function isTransientConnectionError(error: unknown): boolean {
+  if (typeof error !== "object" || error === null || !("code" in error)) return false;
+  const code = String(error.code);
+  return code === "ETIMEDOUT" || code === "ECONNECTION" || code === "ESOCKET" || code === "ECONNREFUSED";
+}
 
+async function sendWithTransport(
+  smtp: NonNullable<ReturnType<typeof getSmtpConfig>>,
+  port: number,
+  quote: Quote,
+): Promise<void> {
+  const secure = port === 465;
   const transporter = nodemailer.createTransport({
     host: smtp.host,
-    port: smtp.port,
-    secure: smtp.secure,
+    port,
+    secure,
+    ...(secure ? {} : { requireTLS: true }),
     auth: {
       user: smtp.user,
       pass: smtp.pass,
@@ -273,6 +287,22 @@ async function sendQuoteEmails(quote: Quote): Promise<boolean> {
     }
   } finally {
     transporter.close();
+  }
+}
+
+async function sendQuoteEmails(quote: Quote): Promise<boolean> {
+  const smtp = getSmtpConfig();
+  if (!smtp) return false;
+
+  try {
+    await sendWithTransport(smtp, smtp.port, quote);
+  } catch (error) {
+    if (smtp.isGmailUser && isTransientConnectionError(error)) {
+      const fallbackPort = smtp.port === 465 ? 587 : 465;
+      await sendWithTransport(smtp, fallbackPort, quote);
+    } else {
+      throw error;
+    }
   }
 
   return true;
