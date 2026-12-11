@@ -1,17 +1,18 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus } from "lucide-react";
 import { type Product } from "@/data/products";
+import { SmartImage } from "@/components/SmartImage";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 
 interface ProductCardProps {
   product: Product;
+  eager?: boolean;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, eager = false }: ProductCardProps) {
   const { items, addItem, updateQuantity } = useQuoteCart();
   const existing = items.find((entry) => entry.productId === product.id);
   const currentQty = existing ? existing.quantity : 0;
@@ -37,10 +38,11 @@ export function ProductCard({ product }: ProductCardProps) {
         href={`/product/${product.slug}`}
         className="relative aspect-square w-full overflow-hidden border-b border-line bg-concrete"
       >
-        <Image
+        <SmartImage
           src={product.image}
           alt={product.name}
           fill
+          eager={eager}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />

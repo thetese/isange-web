@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Filter, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORIES, type CategorySlug, getCategoryBySlug, PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
+import { Spinner } from "@/components/ui/Spinner";
 
 type StockFilter = "all" | "in-stock";
 type SortOption = "featured" | "name-asc" | "brand-asc";
@@ -35,6 +36,7 @@ export function CatalogClient() {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const deferredSearch = useDeferredValue(searchInput);
+  const isFiltering = searchInput !== deferredSearch;
 
   function syncUrl(
     nextCategory: CategorySlug | "all",
@@ -306,9 +308,12 @@ export function CatalogClient() {
 
       {/* Results Bar */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">
-          Showing <span className="font-mono font-bold text-ink">{filteredProducts.length}</span> of{" "}
-          <span className="font-mono">{PRODUCTS.length}</span> stocked hardware items
+        <p className="inline-flex items-center gap-2 text-sm text-muted">
+          <span>
+            Showing <span className="font-mono font-bold text-ink">{filteredProducts.length}</span> of{" "}
+            <span className="font-mono">{PRODUCTS.length}</span> stocked hardware items
+          </span>
+          {isFiltering ? <Spinner size="xs" className="text-brand" label="Filtering catalog" /> : null}
         </p>
 
         {hasActiveFilters ? (
@@ -321,9 +326,13 @@ export function CatalogClient() {
 
       {/* Grid or Empty State */}
       {filteredProducts.length > 0 ? (
-        <div className="mt-5 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div
+          className={`mt-5 grid grid-cols-2 gap-3.5 transition-opacity duration-150 sm:gap-5 lg:grid-cols-4 ${
+            isFiltering ? "opacity-70" : "opacity-100"
+          }`}
+        >
+          {filteredProducts.map((product, idx) => (
+            <ProductCard key={product.id} product={product} eager={idx < 8} />
           ))}
         </div>
       ) : (

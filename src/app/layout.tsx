@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -5,6 +6,7 @@ import { QuoteCartProvider } from "@/context/QuoteCartContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { NavigationProgress } from "@/components/NavigationProgress";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { QuoteDrawer } from "@/components/QuoteDrawer";
 import { Toast } from "@/components/Toast";
@@ -63,6 +65,9 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-white text-ink font-sans overflow-x-hidden pb-16 md:pb-0 print:pb-0">
         <QuoteCartProvider>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

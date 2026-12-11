@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -27,6 +26,9 @@ import {
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { QuoteCatalogPicker } from "@/components/QuoteCatalogPicker";
 import { downloadBoqCsv, QuoteProformaDocument } from "@/components/QuoteProformaDocument";
+import { SmartImage } from "@/components/SmartImage";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Spinner } from "@/components/ui/Spinner";
 import type { Quote } from "@/lib/quote";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
@@ -111,7 +113,8 @@ function parseBulkBoqText(raw: string, startIndex: number): CustomBoqLine[] {
 }
 
 export function QuoteFormClient() {
-  const { resolvedItems, totalUnits, updateQuantity, removeItem, clearCart } = useQuoteCart();
+  const { resolvedItems, totalUnits, isHydrated, updateQuantity, removeItem, clearCart } =
+    useQuoteCart();
 
   // Client & EBM fields
   const [fullName, setFullName] = useState("");
@@ -574,7 +577,20 @@ export function QuoteFormClient() {
             <div className="space-y-4 p-5 sm:p-6">
               <QuoteCatalogPicker />
 
-              {resolvedItems.length === 0 ? (
+              {!isHydrated ? (
+                <div className="space-y-3 rounded-md border border-line bg-white p-4">
+                  {Array.from({ length: 2 }).map((_, idx) => (
+                    <div key={idx} className="flex items-center gap-3">
+                      <Skeleton className="h-12 w-12 shrink-0 rounded" />
+                      <div className="flex-1 space-y-2">
+                        <Skeleton className="h-4 w-2/3" />
+                        <Skeleton className="h-3 w-1/3" />
+                      </div>
+                      <Skeleton className="h-9 w-28" />
+                    </div>
+                  ))}
+                </div>
+              ) : resolvedItems.length === 0 ? (
                 <div className="rounded-md border border-dashed border-line-strong bg-paper px-4 py-7 text-center">
                   <ClipboardList className="mx-auto h-6 w-6 text-muted" />
                   <p className="mt-2 text-sm font-semibold text-ink">
@@ -613,10 +629,11 @@ export function QuoteFormClient() {
                               href={`/product/${item.product.slug}`}
                               className="relative h-12 w-12 shrink-0 overflow-hidden rounded border border-line bg-concrete"
                             >
-                              <Image
+                              <SmartImage
                                 src={item.product.image}
                                 alt={item.product.name}
                                 fill
+                                eager
                                 sizes="48px"
                                 className="object-cover"
                               />
@@ -1236,7 +1253,11 @@ export function QuoteFormClient() {
                   disabled={isSubmitting}
                   className="btn btn-primary btn-lg flex-1"
                 >
-                  <Send className="h-4 w-4" />
+                  {isSubmitting ? (
+                    <Spinner size="sm" label="Submitting quote request" />
+                  ) : (
+                    <Send className="h-4 w-4" />
+                  )}
                   {isSubmitting ? "Submitting Quote Request..." : "Generate Official Quote Request"}
                 </button>
                 <a
@@ -1345,7 +1366,11 @@ export function QuoteFormClient() {
                   disabled={isSubmitting}
                   className="btn btn-primary btn-lg w-full"
                 >
-                  <Send className="h-4 w-4" />
+                  {isSubmitting ? (
+                    <Spinner size="sm" label="Generating quote" />
+                  ) : (
+                    <Send className="h-4 w-4" />
+                  )}
                   {isSubmitting ? "Generating Quote..." : "Generate Official Quote"}
                 </button>
 

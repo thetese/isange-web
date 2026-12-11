@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CatalogClient } from "@/components/CatalogClient";
 import { PageHeader } from "@/components/PageHeader";
+import { ProductCardSkeleton, Skeleton } from "@/components/ui/Skeleton";
 import { PRODUCTS } from "@/data/products";
 
 export const metadata: Metadata = {
@@ -14,13 +15,23 @@ export const metadata: Metadata = {
 
 function CatalogFallback() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="flex gap-2 overflow-hidden border-b border-line pb-4">
+        {Array.from({ length: 7 }).map((_, idx) => (
+          <Skeleton key={idx} className="h-9 w-28 shrink-0 rounded-md" />
+        ))}
+      </div>
+      <div className="mt-4 rounded-lg border border-line bg-white p-3.5">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <Skeleton className="h-11 md:col-span-4" />
+          <Skeleton className="h-11 md:col-span-3" />
+          <Skeleton className="h-11 md:col-span-2" />
+          <Skeleton className="h-11 md:col-span-3" />
+        </div>
+      </div>
+      <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
         {Array.from({ length: 8 }).map((_, idx) => (
-          <div
-            key={idx}
-            className="h-88 animate-pulse rounded-lg border border-line bg-paper p-4"
-          />
+          <ProductCardSkeleton key={idx} />
         ))}
       </div>
     </div>

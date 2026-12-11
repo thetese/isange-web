@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
+import { Spinner } from "@/components/ui/Spinner";
 
 interface SearchBarProps {
   size?: "md" | "lg";
@@ -13,15 +14,18 @@ interface SearchBarProps {
 export function SearchBar({ size = "md", variant = "dark", className = "" }: SearchBarProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [isPending, startTransition] = useTransition();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = query.trim();
-    if (trimmed) {
-      router.push(`/catalog?q=${encodeURIComponent(trimmed)}`);
-    } else {
-      router.push("/catalog");
-    }
+    startTransition(() => {
+      if (trimmed) {
+        router.push(`/catalog?q=${encodeURIComponent(trimmed)}`);
+      } else {
+        router.push("/catalog");
+      }
+    });
   }
 
   if (size === "lg") {
@@ -45,9 +49,11 @@ export function SearchBar({ size = "md", variant = "dark", className = "" }: Sea
         <button
           type="submit"
           aria-label="Search"
-          className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 bg-brand px-5 font-display text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:px-6"
+          disabled={isPending}
+          className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 bg-brand px-5 font-display text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-75 sm:px-6"
         >
-          <span>Search</span>
+          {isPending ? <Spinner size="xs" label="Searching" /> : null}
+          <span>{isPending ? "Searching..." : "Search"}</span>
         </button>
       </form>
     );
@@ -80,9 +86,10 @@ export function SearchBar({ size = "md", variant = "dark", className = "" }: Sea
       <button
         type="submit"
         aria-label="Search"
-        className="absolute right-1.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-white text-ink ring-1 ring-line transition-colors hover:bg-ink hover:text-white hover:ring-ink"
+        disabled={isPending}
+        className="absolute right-1.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded bg-white text-ink ring-1 ring-line transition-colors hover:bg-ink hover:text-white hover:ring-ink disabled:opacity-75"
       >
-        <ArrowRight className="h-3.5 w-3.5" />
+        {isPending ? <Spinner size="xs" label="Searching" /> : <ArrowRight className="h-3.5 w-3.5" />}
       </button>
     </form>
   );

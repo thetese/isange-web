@@ -26,6 +26,7 @@ import {
 import { HeroVideo } from "@/components/HeroVideo";
 import { MaterialCalculators } from "@/components/MaterialCalculators";
 import { ProductCard } from "@/components/ProductCard";
+import { SmartImage } from "@/components/SmartImage";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
 const TRUST_METRICS = [
@@ -173,12 +174,13 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute inset-0">
           <Image
-            src="/images/cat-tools.jpg"
-            alt="Isange Hardware supply yard and construction equipment in Kigali"
+            src="/images/shop-cement-delivery-truck.webp"
+            alt="Isange Hardware cement delivery truck at Gisozi yard in Kigali"
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-center opacity-75"
+            className="object-cover object-center opacity-85"
           />
         </div>
         <HeroVideo />
@@ -255,10 +257,11 @@ export default function HomePage() {
                   className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all duration-150 hover:border-ink/50 hover:shadow-card-hover"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-concrete">
-                    <Image
+                    <SmartImage
                       src={category.image}
                       alt={category.title}
                       fill
+                      eager
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
@@ -329,8 +332,8 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {featuredProducts.map((product, idx) => (
+              <ProductCard key={product.id} product={product} eager={idx < 4} />
             ))}
           </div>
         </div>
@@ -357,7 +360,7 @@ export default function HomePage() {
                 className="flex flex-col overflow-hidden rounded-lg border border-line bg-white"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-concrete">
-                  <Image
+                  <SmartImage
                     src={app.image}
                     alt={app.title}
                     fill
@@ -520,8 +523,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative min-h-[280px] lg:col-span-5">
-            <Image
+          <div className="relative min-h-[280px] bg-steel lg:col-span-5">
+            <SmartImage
               src="/images/yard-rhs-tubes.webp"
               alt="Stacked structural hollow steel sections at Isange Hardware yard in Gisozi"
               fill

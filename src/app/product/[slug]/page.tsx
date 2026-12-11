@@ -14,6 +14,7 @@ import {
 } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductDetailActions } from "@/components/ProductDetailActions";
+import { SmartImage } from "@/components/SmartImage";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 interface ProductPageProps {
@@ -120,7 +121,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           {/* Left: Product Gallery */}
           <div className="lg:col-span-6 lg:sticky lg:top-24 lg:self-start">
             <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-line bg-concrete sm:aspect-[4/3]">
-              <Image
+              <SmartImage
                 src={product.image}
                 alt={product.name}
                 fill
@@ -295,7 +296,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-3">
               {relatedProducts.map((item) => (
-                <ProductCard key={item.id} product={item} />
+                <ProductCard key={item.id} product={item} eager />
               ))}
             </div>
           </section>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,6 +11,8 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { SmartImage } from "@/components/SmartImage";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 
@@ -20,6 +21,7 @@ export function QuoteDrawer() {
     resolvedItems,
     totalUnits,
     isDrawerOpen,
+    isHydrated,
     closeDrawer,
     updateQuantity,
     removeItem,
@@ -90,7 +92,20 @@ export function QuoteDrawer() {
 
         {/* Items */}
         <div className="flex-1 overflow-y-auto px-5 py-4">
-          {resolvedItems.length === 0 ? (
+          {!isHydrated ? (
+            <div className="space-y-4 py-2">
+              {Array.from({ length: 2 }).map((_, idx) => (
+                <div key={idx} className="flex gap-3.5">
+                  <Skeleton className="h-16 w-16 shrink-0 rounded" />
+                  <div className="flex-1 space-y-2">
+                    <Skeleton className="h-4 w-4/5" />
+                    <Skeleton className="h-3 w-1/2" />
+                    <Skeleton className="h-8 w-28" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : resolvedItems.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center px-4 py-12 text-center">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-concrete text-ink">
                 <ClipboardList className="h-6 w-6" />
@@ -115,10 +130,11 @@ export function QuoteDrawer() {
                       onClick={closeDrawer}
                       className="relative h-16 w-16 shrink-0 overflow-hidden rounded border border-line bg-concrete"
                     >
-                      <Image
+                      <SmartImage
                         src={item.product.image}
                         alt={item.product.name}
                         fill
+                        eager
                         sizes="64px"
                         className="object-cover"
                       />
