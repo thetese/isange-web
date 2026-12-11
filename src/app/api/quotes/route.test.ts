@@ -11,7 +11,7 @@ function makeRequest(body: unknown, init: { ip?: string; raw?: string; headers?:
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-forwarded-for": init.ip ?? `198.51.100.${ipCounter}`,
+      "x-real-ip": init.ip ?? `198.51.100.${ipCounter}`,
       ...init.headers,
     },
     body: init.raw ?? JSON.stringify(body),
@@ -44,6 +44,7 @@ describe("POST /api/quotes", () => {
   it("creates a quote and records it in the logs when no delivery channel is configured", async () => {
     const response = await POST(makeRequest(goodBody));
     expect(response.status).toBe(201);
+    expect(response.headers.get("x-quote-delivery")).toBeNull();
 
     const quote = await response.json();
     expect(quote.quoteReference).toMatch(/^ISG-Q-\d{8}-[A-Z2-9]{6}$/);
@@ -52,7 +53,7 @@ describe("POST /api/quotes", () => {
     expect(console.info).toHaveBeenCalled();
   });
 
-  it("sends an SMTP email to the sales desk and confirmation copy when SMTP is configured", async () => {
+  it("sends SMTP email ONLY to the store inbox (no third-party spam relay) and strips header newlines", async () => {
     vi.stubEnv("SMTP_HOST", "smtp.gmail.com");
     vi.stubEnv("SMTP_PORT", "465");
     vi.stubEnv("SMTP_USER", "isangehardware@gmail.com");
@@ -68,6 +69,7 @@ describe("POST /api/quotes", () => {
     const response = await POST(
       makeRequest({
         ...goodBody,
+        fullName: "Jean Paul\r\nBcc: victim@evil.com",
         companyName: "Kigali Builders Ltd",
         email: "buyer@example.com",
       }),
@@ -85,25 +87,40 @@ describe("POST /api/quotes", () => {
         },
       }),
     );
-    expect(sendMail).toHaveBeenCalledTimes(2);
+    expect(sendMail).toHaveBeenCalledTimes(1);
     expect(sendMail.mock.calls[0][0]).toMatchObject({
       to: "isangehardware@gmail.com",
       replyTo: "buyer@example.com",
     });
-    expect(sendMail.mock.calls[0][0].subject).toContain("Jean Paul Habimana");
+    expect(sendMail.mock.calls[0][0].subject).not.toMatch(/[\r\n]/);
     expect(sendMail.mock.calls[0][0].html).toContain("Kigali Builders Ltd");
-    expect(sendMail.mock.calls[1][0]).toMatchObject({
-      to: "buyer@example.com",
-      replyTo: "isangehardware@gmail.com",
-    });
     expect(close).toHaveBeenCalledTimes(1);
   });
 
-  it("returns 502 when SMTP delivery fails", async () => {
+  it("blocks cross-origin browser requests with 403", async () => {
+    const response = await POST(
+      makeRequest(goodBody, {
+        headers: { origin: "https://evil.example.com", host: "isange-web.vercel.app" },
+      }),
+    );
+    expect(response.status).toBe(403);
+  });
+
+  it("rejects bot submissions that fill the hidden honeypot field without calling SMTP", async () => {
+    vi.stubEnv("SMTP_USER", "isangehardware@gmail.com");
+    vi.stubEnv("SMTP_PASS", "abcd efgh ijkl mnop");
+    const createTransportSpy = vi.spyOn(nodemailer, "createTransport");
+
+    const response = await POST(makeRequest({ ...goodBody, website: "https://spam.example.com" }));
+    expect(response.status).toBe(400);
+    expect(createTransportSpy).not.toHaveBeenCalled();
+  });
+
+  it("returns 502 without leaking internal error codes when SMTP delivery fails", async () => {
     vi.stubEnv("SMTP_USER", "isangehardware@gmail.com");
     vi.stubEnv("SMTP_PASS", "abcd efgh ijkl mnop");
 
-    const sendMail = vi.fn().mockRejectedValue(new Error("Invalid login"));
+    const sendMail = vi.fn().mockRejectedValue(Object.assign(new Error("Invalid login"), { code: "EAUTH" }));
     const close = vi.fn();
     vi.spyOn(nodemailer, "createTransport").mockReturnValue({
       sendMail,
@@ -112,6 +129,7 @@ describe("POST /api/quotes", () => {
 
     const response = await POST(makeRequest(goodBody));
     expect(response.status).toBe(502);
+    expect(response.headers.get("x-quote-delivery-error")).toBeNull();
     expect((await response.json()).error).toMatch(/couldn't register/i);
     expect(close).toHaveBeenCalledTimes(1);
   });
@@ -174,11 +192,11 @@ describe("POST /api/quotes", () => {
   it("rate limits repeated requests from the same address", async () => {
     const ip = "203.0.113.77";
     const statuses: number[] = [];
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; i < 7; i += 1) {
       statuses.push((await POST(makeRequest(goodBody, { ip }))).status);
     }
-    expect(statuses.slice(0, 10).every((status) => status === 201)).toBe(true);
-    expect(statuses.slice(10)).toEqual([429, 429]);
+    expect(statuses.slice(0, 5).every((status) => status === 201)).toBe(true);
+    expect(statuses.slice(5)).toEqual([429, 429]);
 
     const blocked = await POST(makeRequest(goodBody, { ip }));
     expect(blocked.headers.get("Retry-After")).toMatch(/^\d+$/);

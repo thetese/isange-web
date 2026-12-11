@@ -145,6 +145,7 @@ export function QuoteFormClient() {
   const [isDraggingFiles, setIsDraggingFiles] = useState(false);
 
   // Submission state
+  const [websiteTrap, setWebsiteTrap] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<Quote | null>(null);
@@ -209,7 +210,8 @@ export function QuoteFormClient() {
       setDraftHydrated(true);
     }
 
-    const calc = new URLSearchParams(window.location.search).get("calc");
+    const rawCalc = new URLSearchParams(window.location.search).get("calc");
+    const calc = rawCalc ? rawCalc.trim().slice(0, 500) : "";
     if (calc) {
       setNotes((prev) => {
         if (prev.includes(calc)) return prev;
@@ -445,6 +447,7 @@ export function QuoteFormClient() {
           paymentPreference,
           neededByDate,
           notes: outgoingNotes,
+          website: websiteTrap,
           items: resolvedItems.map((item) => ({
             productId: item.product.id,
             quantity: item.quantity,
@@ -1010,6 +1013,18 @@ export function QuoteFormClient() {
             </div>
 
             <div className="space-y-6 p-5 sm:p-6">
+              {/* Hidden anti-bot honeypot field */}
+              <input
+                type="text"
+                name="website"
+                value={websiteTrap}
+                onChange={(e) => setWebsiteTrap(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               {errorMessage ? (
                 <div
                   role="alert"

@@ -29,17 +29,26 @@ describe("checkRateLimit", () => {
 });
 
 describe("getClientIp", () => {
-  it("prefers the first x-forwarded-for entry", () => {
-    const request = new Request("http://localhost", {
+  it("prefers host-set x-vercel-forwarded-for and x-real-ip over client-spoofable x-forwarded-for", () => {
+    const vercelReq = new Request("http://localhost", {
+      headers: {
+        "x-vercel-forwarded-for": "198.51.100.99",
+        "x-real-ip": "10.0.0.2",
+        "x-forwarded-for": "203.0.113.9, 10.0.0.1",
+      },
+    });
+    expect(getClientIp(vercelReq)).toBe("198.51.100.99");
+
+    const realIpReq = new Request("http://localhost", {
       headers: { "x-forwarded-for": "203.0.113.9, 10.0.0.1", "x-real-ip": "10.0.0.2" },
     });
-    expect(getClientIp(request)).toBe("203.0.113.9");
+    expect(getClientIp(realIpReq)).toBe("10.0.0.2");
   });
 
-  it("falls back to x-real-ip and then unknown", () => {
-    expect(getClientIp(new Request("http://localhost", { headers: { "x-real-ip": "198.51.100.4" } }))).toBe(
-      "198.51.100.4",
-    );
+  it("falls back to x-forwarded-for and then unknown", () => {
+    expect(
+      getClientIp(new Request("http://localhost", { headers: { "x-forwarded-for": "203.0.113.9, 10.0.0.1" } })),
+    ).toBe("203.0.113.9");
     expect(getClientIp(new Request("http://localhost"))).toBe("unknown");
   });
 });

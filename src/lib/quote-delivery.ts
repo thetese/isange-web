@@ -8,6 +8,10 @@ dns.setDefaultResultOrder("ipv4first");
 const WEBHOOK_TIMEOUT_MS = 8_000;
 const SMTP_TIMEOUT_MS = 6_000;
 
+function sanitizeHeader(value: string): string {
+  return value.replace(/[\r\n\u0000-\u001f]+/g, " ").trim();
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -234,15 +238,18 @@ async function sendWithTransport(
   });
 
   const plainText = formatQuoteSummary(quote);
-  const companySuffix = quote.customer.companyName ? ` (${quote.customer.companyName})` : "";
+  const safeName = sanitizeHeader(quote.customer.fullName);
+  const safeCompany = sanitizeHeader(quote.customer.companyName);
+  const companySuffix = safeCompany ? ` (${safeCompany})` : "";
+  const safeReplyTo = sanitizeHeader(quote.customer.email);
 
   try {
-    // 1. Primary sales desk notification to Isange Hardware
+    // Send ONLY to the store's own sales inbox (never relay unsolicited emails to unverified third parties)
     await transporter.sendMail({
       from: smtp.from,
       to: smtp.to,
-      replyTo: quote.customer.email || undefined,
-      subject: `[Quote ${quote.quoteReference}] ${quote.customer.fullName}${companySuffix}`,
+      replyTo: safeReplyTo || undefined,
+      subject: `[Quote ${quote.quoteReference}] ${safeName}${companySuffix}`,
       text: plainText,
       html: renderQuoteEmailHtml(
         quote,
@@ -250,41 +257,6 @@ async function sendWithTransport(
         `A new contractor/customer quote request was submitted on the Isange Hardware website.`,
       ),
     });
-
-    // 2. Best-effort acknowledgement copy to the customer when they provided an email
-    if (
-      quote.customer.email &&
-      quote.customer.email.toLowerCase() !== smtp.to.toLowerCase()
-    ) {
-      try {
-        await transporter.sendMail({
-          from: smtp.from,
-          to: quote.customer.email,
-          replyTo: smtp.to,
-          subject: `We received your quote request (${quote.quoteReference}) — ${SITE_CONFIG.name}`,
-          text: [
-            `Hello ${quote.customer.fullName},`,
-            "",
-            `Thank you for contacting ${SITE_CONFIG.legalName}. Our Gisozi sales desk has received your request (${quote.quoteReference}) and will send your itemised RWF proforma within 2 business hours.`,
-            "",
-            plainText,
-            "",
-            `Need urgent dispatch? Call or WhatsApp us on ${SITE_CONFIG.phoneDisplay}.`,
-          ].join("\n"),
-          html: renderQuoteEmailHtml(
-            quote,
-            `Quote Request Received · ${quote.quoteReference}`,
-            `Hello ${quote.customer.fullName}, thank you for contacting ${SITE_CONFIG.legalName}. Our Gisozi sales desk has received your request and will reply with current RWF pricing within 2 business hours.`,
-          ),
-        });
-      } catch (customerMailError) {
-        console.warn(
-          "[quotes] Sales desk email sent, but customer confirmation email failed",
-          quote.quoteReference,
-          customerMailError,
-        );
-      }
-    }
   } finally {
     transporter.close();
   }

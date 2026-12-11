@@ -50,8 +50,17 @@ export function checkRateLimit(
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
-/** Best-effort client IP from proxy headers (set by the host, e.g. Vercel). */
+/**
+ * Best-effort client IP from proxy headers.
+ * Prefers host-set headers (`x-vercel-forwarded-for`, `x-real-ip`) over client-prependable `x-forwarded-for`.
+ */
 export function getClientIp(request: Request): string {
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+  if (vercelForwarded) return vercelForwarded;
+
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
+  return forwarded || "unknown";
 }

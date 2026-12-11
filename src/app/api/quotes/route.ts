@@ -5,13 +5,34 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
-const RATE_LIMIT = { limit: 10, windowMs: 10 * 60 * 1000 };
+const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 
 function jsonError(message: string, status: number, headers?: HeadersInit) {
   return NextResponse.json({ error: message }, { status, headers });
 }
 
+function isCrossSiteOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+
+  const expectedHost = (
+    request.headers.get("x-forwarded-host") ||
+    request.headers.get("host") ||
+    new URL(request.url).host
+  ).toLowerCase();
+
+  try {
+    return new URL(origin).host.toLowerCase() !== expectedHost;
+  } catch {
+    return true;
+  }
+}
+
 export async function POST(request: Request) {
+  if (isCrossSiteOrigin(request)) {
+    return jsonError("Cross-origin quote submissions are not allowed.", 403);
+  }
+
   const rate = checkRateLimit(`quotes:${getClientIp(request)}`, RATE_LIMIT);
   if (!rate.allowed) {
     return jsonError(
@@ -43,6 +64,17 @@ export async function POST(request: Request) {
     return jsonError("Request body must be valid JSON.", 400);
   }
 
+  // Honeypot trap: automated bots that fill the hidden `website` field are rejected before SMTP delivery.
+  if (
+    typeof payload === "object" &&
+    payload !== null &&
+    !Array.isArray(payload) &&
+    typeof (payload as Record<string, unknown>).website === "string" &&
+    ((payload as Record<string, unknown>).website as string).trim().length > 0
+  ) {
+    return jsonError("Unable to process this submission.", 400);
+  }
+
   const parsed = parseQuoteRequest(payload);
   if (!parsed.ok) {
     return jsonError(parsed.error, 400);
@@ -56,9 +88,8 @@ export async function POST(request: Request) {
     return jsonError("Something went wrong while preparing your quote. Please try again.", 500);
   }
 
-  let channels;
   try {
-    channels = await deliverQuote(quote);
+    await deliverQuote(quote);
   } catch (error) {
     // The customer's input was fine; our hand-off to the sales team failed.
     const errCode =
@@ -69,12 +100,8 @@ export async function POST(request: Request) {
     return jsonError(
       "We couldn't register your quote request right now. Please try again, or send it via WhatsApp.",
       502,
-      { "X-Quote-Delivery-Error": errCode },
     );
   }
 
-  return NextResponse.json(quote, {
-    status: 201,
-    headers: { "X-Quote-Delivery": channels.join(",") },
-  });
+  return NextResponse.json(quote, { status: 201 });
 }
