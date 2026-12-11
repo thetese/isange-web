@@ -139,7 +139,13 @@ export function HeroVideo() {
               autoPlay={i === 0}
               muted
               playsInline
-              preload={i === 0 || started ? "auto" : "metadata"}
+              preload={
+                i === index
+                  ? "auto"
+                  : started && i === (index + 1) % HERO_CLIPS.length
+                    ? "auto"
+                    : "none"
+              }
               onEnded={handleEnded}
               onWaiting={() => {
                 if (i === index) setBuffering(true);

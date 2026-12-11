@@ -30,7 +30,7 @@ const NAV_LINKS = [
 
 export function Header() {
   const pathname = usePathname();
-  const { distinctItems, totalUnits, openDrawer } = useQuoteCart();
+  const { distinctItems, openDrawer } = useQuoteCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const closeTimer = useRef<number | null>(null);
@@ -83,7 +83,7 @@ export function Header() {
     setMegaOpen((open) => !open);
   };
 
-  const quoteCount = distinctItems > 0 ? totalUnits : 0;
+  const quoteCount = distinctItems;
 
   return (
     <>
@@ -187,12 +187,12 @@ export function Header() {
                               <p className="truncate font-display text-sm font-bold text-ink group-hover:text-brand">
                                 {category.shortLabel}
                               </p>
-                              <p className="truncate text-[11px] text-muted">
+                              <p className="line-clamp-2 text-[11px] leading-snug text-muted">
                                 {category.tradeNames.fr}
                               </p>
                             </div>
                           </div>
-                          <p className="line-clamp-1 text-xs text-muted">
+                          <p className="line-clamp-2 text-xs leading-snug text-muted">
                             {category.tradeNames.rw}
                           </p>
                         </Link>
@@ -262,7 +262,7 @@ export function Header() {
             <button
               type="button"
               onClick={openDrawer}
-              aria-label={`Open quote list (${distinctItems} items)`}
+              aria-label={`Open quote list (${distinctItems} ${distinctItems === 1 ? "item" : "items"})`}
               className="btn btn-dark btn-sm h-10 gap-2.5 px-3.5"
             >
               <ClipboardList className="h-4 w-4 text-white/85" />

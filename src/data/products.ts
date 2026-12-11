@@ -191,7 +191,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-cement-bags-stack.webp",
+    image: "/images/cement-cimerwa-surewall.jpg",
     shortDescription:
       "Dedicated masonry and plastering cement (Sima ya 22.5 / Ciment à maçonner) with high workability for smooth guhoma (plastering), crépissage, and brick/block mortar.",
     specs: [
@@ -216,7 +216,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-cement-bags-stack.webp",
+    image: "/images/cement-prime-rutare-32.jpg",
     shortDescription:
       "Locally milled Musanze composite cement (Sima ya Prime 32.5) offering smooth workability for everyday kubaka, masonry mortar, blocs-ciment, and residential concrete.",
     specs: [
@@ -241,7 +241,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-cement-42.jpg",
+    image: "/images/cement-prime-ramba-42.jpg",
     shortDescription:
       "High-grade Musanze structural cement (Sima ya Prime 42.5 / Ciment Béton) built for multi-story poteaux (columns), poutres, dalle slabs, pavers, and commercial foundations.",
     specs: [
@@ -267,7 +267,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-cement-bags-stack.webp",
+    image: "/images/cement-anjia-32.jpg",
     shortDescription:
       "Versatile Muhanga composite cement (Sima ya Anjia 32.5) widely used for kubaka, concrete block-making (blocs-ciment), chape/screeding, and residential slabs.",
     specs: [
@@ -292,7 +292,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-cement-42.jpg",
+    image: "/images/cement-anjia-42.jpg",
     shortDescription:
       "High-performance 42.5N Muhanga cement (Sima ya Anjia 42.5 / Ciment Béton) for reinforced concrete dalle, columns, commercial builds, water tanks, and civil works.",
     specs: [
@@ -318,7 +318,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-cement-bags-stack.webp",
+    image: "/images/cement-hima-multipurpose-32.jpg",
     shortDescription:
       "Trusted East African multipurpose cement (Sima ya Hima 32.5) balancing smooth workability and steady strength gain for everyday kubaka, chape, and general concrete.",
     specs: [
@@ -343,7 +343,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-cement-bags-stack.webp",
+    image: "/images/cement-hima-fundi-22.jpg",
     shortDescription:
       "Dedicated masonry and plastering cement (Sima ya Fundi 22.5) designed for easy troweling, minimal rebound waste, and smooth guhoma / crépissage wall finishes.",
     specs: [
@@ -368,7 +368,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 5,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-cement-bags-stack.webp",
+    image: "/images/cement-simba-32.jpg",
     shortDescription:
       "Rapid early-strength 32.5R cement (Sima ya Simba) preferred by Kigali contractors for quick formwork turnaround, blocs-ciment yards, and fast site schedules.",
     specs: [
@@ -830,7 +830,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 10,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/cat-plumbing.jpg",
+    image: "/images/prod-ppr-pipe-25mm.webp",
     shortDescription:
       "Virgin polypropylene random copolymer pipe rated PN20 for potable hot and cold water supply risers and distribution.",
     specs: [
@@ -853,7 +853,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 10,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/shop-brass-gate-valve.webp",
+    image: "/images/prod-brass-gate-valve.webp",
     shortDescription:
       "Full-bore forged brass isolation gate valve with non-rising stem and red cast-iron wheel handle for main water lines.",
     specs: [
@@ -926,7 +926,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 0,
     stockStatus: "Bulk Order",
     featured: false,
-    image: "/images/shop-ppr-fittings.webp",
+    image: "/images/prod-ppr-fittings.webp",
     shortDescription:
       "Green PPR pressure fittings including elbows, tees, couplers, threaded unions, pipe clips and stop valves, to match PPR hot and cold pipe.",
     specs: [
@@ -948,7 +948,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 0,
     stockStatus: "Bulk Order",
     featured: false,
-    image: "/images/shop-brass-ball-valve.webp",
+    image: "/images/prod-brass-ball-valve.webp",
     shortDescription:
       "Brass ball valve with female threaded ends and a lever handle, for isolating water lines.",
     specs: [
@@ -1016,7 +1016,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/prod-copper-cable.jpg",
+    image: "/images/prod-twin-earth-cable.webp",
     shortDescription:
       "100% annealed electrolytic copper PVC-insulated socket ring main cable compliant with IEC and BS 6004 standards.",
     specs: [
@@ -1062,7 +1062,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 10,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/prod-led-floodlight.jpg",
+    image: "/images/prod-led-floodlight-100w.webp",
     shortDescription:
       "Die-cast aluminum 13,000-lumen daylight floodlight with surge protection for construction yards, warehouses, and perimeters.",
     specs: [
@@ -1085,7 +1085,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 12,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-wall-socket.jpg",
+    image: "/images/prod-double-socket-usbc.webp",
     shortDescription:
       "Architectural brushed slate double wall socket with integrated 20W USB-C fast charging port and child-safe shutters.",
     specs: [
@@ -1136,7 +1136,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 8,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/prod-paint-exterior.jpg",
+    image: "/images/prod-paint-weatherguard-20l.webp",
     shortDescription:
       "High-opacity tropical exterior acrylic paint formulated to resist Kigali UV sun, heavy rain, and fungal growth.",
     specs: [
@@ -1159,7 +1159,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 8,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cat-paint.jpg",
+    image: "/images/prod-paint-silk-vinyl.webp",
     shortDescription:
       "Low-VOC wipeable interior silk finish ideal for living rooms, corridors, offices, schools, and hospitality interiors.",
     specs: [
@@ -1182,7 +1182,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 10,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/prod-red-oxide-primer.jpg",
+    image: "/images/prod-red-oxide-primer-5l.webp",
     shortDescription:
       "Fast-drying alkyd zinc-phosphate rust-inhibiting primer for gates, roof trusses, window grills, and structural steel.",
     specs: [

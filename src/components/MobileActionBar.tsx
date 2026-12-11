@@ -6,11 +6,11 @@ import { useQuoteCart } from "@/context/QuoteCartContext";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
 export function MobileActionBar() {
-  const { distinctItems, totalUnits, openDrawer } = useQuoteCart();
+  const { distinctItems, openDrawer } = useQuoteCart();
   const whatsappHref = buildWhatsAppUrl(
     "Hello Isange Hardware, I would like to inquire about hardware supplies and pricing.",
   );
-  const count = distinctItems > 0 ? totalUnits : 0;
+  const count = distinctItems;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-ink pb-[env(safe-area-inset-bottom)] md:hidden print:hidden">
@@ -36,7 +36,7 @@ export function MobileActionBar() {
         <button
           type="button"
           onClick={openDrawer}
-          aria-label="Open quote list"
+          aria-label={`Open quote list (${count} ${count === 1 ? "item" : "items"})`}
           className="flex cursor-pointer flex-col items-center justify-center gap-0.5 bg-brand text-[11px] font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           <span className="inline-flex items-center gap-1.5">

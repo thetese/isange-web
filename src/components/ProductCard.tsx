@@ -50,6 +50,10 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           <span className="absolute left-2.5 top-2.5 rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
             Low Stock
           </span>
+        ) : product.stockStatus === "Bulk Order" ? (
+          <span className="absolute left-2.5 top-2.5 rounded bg-ink/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+            Bulk Order
+          </span>
         ) : null}
       </Link>
 
@@ -62,7 +66,8 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
 
         <Link
           href={`/product/${product.slug}`}
-          className="mt-1.5 line-clamp-2 font-display text-[15px] font-bold leading-snug text-ink transition-colors hover:text-brand sm:text-base"
+          className="mt-1.5 line-clamp-3 font-display text-[15px] font-bold leading-snug text-ink transition-colors hover:text-brand sm:text-base"
+          title={product.name}
         >
           {product.name}
         </Link>
@@ -72,14 +77,14 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
         </p>
 
         <div className="mt-auto pt-3.5">
-          <div className="flex items-end justify-between gap-2 border-t border-line pt-3">
-            <div>
+          <div className="flex items-end justify-between gap-1.5 border-t border-line pt-3">
+            <div className="min-w-0">
               <p className="text-xs font-bold text-ink sm:text-[13px]">Price on request</p>
-              <p className="text-[11px] text-muted">Per {product.unit}</p>
+              <p className="truncate text-[11px] text-muted">Per {product.unit}</p>
             </div>
-            <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium ${statusColor}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
-              <span className="hidden sm:inline">{product.stockStatus}</span>
+            <span className={`inline-flex shrink-0 items-center gap-1 text-[11px] font-medium ${statusColor}`}>
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}`} />
+              <span>{product.stockStatus}</span>
             </span>
           </div>
 
@@ -113,7 +118,7 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
               <button
                 type="button"
                 onClick={() => addItem(product.id, 1)}
-                className="btn btn-dark btn-sm h-10 w-full hover:bg-brand"
+                className="btn btn-dark btn-sm h-10 w-full hover:border-brand-dark hover:bg-brand"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add to Quote</span>

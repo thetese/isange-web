@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image, { type ImageProps } from "next/image";
 
 interface SmartImageProps extends Omit<ImageProps, "onLoad"> {
@@ -24,9 +24,15 @@ export function SmartImage({
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = useState(Boolean(priority));
 
+  // Stable callbacks prevent next/image's internal ref callback from re-running
+  // `img.src = img.src` on every parent re-render.
+  const markLoaded = useCallback(() => {
+    setLoaded(true);
+  }, []);
+
   useEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
+    if (img && img.complete) {
       setLoaded(true);
     }
   }, [props.src]);
@@ -46,8 +52,8 @@ export function SmartImage({
         loading={priority || eager ? "eager" : "lazy"}
         decoding={priority || eager ? "sync" : "async"}
         fetchPriority={priority ? "high" : eager ? "auto" : undefined}
-        onLoad={() => setLoaded(true)}
-        onError={() => setLoaded(true)}
+        onLoad={markLoaded}
+        onError={markLoaded}
         className={`${className} transition-opacity duration-200 ${
           loaded ? "opacity-100" : "opacity-0"
         }`.trim()}

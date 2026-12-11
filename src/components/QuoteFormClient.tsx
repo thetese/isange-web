@@ -149,6 +149,7 @@ export function QuoteFormClient() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<Quote | null>(null);
   const [draftHydrated, setDraftHydrated] = useState(false);
+  const [confirmClearList, setConfirmClearList] = useState(false);
 
   const effectiveDeliveryLocation =
     fulfillmentMethod === "Gisozi Yard Pickup" ? YARD_PICKUP_LABEL : deliveryZone;
@@ -560,13 +561,35 @@ export function QuoteFormClient() {
               </div>
               <div className="flex items-center gap-2">
                 {resolvedItems.length > 0 ? (
-                  <button
-                    type="button"
-                    onClick={clearCart}
-                    className="cursor-pointer text-xs font-medium text-muted transition-colors hover:text-red-600"
-                  >
-                    Clear list
-                  </button>
+                  confirmClearList ? (
+                    <span className="inline-flex items-center gap-1.5 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          clearCart();
+                          setConfirmClearList(false);
+                        }}
+                        className="cursor-pointer rounded bg-red-600 px-2 py-0.5 font-semibold text-white transition-colors hover:bg-red-700"
+                      >
+                        Confirm clear
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmClearList(false)}
+                        className="cursor-pointer rounded px-1.5 py-0.5 font-medium text-muted hover:text-ink"
+                      >
+                        Cancel
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmClearList(true)}
+                      className="cursor-pointer text-xs font-medium text-muted transition-colors hover:text-red-600"
+                    >
+                      Clear list
+                    </button>
+                  )
                 ) : null}
                 <Link href="/catalog" className="chip transition-colors hover:border-ink">
                   Browse Full Catalog →
@@ -641,7 +664,8 @@ export function QuoteFormClient() {
                             <div className="min-w-0 flex-1">
                               <Link
                                 href={`/product/${item.product.slug}`}
-                                className="line-clamp-2 font-display text-sm font-bold leading-snug text-ink hover:text-brand"
+                                className="line-clamp-3 font-display text-sm font-bold leading-snug text-ink hover:text-brand sm:line-clamp-2"
+                                title={item.product.name}
                               >
                                 {item.product.name}
                               </Link>
@@ -671,7 +695,7 @@ export function QuoteFormClient() {
                                   handleDirectQtyInput(item.product.id, e.target.value)
                                 }
                                 aria-label={`Quantity for ${item.product.name}`}
-                                className="h-full w-14 border-x border-line bg-white text-center font-mono text-xs font-bold tabular-nums text-ink focus:outline-none"
+                                className="no-spinner h-full w-14 border-x border-line bg-white text-center font-mono text-xs font-bold tabular-nums text-ink focus:outline-none"
                               />
                               <button
                                 type="button"
@@ -759,6 +783,7 @@ export function QuoteFormClient() {
                 <button
                   type="button"
                   onClick={() => setCustomMode("single")}
+                  aria-pressed={customMode === "single"}
                   className={`cursor-pointer rounded px-2.5 py-1 font-semibold transition-colors ${
                     customMode === "single" ? "bg-ink text-white" : "text-muted hover:text-ink"
                   }`}
@@ -768,6 +793,7 @@ export function QuoteFormClient() {
                 <button
                   type="button"
                   onClick={() => setCustomMode("bulk")}
+                  aria-pressed={customMode === "bulk"}
                   className={`inline-flex cursor-pointer items-center gap-1 rounded px-2.5 py-1 font-semibold transition-colors ${
                     customMode === "bulk" ? "bg-ink text-white" : "text-muted hover:text-ink"
                   }`}
@@ -858,7 +884,7 @@ export function QuoteFormClient() {
                         <span className="font-mono text-[11px] text-muted">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span className="truncate font-medium">{item.description}</span>
+                        <span className="line-clamp-2 break-words font-medium">{item.description}</span>
                       </div>
                       <div className="flex shrink-0 items-center gap-2.5">
                         <span className="rounded bg-paper px-2 py-0.5 font-mono text-xs font-semibold text-ink ring-1 ring-line">
@@ -1001,6 +1027,7 @@ export function QuoteFormClient() {
                   <button
                     type="button"
                     onClick={() => setFulfillmentMethod("Site Delivery")}
+                    aria-pressed={fulfillmentMethod === "Site Delivery"}
                     className={`flex cursor-pointer items-center gap-3 rounded-md border p-3.5 text-left transition-colors ${
                       fulfillmentMethod === "Site Delivery"
                         ? "border-ink bg-ink text-white"
@@ -1027,6 +1054,7 @@ export function QuoteFormClient() {
                   <button
                     type="button"
                     onClick={() => setFulfillmentMethod("Gisozi Yard Pickup")}
+                    aria-pressed={fulfillmentMethod === "Gisozi Yard Pickup"}
                     className={`flex cursor-pointer items-center gap-3 rounded-md border p-3.5 text-left transition-colors ${
                       fulfillmentMethod === "Gisozi Yard Pickup"
                         ? "border-ink bg-ink text-white"

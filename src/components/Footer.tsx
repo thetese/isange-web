@@ -133,7 +133,7 @@ export function Footer() {
 
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/12">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/55 sm:flex-row sm:px-6 md:pr-48 lg:px-8 lg:pr-52">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/55 sm:flex-row sm:px-6 md:pr-20 lg:px-8 lg:pr-20">
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.legalName}. All rights reserved.
           </p>

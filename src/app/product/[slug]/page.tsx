@@ -53,7 +53,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   const relatedProducts = getProductsByCategory(product.category)
     .filter((item) => item.id !== product.id)
-    .slice(0, 3);
+    .slice(0, 4);
 
   const badgeStyle =
     product.stockStatus === "In Stock"
@@ -120,14 +120,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Product Gallery */}
           <div className="lg:col-span-6 lg:sticky lg:top-24 lg:self-start">
-            <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-line bg-concrete sm:aspect-[4/3]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-line bg-concrete sm:aspect-[3/2]">
               <SmartImage
                 src={product.image}
                 alt={product.name}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className={
+                  /^\/images\/(cement-|prod-paint-|prod-red-oxide-primer-5l|prod-ppr-fittings|prod-brass-ball-valve|prod-twin-earth-cable|prod-led-floodlight-100w|prod-double-socket-usbc|shop-pipe-wrench|yard-sika-hydrofuge)/.test(
+                    product.image,
+                  )
+                    ? "object-contain p-2 sm:p-4"
+                    : "object-cover"
+                }
               />
               <span
                 className={`absolute left-3 top-3 rounded px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeStyle}`}
@@ -252,27 +258,49 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         >
           <Link
             href={`/product/${prevProduct.slug}`}
-            className="group rounded-lg border border-line bg-paper p-4 transition-colors hover:border-ink"
+            className="group flex items-center gap-3.5 rounded-lg border border-line bg-paper p-4 transition-colors hover:border-ink hover:bg-white"
           >
-            <span className="eyebrow text-muted">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Previous product
-            </span>
-            <p className="mt-1 line-clamp-2 font-display text-sm font-bold text-ink group-hover:text-brand sm:text-base">
-              {prevProduct.name}
-            </p>
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded border border-line bg-concrete">
+              <SmartImage
+                src={prevProduct.image}
+                alt=""
+                fill
+                sizes="48px"
+                className="object-cover"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <span className="eyebrow text-muted">
+                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+                Previous product
+              </span>
+              <p className="mt-1 line-clamp-2 font-display text-sm font-bold text-ink transition-colors group-hover:text-brand sm:text-base">
+                {prevProduct.name}
+              </p>
+            </div>
           </Link>
           <Link
             href={`/product/${nextProduct.slug}`}
-            className="group rounded-lg border border-line bg-paper p-4 text-right transition-colors hover:border-ink"
+            className="group flex items-center justify-end gap-3.5 rounded-lg border border-line bg-paper p-4 text-right transition-colors hover:border-ink hover:bg-white"
           >
-            <span className="eyebrow justify-end text-muted">
-              Next product
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-            <p className="mt-1 line-clamp-2 font-display text-sm font-bold text-ink group-hover:text-brand sm:text-base">
-              {nextProduct.name}
-            </p>
+            <div className="min-w-0 flex-1">
+              <span className="eyebrow justify-end text-muted">
+                Next product
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <p className="mt-1 line-clamp-2 font-display text-sm font-bold text-ink transition-colors group-hover:text-brand sm:text-base">
+                {nextProduct.name}
+              </p>
+            </div>
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded border border-line bg-concrete">
+              <SmartImage
+                src={nextProduct.image}
+                alt=""
+                fill
+                sizes="48px"
+                className="object-cover"
+              />
+            </div>
           </Link>
         </nav>
 
@@ -294,7 +322,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               ) : null}
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
               {relatedProducts.map((item) => (
                 <ProductCard key={item.id} product={item} eager />
               ))}

@@ -220,7 +220,27 @@
     @apply h-auto py-2.5;
   }
   select.input {
-    @apply cursor-pointer truncate pr-8;
+    @apply flex cursor-pointer appearance-none items-center truncate bg-no-repeat py-0 pr-9 leading-normal;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a606d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+  select.input::picker-icon {
+    display: none;
+  }
+  input[type="search"].input::-webkit-search-cancel-button,
+  input[type="search"].input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="number"].no-spinner::-webkit-inner-spin-button,
+  input[type="number"].no-spinner::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"].no-spinner {
+    -moz-appearance: textfield;
+    appearance: textfield;
   }
 
   .label {

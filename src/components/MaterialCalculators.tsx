@@ -326,7 +326,7 @@ export function MaterialCalculators() {
                       className="btn btn-outline-light h-auto min-h-11 w-full py-2.5 text-center leading-snug whitespace-normal"
                     >
                       <Plus className="h-4 w-4 shrink-0" />
-                      Add {cementBags} × {selectedCement.label.split(" (")[0]} to Quote List
+                      <span className="text-balance">Add {cementBags} × {selectedCement.label.split(" (")[0]} to Quote List</span>
                     </button>
                     <button
                       type="button"
@@ -462,7 +462,7 @@ export function MaterialCalculators() {
                         className="btn btn-outline-light h-auto min-h-11 w-full py-2.5 text-center leading-snug whitespace-normal"
                       >
                         <Plus className="h-4 w-4 shrink-0" />
-                        Add {Math.ceil(rebarCount)} × Y12 12 m bars to Quote List
+                        <span className="text-balance">Add {Math.ceil(rebarCount)} × Y12 12 m bars to Quote List</span>
                       </button>
                     ) : null}
                     <button
@@ -633,7 +633,7 @@ export function MaterialCalculators() {
                         className="btn btn-outline-light h-auto min-h-11 w-full py-2.5 text-center leading-snug whitespace-normal"
                       >
                         <Plus className="h-4 w-4 shrink-0" />
-                        Add {Math.ceil(hollowCount)} × SHS 40×40×2mm (6 m) to Quote List
+                        <span className="text-balance">Add {Math.ceil(hollowCount)} × SHS 40×40×2mm (6 m) to Quote List</span>
                       </button>
                     ) : null}
                     <button

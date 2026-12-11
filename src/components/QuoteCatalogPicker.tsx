@@ -77,7 +77,7 @@ export function QuoteCatalogPicker() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Quick-add from catalog (e.g. CIMERWA, Y12, Bosch, PPR, SKU)..."
+            placeholder="Quick-add item or SKU…"
             aria-label="Quick add catalog item to quote"
             className="input h-10 bg-white pl-9 pr-8 text-sm"
           />
@@ -133,7 +133,9 @@ export function QuoteCatalogPicker() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-ink">{product.name}</p>
+                        <p className="line-clamp-2 text-sm font-semibold leading-snug text-ink">
+                          {product.name}
+                        </p>
                         <p className="font-mono text-[11px] text-muted">
                           {product.sku} · per {product.unit}
                           {inQty > 0 ? (
@@ -155,7 +157,7 @@ export function QuoteCatalogPicker() {
                           setQtyById((prev) => ({ ...prev, [product.id]: e.target.value }))
                         }
                         aria-label={`Quantity for ${product.name}`}
-                        className="h-9 w-16 rounded border border-line-strong bg-white px-2 text-center font-mono text-xs font-bold text-ink focus:border-ink focus:outline-none"
+                        className="no-spinner h-9 w-16 rounded border border-line-strong bg-white px-2 text-center font-mono text-xs font-bold tabular-nums text-ink focus:border-ink focus:outline-none"
                       />
                       <button
                         type="button"

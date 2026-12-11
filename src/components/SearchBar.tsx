@@ -2,7 +2,7 @@
 
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { Spinner } from "@/components/ui/Spinner";
 
 interface SearchBarProps {
@@ -41,10 +41,20 @@ export function SearchBar({ size = "md", variant = "dark", className = "" }: Sea
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search cement, rebar, Makita, PPR pipes, SKU..."
+            placeholder="Search cement, rebar, Makita, SKU…"
             aria-label="Search hardware catalog"
-            className="h-12 w-full min-w-0 bg-transparent pl-10 pr-3 text-sm text-ink placeholder:text-muted/75 focus:outline-none sm:text-[15px]"
+            className="h-12 w-full min-w-0 bg-transparent pl-10 pr-8 text-sm text-ink placeholder:text-muted/75 focus:outline-none sm:text-[15px]"
           />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="absolute right-1.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded text-muted transition-colors hover:bg-concrete hover:text-ink"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          ) : null}
         </div>
         <button
           type="submit"
@@ -75,14 +85,28 @@ export function SearchBar({ size = "md", variant = "dark", className = "" }: Sea
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search cement, rebar, SKU..."
+        placeholder="Search cement, rebar, SKU…"
         aria-label="Search hardware catalog"
-        className={`h-full w-full min-w-0 bg-transparent pl-9 pr-10 text-sm focus:outline-none ${
+        className={`h-full w-full min-w-0 bg-transparent pl-9 ${query ? "pr-16" : "pr-10"} text-sm focus:outline-none ${
           variant === "light"
             ? "text-ink placeholder:text-muted/75"
             : "text-white placeholder:text-white/60"
         }`}
       />
+      {query ? (
+        <button
+          type="button"
+          onClick={() => setQuery("")}
+          aria-label="Clear search"
+          className={`absolute right-9 flex h-6 w-6 cursor-pointer items-center justify-center rounded transition-colors ${
+            variant === "light"
+              ? "text-muted hover:bg-concrete hover:text-ink"
+              : "text-white/65 hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      ) : null}
       <button
         type="submit"
         aria-label="Search"

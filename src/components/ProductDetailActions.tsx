@@ -11,22 +11,48 @@ interface ProductDetailActionsProps {
   product: Product;
 }
 
+const INVARIANT_UNITS = new Set(["kg", "m", "m²", "m³"]);
+
+/** "box" → "boxes", "box of 25" → "boxes of 25", "sheet (6ft × 2ft)" → "sheets (6ft × 2ft)". */
+function pluralizeUnit(unit: string): string {
+  const match = unit.match(/^(.*?)(\s+(?:of\b|\().*)?$/);
+  const head = match?.[1] ?? unit;
+  const tail = match?.[2] ?? "";
+  const words = head.split(" ");
+  const last = words[words.length - 1];
+  if (INVARIANT_UNITS.has(last)) return unit;
+  words[words.length - 1] = /(s|x|z|ch|sh)$/.test(last) ? `${last}es` : `${last}s`;
+  return `${words.join(" ")}${tail}`;
+}
+
 export function ProductDetailActions({ product }: ProductDetailActionsProps) {
   const router = useRouter();
   const { addItem, openDrawer } = useQuoteCart();
   const [quantity, setQuantity] = useState<number>(1);
+  // Raw text lets shoppers clear the field and type a new number without it snapping back to 1.
+  const [qtyText, setQtyText] = useState<string>("1");
 
   const directWhatsAppUrl = buildWhatsAppUrl(
     `Hello Isange Hardware, please share current price & availability for:\n- ${product.name} (${product.sku})\n- Quantity: ${quantity} × ${product.unit}`,
   );
 
+  function applyQuantity(next: number) {
+    const clamped = Math.min(9999, Math.max(1, next));
+    setQuantity(clamped);
+    setQtyText(String(clamped));
+  }
+
   function handleQtyChange(rawValue: string) {
-    const parsed = Number.parseInt(rawValue, 10);
-    if (Number.isNaN(parsed) || parsed < 1) {
-      setQuantity(1);
-    } else {
+    const digitsOnly = rawValue.replace(/\D/g, "").slice(0, 4);
+    setQtyText(digitsOnly);
+    const parsed = Number.parseInt(digitsOnly, 10);
+    if (!Number.isNaN(parsed) && parsed >= 1) {
       setQuantity(Math.min(parsed, 9999));
     }
+  }
+
+  function handleQtyBlur() {
+    applyQuantity(quantity);
   }
 
   return (
@@ -38,14 +64,14 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
             <span>
               <strong>Contractor volumes:</strong> ordering{" "}
               <strong>
-                {product.bulkMinQty}+ {product.unit}s
+                {product.bulkMinQty}+ {pluralizeUnit(product.unit)}
               </strong>{" "}
               qualifies for contractor rates on your proforma.
             </span>
           </div>
           <button
             type="button"
-            onClick={() => setQuantity(product.bulkMinQty)}
+            onClick={() => applyQuantity(product.bulkMinQty)}
             className="btn btn-dark btn-sm shrink-0 font-mono text-xs"
           >
             Set {product.bulkMinQty}
@@ -61,24 +87,28 @@ export function ProductDetailActions({ product }: ProductDetailActionsProps) {
           <div className="mt-1.5 inline-flex h-11 items-center overflow-hidden rounded-md border border-line-strong bg-white">
             <button
               type="button"
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              onClick={() => applyQuantity(quantity - 1)}
+              disabled={quantity <= 1}
               aria-label="Decrease quantity"
-              className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-concrete"
+              className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-concrete disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Minus className="h-4 w-4" />
             </button>
             <input
               id="detail-qty"
-              type="number"
-              min={1}
-              max={9999}
-              value={quantity}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
+              value={qtyText}
               onChange={(e) => handleQtyChange(e.target.value)}
-              className="h-full w-20 border-x border-line bg-white text-center font-mono text-sm font-bold tabular-nums text-ink focus:outline-none"
+              onBlur={handleQtyBlur}
+              onFocus={(e) => e.target.select()}
+              className="h-full w-20 border-x border-line bg-white text-center font-mono text-sm font-bold tabular-nums text-ink focus:bg-paper focus:outline-none"
             />
             <button
               type="button"
-              onClick={() => setQuantity((q) => Math.min(9999, q + 1))}
+              onClick={() => applyQuantity(quantity + 1)}
               aria-label="Increase quantity"
               className="flex h-full w-10 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-concrete"
             >

@@ -13,7 +13,7 @@ export default function ProductDetailLoading() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <Skeleton className="aspect-square w-full rounded-lg sm:aspect-[4/3]" />
+            <Skeleton className="aspect-[4/3] w-full rounded-lg sm:aspect-[3/2]" />
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Skeleton className="h-16 rounded-lg" />
               <Skeleton className="h-16 rounded-lg" />
