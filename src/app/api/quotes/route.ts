@@ -56,8 +56,9 @@ export async function POST(request: Request) {
     return jsonError("Something went wrong while preparing your quote. Please try again.", 500);
   }
 
+  let channels;
   try {
-    await deliverQuote(quote);
+    channels = await deliverQuote(quote);
   } catch (error) {
     // The customer's input was fine; our hand-off to the sales team failed.
     console.error("[quotes] Failed to deliver quote request", quote.quoteReference, error);
@@ -67,5 +68,8 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json(quote, { status: 201 });
+  return NextResponse.json(quote, {
+    status: 201,
+    headers: { "X-Quote-Delivery": channels.join(",") },
+  });
 }

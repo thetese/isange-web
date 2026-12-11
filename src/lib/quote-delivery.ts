@@ -157,8 +157,15 @@ function renderQuoteEmailHtml(quote: Quote, heading: string, intro: string): str
 }
 
 function getSmtpConfig() {
-  const user = process.env.SMTP_USER?.trim();
-  const rawPass = process.env.SMTP_PASS?.trim();
+  const user = (
+    process.env.SMTP_USER ||
+    process.env.SMTP_USERNAME ||
+    process.env.SMTP_EMAIL
+  )?.trim();
+  const rawPass = (
+    process.env.SMTP_PASS ||
+    process.env.SMTP_PASSWORD
+  )?.trim();
   if (!user || !rawPass) return null;
 
   const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
@@ -281,6 +288,8 @@ async function sendQuoteWebhook(quote: Quote): Promise<boolean> {
   return true;
 }
 
+export type DeliveryChannel = "smtp" | "webhook" | "log";
+
 /**
  * Hands a finished quote to the sales team.
  *
@@ -289,14 +298,18 @@ async function sendQuoteWebhook(quote: Quote): Promise<boolean> {
  * - If QUOTE_WEBHOOK_URL is set, also POSTs the quote JSON to the webhook.
  * - If neither is configured, writes the quote to server logs so it is not silently lost.
  */
-export async function deliverQuote(quote: Quote): Promise<void> {
-  const sentEmail = await sendQuoteEmails(quote);
-  const sentWebhook = await sendQuoteWebhook(quote);
+export async function deliverQuote(quote: Quote): Promise<DeliveryChannel[]> {
+  const channels: DeliveryChannel[] = [];
+  if (await sendQuoteEmails(quote)) channels.push("smtp");
+  if (await sendQuoteWebhook(quote)) channels.push("webhook");
 
-  if (!sentEmail && !sentWebhook) {
+  if (channels.length === 0) {
     console.info(
       "[quotes] Neither SMTP nor QUOTE_WEBHOOK_URL is configured; recording this quote in the server logs only.",
       JSON.stringify(quote),
     );
+    channels.push("log");
   }
+
+  return channels;
 }
