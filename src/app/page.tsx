@@ -22,6 +22,7 @@ import {
   getFeaturedProducts,
   PRODUCTS,
 } from "@/data/products";
+import { BrandMarquee } from "@/components/BrandMarquee";
 import { HeroVideo } from "@/components/HeroVideo";
 import { MaterialCalculators } from "@/components/MaterialCalculators";
 import { ProductCard } from "@/components/ProductCard";
@@ -286,23 +287,8 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Quiet Stocked Brands Strip */}
-          <div className="mt-10 flex flex-col gap-3 border-t border-line pt-7 sm:flex-row sm:items-center sm:gap-6">
-            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-              Stocked brands
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {STOCKED_BRANDS.map((brand) => (
-                <Link
-                  key={brand}
-                  href={`/catalog?q=${encodeURIComponent(brand)}`}
-                  className="rounded border border-line bg-white px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
-                >
-                  {brand}
-                </Link>
-              ))}
-            </div>
-          </div>
+          {/* Auto-Sliding Branded Stock Logo Marquee */}
+          <BrandMarquee brands={STOCKED_BRANDS} />
         </div>
       </section>
 

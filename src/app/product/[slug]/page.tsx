@@ -128,7 +128,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className={
-                  /^\/images\/(cement-(cimerwa|prime-ramba|twiga|hima|simba)|prod-paint-|prod-red-oxide-primer-5l|prod-ppr-fittings|prod-brass-ball-valve|prod-twin-earth-cable|prod-led-floodlight-100w|prod-double-socket-usbc|shop-pipe-wrench|yard-sika-hydrofuge)/.test(
+                  /^\/images\/(cement-(cimerwa|prime-ramba|twiga|hima|simba)|prod-paint-|prod-red-oxide-primer-5l|prod-ppr-fittings|prod-brass-ball-valve|prod-twin-earth-cable|prod-led-floodlight-100w|prod-double-socket-usbc|prod-muba-boards|prod-corner-tape|prod-gypsum-plaster-25kg|prod-sikalatex|prod-powerfix-tile-adhesive|prod-enduit-putty-25kg|shop-pipe-wrench|yard-sika-hydrofuge)/.test(
                     product.image,
                   )
                     ? "object-contain p-2 sm:p-4"
