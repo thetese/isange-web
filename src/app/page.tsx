@@ -20,7 +20,6 @@ import {
   type CategorySlug,
   getCategoryBySlug,
   getFeaturedProducts,
-  getProductsByCategory,
   PRODUCTS,
 } from "@/data/products";
 import { HeroVideo } from "@/components/HeroVideo";
@@ -30,7 +29,7 @@ import { SmartImage } from "@/components/SmartImage";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
 const TRUST_METRICS = [
-  { value: `${PRODUCTS.length} Core Lines`, label: "Stocked at Gisozi depot" },
+  { value: "Direct Importer", label: "Gisozi trade yard & showroom" },
   { value: "Same-Day Kigali", label: "Gasabo, Nyarugenge & Kicukiro" },
   { value: "< 2 Hours", label: "Itemised RWF & EBM proforma" },
   { value: "Yard or Site", label: "Counter loading & 5-ton drops" },
@@ -248,47 +247,43 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((category, idx) => {
-              const count = getProductsByCategory(category.slug).length;
-              return (
-                <Link
-                  key={category.slug}
-                  href={`/catalog?category=${category.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all duration-150 hover:border-ink/50 hover:shadow-card-hover"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-concrete">
-                    <SmartImage
-                      src={category.image}
-                      alt={category.title}
-                      fill
-                      eager
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+            {CATEGORIES.map((category, idx) => (
+              <Link
+                key={category.slug}
+                href={`/catalog?category=${category.slug}`}
+                className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white transition-all duration-150 hover:border-ink/50 hover:shadow-card-hover"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-concrete">
+                  <SmartImage
+                    src={category.image}
+                    alt={category.title}
+                    fill
+                    eager
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <span className="font-mono text-[11px] text-muted">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div className="mt-1.5 flex items-center justify-between gap-3">
+                    <h3 className="font-display text-xl font-bold text-ink group-hover:text-brand">
+                      {category.title}
+                    </h3>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-brand" />
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between font-mono text-[11px] text-muted">
-                      <span>{String(idx + 1).padStart(2, "0")}</span>
-                      <span>{count} LINES</span>
-                    </div>
-                    <div className="mt-1.5 flex items-center justify-between gap-3">
-                      <h3 className="font-display text-xl font-bold text-ink group-hover:text-brand">
-                        {category.title}
-                      </h3>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-brand" />
-                    </div>
-                    <p className="mt-2 line-clamp-1 text-xs text-muted">
-                      <span className="font-mono font-semibold text-ink/70">RW:</span>{" "}
-                      {category.tradeNames.rw}
-                    </p>
-                    <p className="mt-0.5 line-clamp-1 text-xs text-muted">
-                      <span className="font-mono font-semibold text-ink/70">FR:</span>{" "}
-                      {category.tradeNames.fr}
-                    </p>
-                  </div>
-                </Link>
-              );
-            })}
+                  <p className="mt-2 line-clamp-1 text-xs text-muted">
+                    <span className="font-mono font-semibold text-ink/70">RW:</span>{" "}
+                    {category.tradeNames.rw}
+                  </p>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-muted">
+                    <span className="font-mono font-semibold text-ink/70">FR:</span>{" "}
+                    {category.tradeNames.fr}
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>
 
           {/* Quiet Stocked Brands Strip */}
@@ -326,7 +321,7 @@ export default function HomePage() {
               </p>
             </div>
             <Link href="/catalog" className="btn btn-outline self-start sm:self-auto">
-              Browse all {PRODUCTS.length} items
+              Browse full catalog
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

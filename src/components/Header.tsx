@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { SearchBar } from "@/components/SearchBar";
-import { CATEGORIES, getProductsByCategory, PRODUCTS } from "@/data/products";
+import { CATEGORIES } from "@/data/products";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
@@ -27,10 +27,6 @@ const NAV_LINKS = [
   { href: "/quote", label: "BOQ Quote" },
   { href: "/#contact", label: "Contact" },
 ];
-
-const CATEGORY_COUNTS = new Map(
-  CATEGORIES.map((category) => [category.slug, getProductsByCategory(category.slug).length]),
-);
 
 export function Header() {
   const pathname = usePathname();
@@ -191,8 +187,8 @@ export function Header() {
                               <p className="truncate font-display text-sm font-bold text-ink group-hover:text-brand">
                                 {category.shortLabel}
                               </p>
-                              <p className="font-mono text-[11px] text-muted">
-                                {CATEGORY_COUNTS.get(category.slug) ?? 0} lines
+                              <p className="truncate text-[11px] text-muted">
+                                {category.tradeNames.fr}
                               </p>
                             </div>
                           </div>
@@ -210,7 +206,7 @@ export function Header() {
                           onClick={() => setMegaOpen(false)}
                           className="hover:text-brand"
                         >
-                          All {PRODUCTS.length} Products
+                          Full Catalog
                         </Link>
                         <Link
                           href="/#applications"
@@ -327,12 +323,9 @@ export function Header() {
                     key={category.slug}
                     href={`/catalog?category=${category.slug}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between rounded-md border border-line bg-white px-3 py-2.5 text-xs font-semibold text-ink hover:border-ink"
+                    className="flex items-center rounded-md border border-line bg-white px-3 py-2.5 text-xs font-semibold text-ink hover:border-ink"
                   >
                     <span className="truncate">{category.shortLabel}</span>
-                    <span className="ml-1.5 font-mono text-[10px] text-muted">
-                      {CATEGORY_COUNTS.get(category.slug) ?? 0}
-                    </span>
                   </Link>
                 ))}
               </div>

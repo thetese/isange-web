@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import { CatalogClient } from "@/components/CatalogClient";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductCardSkeleton, Skeleton } from "@/components/ui/Skeleton";
-import { PRODUCTS } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Hardware Product Catalog",
@@ -44,7 +43,7 @@ export default function CatalogPage() {
       <PageHeader
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Catalog" }]}
         title="Hardware & Materials Catalog"
-        description={`Browse ${PRODUCTS.length} stocked lines by department. Add items to your Quote List and receive itemised RWF pricing on a formal proforma.`}
+        description="Browse hardware & building supplies by department. Add items to your Quote List and receive itemised RWF pricing on a formal proforma."
         action={
           <Link href="/quote" className="btn btn-primary">
             Custom BOQ Quote

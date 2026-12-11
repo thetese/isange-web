@@ -70,14 +70,6 @@ export function CatalogClient() {
     router.replace("/catalog", { scroll: false });
   }
 
-  const categoryCounts = useMemo(() => {
-    const counts = new Map<CategorySlug, number>();
-    for (const product of PRODUCTS) {
-      counts.set(product.category, (counts.get(product.category) ?? 0) + 1);
-    }
-    return counts;
-  }, []);
-
   const activeCategory =
     selectedCategory !== "all" ? getCategoryBySlug(selectedCategory) : undefined;
 
@@ -132,40 +124,29 @@ export function CatalogClient() {
         <button
           type="button"
           onClick={() => handleCategoryChange("all")}
-          className={`inline-flex h-9 shrink-0 snap-start cursor-pointer items-center gap-2 rounded-md border px-3.5 font-display text-sm font-semibold transition-colors ${
+          className={`inline-flex h-9 shrink-0 snap-start cursor-pointer items-center rounded-md border px-3.5 font-display text-sm font-semibold transition-colors ${
             selectedCategory === "all"
               ? "border-ink bg-ink text-white"
               : "border-line bg-white text-ink hover:border-ink/50"
           }`}
         >
-          <span>All Departments</span>
-          <span
-            className={`font-mono text-xs ${
-              selectedCategory === "all" ? "text-white/75" : "text-muted"
-            }`}
-          >
-            {PRODUCTS.length}
-          </span>
+          All Departments
         </button>
 
         {CATEGORIES.map((category) => {
           const isActive = selectedCategory === category.slug;
-          const count = categoryCounts.get(category.slug) ?? 0;
           return (
             <button
               key={category.slug}
               type="button"
               onClick={() => handleCategoryChange(category.slug)}
-              className={`inline-flex h-9 shrink-0 snap-start cursor-pointer items-center gap-2 rounded-md border px-3.5 font-display text-sm font-semibold transition-colors ${
+              className={`inline-flex h-9 shrink-0 snap-start cursor-pointer items-center rounded-md border px-3.5 font-display text-sm font-semibold transition-colors ${
                 isActive
                   ? "border-ink bg-ink text-white"
                   : "border-line bg-white text-ink hover:border-ink/50"
               }`}
             >
-              <span>{category.shortLabel}</span>
-              <span className={`font-mono text-xs ${isActive ? "text-white/75" : "text-muted"}`}>
-                {count}
-              </span>
+              {category.shortLabel}
             </button>
           );
         })}
@@ -306,23 +287,26 @@ export function CatalogClient() {
         </div>
       ) : null}
 
-      {/* Results Bar */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-2 text-sm text-muted">
-          <span>
-            Showing <span className="font-mono font-bold text-ink">{filteredProducts.length}</span> of{" "}
-            <span className="font-mono">{PRODUCTS.length}</span> stocked hardware items
-          </span>
-          {isFiltering ? <Spinner size="xs" className="text-brand" label="Filtering catalog" /> : null}
-        </p>
+      {/* Filter Status / Reset Row */}
+      {hasActiveFilters || isFiltering ? (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 text-sm text-muted">
+            {isFiltering ? (
+              <>
+                <Spinner size="xs" className="text-brand" label="Filtering catalog" />
+                <span>Updating results...</span>
+              </>
+            ) : null}
+          </div>
 
-        {hasActiveFilters ? (
-          <button type="button" onClick={handleResetAll} className="btn btn-outline btn-sm">
-            <RotateCcw className="h-3.5 w-3.5" />
-            Clear all filters
-          </button>
-        ) : null}
-      </div>
+          {hasActiveFilters ? (
+            <button type="button" onClick={handleResetAll} className="btn btn-outline btn-sm">
+              <RotateCcw className="h-3.5 w-3.5" />
+              Clear all filters
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* Grid or Empty State */}
       {filteredProducts.length > 0 ? (
