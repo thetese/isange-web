@@ -417,7 +417,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 7,
     stockStatus: "In Stock",
     featured: true,
-    image: "/images/shop-rebar-bundles.webp",
+    image: "/images/prod-rebar-y12.webp",
     shortDescription:
       "Ribbed B500B reinforcing steel bar providing superior concrete bond strength for structural beams and ring beams.",
     specs: [
