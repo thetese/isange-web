@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import nodemailer from "nodemailer";
 import { PRODUCTS } from "@/data/products";
 import { POST } from "./route";
 
@@ -25,7 +26,11 @@ const goodBody = {
 };
 
 beforeEach(() => {
+  vi.stubEnv("SMTP_USER", "");
+  vi.stubEnv("SMTP_PASS", "");
+  vi.stubEnv("QUOTE_WEBHOOK_URL", "");
   vi.spyOn(console, "info").mockImplementation(() => {});
+  vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
@@ -36,8 +41,7 @@ afterEach(() => {
 });
 
 describe("POST /api/quotes", () => {
-  it("creates a quote and records it in the logs when no webhook is configured", async () => {
-    vi.stubEnv("QUOTE_WEBHOOK_URL", "");
+  it("creates a quote and records it in the logs when no delivery channel is configured", async () => {
     const response = await POST(makeRequest(goodBody));
     expect(response.status).toBe(201);
 
@@ -46,6 +50,70 @@ describe("POST /api/quotes", () => {
     expect(quote.items[0].quantity).toBe(3);
     expect(quote.totals.estimatedTotalRwf).toBeGreaterThan(0);
     expect(console.info).toHaveBeenCalled();
+  });
+
+  it("sends an SMTP email to the sales desk and confirmation copy when SMTP is configured", async () => {
+    vi.stubEnv("SMTP_HOST", "smtp.gmail.com");
+    vi.stubEnv("SMTP_PORT", "465");
+    vi.stubEnv("SMTP_USER", "isangehardware@gmail.com");
+    vi.stubEnv("SMTP_PASS", "abcd efgh ijkl mnop");
+    vi.stubEnv("QUOTE_TO_EMAIL", "isangehardware@gmail.com");
+
+    const sendMail = vi.fn().mockResolvedValue({ messageId: "<test@gmail.com>" });
+    const close = vi.fn();
+    const createTransportSpy = vi
+      .spyOn(nodemailer, "createTransport")
+      .mockReturnValue({ sendMail, close } as unknown as ReturnType<typeof nodemailer.createTransport>);
+
+    const response = await POST(
+      makeRequest({
+        ...goodBody,
+        companyName: "Kigali Builders Ltd",
+        email: "buyer@example.com",
+      }),
+    );
+    expect(response.status).toBe(201);
+
+    expect(createTransportSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
+        auth: {
+          user: "isangehardware@gmail.com",
+          pass: "abcdefghijklmnop",
+        },
+      }),
+    );
+    expect(sendMail).toHaveBeenCalledTimes(2);
+    expect(sendMail.mock.calls[0][0]).toMatchObject({
+      to: "isangehardware@gmail.com",
+      replyTo: "buyer@example.com",
+    });
+    expect(sendMail.mock.calls[0][0].subject).toContain("Jean Paul Habimana");
+    expect(sendMail.mock.calls[0][0].html).toContain("Kigali Builders Ltd");
+    expect(sendMail.mock.calls[1][0]).toMatchObject({
+      to: "buyer@example.com",
+      replyTo: "isangehardware@gmail.com",
+    });
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns 502 when SMTP delivery fails", async () => {
+    vi.stubEnv("SMTP_USER", "isangehardware@gmail.com");
+    vi.stubEnv("SMTP_PASS", "abcd efgh ijkl mnop");
+
+    const sendMail = vi.fn().mockRejectedValue(new Error("Invalid login"));
+    const close = vi.fn();
+    vi.spyOn(nodemailer, "createTransport").mockReturnValue({
+      sendMail,
+      close,
+    } as unknown as ReturnType<typeof nodemailer.createTransport>);
+
+    const response = await POST(makeRequest(goodBody));
+    expect(response.status).toBe(502);
+    expect((await response.json()).error).toMatch(/couldn't register/i);
+    expect(close).toHaveBeenCalledTimes(1);
   });
 
   it("forwards the quote to the configured webhook", async () => {
@@ -104,7 +172,6 @@ describe("POST /api/quotes", () => {
   });
 
   it("rate limits repeated requests from the same address", async () => {
-    vi.stubEnv("QUOTE_WEBHOOK_URL", "");
     const ip = "203.0.113.77";
     const statuses: number[] = [];
     for (let i = 0; i < 12; i += 1) {
