@@ -1002,7 +1002,7 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // Electrical & Lighting (5)
+  // Electrical & Lighting (6)
   {
     id: "prod-el-01",
     slug: "pure-copper-twin-earth-cable-2-5mm-100m",
@@ -1119,6 +1119,29 @@ export const PRODUCTS: Product[] = [
       { label: "Insulation", value: "PVC" },
       { label: "Colours", value: "Red, black, blue, green/yellow" },
       { label: "Sold", value: "Per coil" },
+    ],
+  },
+  {
+    id: "prod-el-06",
+    slug: "rigid-pvc-electrical-conduit-pipes-black",
+    sku: "ISG-EL-406",
+    name: "Heavy-Gauge Black PVC Electrical Conduit Pipes (4m)",
+    brand: "Assorted",
+    category: "electrical-lighting",
+    priceRwf: 0,
+    unit: "4m pipe",
+    bulkMinQty: 25,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/shop-pvc-conduit-pipes.webp",
+    shortDescription:
+      "Heavy-gauge black rigid PVC electrical conduit pipes (Tube PVC Électrique) stocked in bundles for wall chasing, concrete slab casting, and cable protection.",
+    specs: [
+      { label: "Material", value: "Heavy-Gauge Rigid PVC (Flame Retardant)" },
+      { label: "Diameters", value: "20 mm & 25 mm (Specify size on quote)" },
+      { label: "Standard Length", value: "4 meters (Bundled for bulk orders)" },
+      { label: "Application", value: "Wall Chasing, Dalle Slabs & Cable Routing" },
     ],
   },
 
