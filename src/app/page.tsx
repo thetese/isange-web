@@ -214,6 +214,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Branded Stock Auto-Sliding Logo Strip — Directly Under Hero */}
+      <section className="border-b border-line bg-paper py-5 sm:py-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <BrandMarquee brands={STOCKED_BRANDS} />
+        </div>
+      </section>
+
       {/* Grounded Trade Ledger Bar */}
       <div className="border-b border-line bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-line lg:grid-cols-4 lg:divide-y-0">
@@ -286,9 +293,6 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-
-          {/* Auto-Sliding Branded Stock Logo Marquee */}
-          <BrandMarquee brands={STOCKED_BRANDS} />
         </div>
       </section>
 

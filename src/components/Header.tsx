@@ -33,8 +33,11 @@ export function Header() {
   const { distinctItems, openDrawer } = useQuoteCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
   const closeTimer = useRef<number | null>(null);
   const hoverOpenedAt = useRef<number>(0);
+  const lastScrollY = useRef<number>(0);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   const whatsappHref = buildWhatsAppUrl(
     "Hello Isange Hardware, I would like to inquire about hardware supplies and pricing.",
@@ -43,7 +46,48 @@ export function Header() {
   useEffect(() => {
     setMegaOpen(false);
     setMobileMenuOpen(false);
+    setHeaderVisible(true);
   }, [pathname]);
+
+  useEffect(() => {
+    let ticking = false;
+    lastScrollY.current = Math.max(0, window.scrollY);
+
+    const updateOnScroll = () => {
+      ticking = false;
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollY.current;
+
+      // Keep header visible near the top, while menus are open, or while typing in search
+      const activeEl = document.activeElement;
+      const isFocusedInHeader =
+        activeEl instanceof HTMLElement && Boolean(headerRef.current?.contains(activeEl));
+
+      if (currentY < 72 || mobileMenuOpen || megaOpen || isFocusedInHeader) {
+        setHeaderVisible(true);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      if (delta > 8 && currentY > 110) {
+        setHeaderVisible(false);
+        lastScrollY.current = currentY;
+      } else if (delta < -6) {
+        setHeaderVisible(true);
+        lastScrollY.current = currentY;
+      }
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileMenuOpen, megaOpen]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -126,8 +170,13 @@ export function Header() {
         </div>
       </div>
 
-      {/* Main Sticky Navigation */}
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md print:hidden">
+      {/* Main Sticky Navigation (Auto-hides on scroll down, reappears on scroll up) */}
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md transition-transform duration-300 ease-out will-change-transform print:hidden ${
+          headerVisible || mobileMenuOpen || megaOpen ? "translate-y-0" : "-translate-y-full"
+        }`}
+      >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 md:h-[72px] lg:px-8">
           <Link href="/" aria-label="Isange Hardware home" className="shrink-0">
             <Logo variant="dark" />

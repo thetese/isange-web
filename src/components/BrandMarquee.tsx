@@ -182,7 +182,7 @@ export function BrandMarquee({ brands }: BrandMarqueeProps) {
   const activeBrands = BRAND_LOGOS.filter((item) => brands.includes(item.brand));
 
   return (
-    <div className="mt-10 border-t border-line pt-7">
+    <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="eyebrow text-muted">
           <span className="h-[2px] w-4 bg-brand" />
@@ -192,7 +192,7 @@ export function BrandMarquee({ brands }: BrandMarqueeProps) {
       </div>
 
       <div
-        className="group relative mt-4 overflow-hidden mask-fade-x"
+        className="group relative mt-3.5 overflow-hidden mask-fade-x"
         aria-label="Stocked hardware brands"
       >
         <div className="flex w-max py-1 animate-marquee group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">

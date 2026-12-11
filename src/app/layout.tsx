@@ -63,7 +63,7 @@ export default function RootLayout({
       lang="en"
       className={`${archivo.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-ink font-sans overflow-x-hidden pb-16 md:pb-0 print:pb-0">
+      <body className="min-h-screen flex flex-col bg-white text-ink font-sans overflow-x-hidden pb-24 md:pb-0 print:pb-0">
         <QuoteCartProvider>
           <Suspense fallback={null}>
             <NavigationProgress />

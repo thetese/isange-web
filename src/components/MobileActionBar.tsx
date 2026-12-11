@@ -13,13 +13,16 @@ export function MobileActionBar() {
   const count = distinctItems;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-ink pb-[env(safe-area-inset-bottom)] md:hidden print:hidden">
-      <div className="grid h-15 grid-cols-3 divide-x divide-white/12">
+    <div className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-md md:hidden print:hidden">
+      <nav
+        aria-label="Quick actions"
+        className="pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl border border-line-strong/80 bg-white/95 p-1.5 shadow-[0_10px_28px_-6px_rgba(0,21,61,0.22)] backdrop-blur-md"
+      >
         <a
           href={SITE_CONFIG.phoneHref}
-          className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-white transition-colors hover:bg-steel"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-paper px-2.5 text-xs font-semibold text-ink transition-colors hover:bg-concrete active:scale-[0.98]"
         >
-          <Phone className="h-4 w-4 text-white/85" />
+          <Phone className="h-4 w-4 shrink-0 text-ink" />
           <span>Call</span>
         </a>
 
@@ -27,9 +30,9 @@ export function MobileActionBar() {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-white transition-colors hover:bg-steel"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-emerald-50 px-2.5 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 active:scale-[0.98]"
         >
-          <MessageCircle className="h-4 w-4 text-emerald-400" />
+          <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>WhatsApp</span>
         </a>
 
@@ -37,15 +40,19 @@ export function MobileActionBar() {
           type="button"
           onClick={openDrawer}
           aria-label={`Open quote list (${count} ${count === 1 ? "item" : "items"})`}
-          className="flex cursor-pointer flex-col items-center justify-center gap-0.5 bg-brand text-[11px] font-semibold text-white transition-colors hover:bg-brand-dark"
+          className="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-ink px-2.5 text-xs font-semibold text-white transition-colors hover:bg-steel active:scale-[0.98]"
         >
-          <span className="inline-flex items-center gap-1.5">
-            <ClipboardList className="h-4 w-4" />
-            <span className="font-mono text-xs font-bold">{count}</span>
+          <ClipboardList className="h-4 w-4 shrink-0 text-white/90" />
+          <span>Quote</span>
+          <span
+            className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono text-[11px] font-bold ${
+              count > 0 ? "bg-brand text-white" : "bg-white/15 text-white"
+            }`}
+          >
+            {count}
           </span>
-          <span>Quote List</span>
         </button>
-      </div>
+      </nav>
     </div>
   );
 }
