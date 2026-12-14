@@ -241,7 +241,7 @@ export const PRODUCTS: Product[] = [
     bulkDiscountPercent: 6,
     stockStatus: "In Stock",
     featured: false,
-    image: "/images/cement-prime-ramba-42.jpg",
+    image: "/images/cement-prime-ramba-42.webp",
     shortDescription:
       "High-grade Musanze structural cement (Sima ya Prime 42.5 / Ciment Béton) built for multi-story poteaux (columns), poutres, dalle slabs, pavers, and commercial foundations.",
     specs: [
@@ -611,7 +611,7 @@ export const PRODUCTS: Product[] = [
     id: "prod-bm-20",
     slug: "sika-hydrofuge-hw-waterproofing-additive",
     sku: "ISG-BM-120",
-    name: "Sika Hydrofuge HW Concrete & Mortar Waterproofing Additive",
+    name: "Sika Hydrofuge HW / SikaLatex Waterproofing Additive",
     brand: "Sika",
     category: "building-materials",
     priceRwf: 0,
@@ -622,11 +622,12 @@ export const PRODUCTS: Product[] = [
     featured: false,
     image: "/images/yard-sika-hydrofuge.webp",
     shortDescription:
-      "Liquid waterproofing admixture for concrete, screeds and renders — reduces capillary water absorption in foundations, tanks, roofs and wet walls.",
+      "Liquid Sika waterproofing & SBR bonding admixture (Sika Hydrofuge HW / SikaLatex) for concrete, screeds, renders, foundations, tanks, roofs, and wet walls.",
     specs: [
-      { label: "Brand / Line", value: "Sika Hydrofuge HW" },
-      { label: "Form", value: "Liquid admixture (jerrycan)" },
-      { label: "Recommended Use", value: "Waterproof concrete, screeds, basins & façade renders" },
+      { label: "Brand / Line", value: "Sika Hydrofuge HW · SikaLatex®" },
+      { label: "Form", value: "Liquid admixture (5L & 20L jerrycans)" },
+      { label: "Local Trade Terms", value: "Sika · Sika Latex · Sika Hydrofuge · Colle Béton" },
+      { label: "Recommended Use", value: "Waterproof concrete, screeds, basins, bonding slurry & façade renders" },
     ],
   },
   {
@@ -718,29 +719,6 @@ export const PRODUCTS: Product[] = [
       { label: "Finish", value: "Super Fine · Super Strength · Snow White" },
       { label: "Local Trade Terms", value: "Plaster · Plâtre Fin · River Gypsum Powder" },
       { label: "Application", value: "Interior Walls, Ceilings, Cornices & Skimming" },
-    ],
-  },
-  {
-    id: "prod-bm-26",
-    slug: "sikalatex-sbr-bonding-waterproofing-admixture",
-    sku: "ISG-BM-126",
-    name: "SikaLatex SBR Bonding Agent & Waterproofing Admixture",
-    brand: "Sika",
-    category: "building-materials",
-    priceRwf: 0,
-    unit: "jerrycan",
-    bulkMinQty: 5,
-    bulkDiscountPercent: 0,
-    stockStatus: "In Stock",
-    featured: false,
-    image: "/images/prod-sikalatex.webp",
-    shortDescription:
-      "High-performance styrene-butadiene rubber (SBR) latex emulsion for bonding new-to-old concrete, waterproof screeds, renders, and patch repairs.",
-    specs: [
-      { label: "Chemistry", value: "Synthetic SBR Polymer Emulsion (SikaLatex®)" },
-      { label: "Pack Sizes", value: "5L & 20L Jerrycans (Specify on quote)" },
-      { label: "Local Trade Terms", value: "Sika Latex · SikaLatex · Colle Béton" },
-      { label: "Application", value: "Bonding Slurry, Waterproof Screeds & Renders" },
     ],
   },
   {
