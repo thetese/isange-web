@@ -1717,6 +1717,30 @@ export const PRODUCTS: Product[] = [
       { label: "Recommended Use", value: "Plot fencing, compounds & site security" },
     ],
   },
+  {
+    id: "prod-sf-16",
+    slug: "mild-steel-u-channel-beams-upn-6m",
+    sku: "ISG-SF-616",
+    name: "Hot-Rolled Mild Steel U-Channel Beams (UPN / Structural C-Channel · 6m)",
+    brand: "SteelRwa",
+    category: "steel-fasteners",
+    priceRwf: 0,
+    unit: "6m length",
+    bulkMinQty: 10,
+    bulkDiscountPercent: 0,
+    stockStatus: "In Stock",
+    featured: false,
+    image: "/images/yard-u-channels.webp",
+    shortDescription:
+      "Heavy-duty hot-rolled mild steel U-channel beams (Fer U / UPN / Structural C-Channel) in 6-meter yard lengths for steel trusses, mezzanines, warehouse frames, gates, and lintels.",
+    specs: [
+      { label: "Profile", value: "Hot-Rolled Mild Steel U-Channel (UPN / PFC)" },
+      { label: "Standard Length", value: "6 meters" },
+      { label: "Common Sizes", value: "UPN 80, 100, 120, 140 & 160 (Specify on quote)" },
+      { label: "Local Trade Terms", value: "U-Channel · Fer U · UPN · C-Channel Steel" },
+      { label: "Recommended Use", value: "Structural frames, roof trusses, lintels, ramps & gates" },
+    ],
+  },
 ];
 
 const CATEGORY_MAP = new Map<CategorySlug, Category>(
