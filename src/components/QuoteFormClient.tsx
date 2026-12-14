@@ -22,6 +22,7 @@ import {
   Truck,
   Upload,
   Warehouse,
+  X,
 } from "lucide-react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { QuoteCatalogPicker } from "@/components/QuoteCatalogPicker";
@@ -146,6 +147,7 @@ export function QuoteFormClient() {
 
   // Submission state
   const [websiteTrap, setWebsiteTrap] = useState("");
+  const [calcBanner, setCalcBanner] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<Quote | null>(null);
@@ -210,13 +212,53 @@ export function QuoteFormClient() {
       setDraftHydrated(true);
     }
 
-    const rawCalc = new URLSearchParams(window.location.search).get("calc");
+    const searchParams = new URLSearchParams(window.location.search);
+    const rawCalc = searchParams.get("calc");
+    const rawBoq = searchParams.get("boq");
     const calc = rawCalc ? rawCalc.trim().slice(0, 500) : "";
+
     if (calc) {
       setNotes((prev) => {
         if (prev.includes(calc)) return prev;
         return prev ? `${prev}\n${calc}` : calc;
       });
+      setCalcBanner(calc);
+    }
+
+    if (rawBoq) {
+      const incomingLines = rawBoq
+        .split(";;")
+        .slice(0, 5)
+        .map((chunk) => {
+          const [descPart, qtyPart] = chunk.split("|");
+          return {
+            description: (descPart ?? "").trim().slice(0, 200),
+            quantity: (qtyPart ?? "1").trim().slice(0, 40) || "1",
+          };
+        })
+        .filter((line) => line.description.length > 0);
+
+      if (incomingLines.length > 0) {
+        setCustomItems((prev) => {
+          const existingDescs = new Set(prev.map((item) => item.description.toLowerCase()));
+          const additions: CustomBoqLine[] = incomingLines
+            .filter((line) => !existingDescs.has(line.description.toLowerCase()))
+            .map((line, idx) => ({
+              id: `calc-${Date.now()}-${idx}`,
+              description: line.description,
+              quantity: line.quantity,
+            }));
+          return additions.length > 0 ? [...prev, ...additions] : prev;
+        });
+      }
+    }
+
+    if (rawCalc || rawBoq) {
+      try {
+        window.history.replaceState(null, "", "/quote");
+      } catch {
+        // Ignore history API restrictions
+      }
     }
   }, []);
 
@@ -506,6 +548,31 @@ export function QuoteFormClient() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {calcBanner ? (
+        <div
+          role="status"
+          className="mb-5 flex items-start justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950"
+        >
+          <div className="flex items-start gap-2.5">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+            <div>
+              <p className="font-display font-bold text-emerald-950">
+                Calculator estimate loaded into your quote
+              </p>
+              <p className="mt-0.5 text-xs text-emerald-800">{calcBanner}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCalcBanner(null)}
+            aria-label="Dismiss calculator banner"
+            className="shrink-0 cursor-pointer rounded p-1 text-emerald-700 transition-colors hover:bg-emerald-100"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      ) : null}
+
       {/* Top Commercial Scope Strip */}
       <div className="mb-6 grid grid-cols-2 divide-x divide-y divide-line overflow-hidden rounded-lg border border-line bg-white sm:grid-cols-4 sm:divide-y-0">
         <div className="px-4 py-3">

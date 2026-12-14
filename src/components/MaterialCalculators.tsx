@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Calculator, Plus } from "lucide-react";
 import { getProductBySlug } from "@/data/products";
@@ -70,6 +70,7 @@ const HOLLOW_THICKNESSES = [1.2, 1.5, 2.0, 2.5, 3.0, 4.0] as const;
 export function MaterialCalculators() {
   const router = useRouter();
   const { addItem } = useQuoteCart();
+  const addedInSessionRef = useRef<Set<string>>(new Set());
 
   const [activeTab, setActiveTab] = useState<CalculatorTab>("concrete");
 
@@ -140,15 +141,40 @@ export function MaterialCalculators() {
     setHollowSizeKey(HOLLOW_SIZES[nextProfile][0].key);
   }
 
-  function sendToQuote(summary: string) {
-    router.push(`/quote?calc=${encodeURIComponent(summary)}`);
-  }
-
   function handleAddProduct(slug: string, qty: number) {
     const product = getProductBySlug(slug);
-    if (product && qty > 0) {
-      addItem(product.id, Math.ceil(qty));
+    const wholeQty = Math.ceil(qty);
+    if (product && wholeQty > 0) {
+      addItem(product.id, wholeQty);
+      addedInSessionRef.current.add(`${slug}:${wholeQty}`);
     }
+  }
+
+  function sendToQuote(
+    summary: string,
+    options?: {
+      productSlug?: string;
+      productQty?: number;
+      boqLines?: Array<{ description: string; quantity: string }>;
+    },
+  ) {
+    if (options?.productSlug && options.productQty && options.productQty > 0) {
+      const wholeQty = Math.ceil(options.productQty);
+      const key = `${options.productSlug}:${wholeQty}`;
+      if (!addedInSessionRef.current.has(key)) {
+        handleAddProduct(options.productSlug, wholeQty);
+      }
+    }
+
+    const params = new URLSearchParams();
+    params.set("calc", summary);
+    if (options?.boqLines && options.boqLines.length > 0) {
+      const encodedBoq = options.boqLines
+        .map((line) => `${line.description.replace(/[|;]/g, " ")}|${line.quantity.replace(/[|;]/g, " ")}`)
+        .join(";;");
+      params.set("boq", encodedBoq);
+    }
+    router.push(`/quote?${params.toString()}`);
   }
 
   return (
@@ -333,6 +359,20 @@ export function MaterialCalculators() {
                       onClick={() =>
                         sendToQuote(
                           `[Calculator] Concrete ${lenVal}×${widVal} m × ${thickVal} mm, mix ${mixKey} → ${wetVol.toFixed(2)} m³: ${cementBags} bags ${selectedCement.label}, ${sandM3.toFixed(2)} m³ sand, ${aggregateM3.toFixed(2)} m³ aggregate`,
+                          {
+                            productSlug: selectedCement.slug,
+                            productQty: cementBags,
+                            boqLines: [
+                              {
+                                description: `River Sand (for Concrete ${lenVal}×${widVal}m × ${thickVal}mm, mix ${mixKey})`,
+                                quantity: `${sandM3.toFixed(2)} m³`,
+                              },
+                              {
+                                description: `Crushed Aggregate / Gravel (mix ${mixKey} concrete)`,
+                                quantity: `${aggregateM3.toFixed(2)} m³`,
+                              },
+                            ],
+                          },
                         )
                       }
                       className="btn btn-primary w-full"
@@ -467,11 +507,30 @@ export function MaterialCalculators() {
                     ) : null}
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        const isStockedY12 = rebarDiameter === 12 && rebarLength === 12;
                         sendToQuote(
                           `[Calculator] Rebar D${rebarDiameter} × ${rebarLength} m × ${rebarCount} bars ≈ ${rebarTotalKg.toFixed(2)} kg (${rebarTonnes.toFixed(3)} t) + ~${bindingWireKg.toFixed(2)} kg binding wire`,
-                        )
-                      }
+                          {
+                            productSlug: isStockedY12 ? "deformed-steel-rebar-y12-12m" : undefined,
+                            productQty: isStockedY12 ? rebarCount : undefined,
+                            boqLines: [
+                              ...(!isStockedY12
+                                ? [
+                                    {
+                                      description: `Deformed Steel Rebar D${rebarDiameter} (${rebarLength}m) — est. ${rebarTotalKg.toFixed(1)} kg`,
+                                      quantity: `${Math.ceil(rebarCount)} bars`,
+                                    },
+                                  ]
+                                : []),
+                              {
+                                description: `Binding Wire (for D${rebarDiameter} rebar)`,
+                                quantity: `~${bindingWireKg.toFixed(2)} kg`,
+                              },
+                            ],
+                          },
+                        );
+                      }}
                       className="btn btn-primary w-full"
                     >
                       Send calculation to Quote
@@ -638,11 +697,30 @@ export function MaterialCalculators() {
                     ) : null}
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        const isStockedShs40 =
+                          hollowProfile === "SHS" &&
+                          activeHollowSize.key === "40x40" &&
+                          hollowThickness === 2.0 &&
+                          hollowLength === 6;
                         sendToQuote(
                           `[Calculator] ${hollowProfile} ${activeHollowSize.label} × ${hollowThickness.toFixed(1)} mm × ${hollowLength} m × ${hollowCount} bars ≈ ${hollowTotalKg.toFixed(2)} kg (${hollowTonnes.toFixed(3)} t)`,
-                        )
-                      }
+                          {
+                            productSlug: isStockedShs40
+                              ? "square-hollow-section-steel-tube-40x40x2mm-6m"
+                              : undefined,
+                            productQty: isStockedShs40 ? hollowCount : undefined,
+                            boqLines: !isStockedShs40
+                              ? [
+                                  {
+                                    description: `${hollowProfile} Steel Tube ${activeHollowSize.label} × ${hollowThickness.toFixed(1)}mm (${hollowLength}m) — est. ${hollowTotalKg.toFixed(1)} kg`,
+                                    quantity: `${Math.ceil(hollowCount)} bars`,
+                                  },
+                                ]
+                              : [],
+                          },
+                        );
+                      }}
                       className="btn btn-primary w-full"
                     >
                       Send calculation to Quote
