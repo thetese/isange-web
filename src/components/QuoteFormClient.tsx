@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
   Check,
+  ChevronDown,
   ClipboardList,
   Clock,
   Download,
   FileSpreadsheet,
+  MapPin,
   MessageCircle,
   Minus,
   Paperclip,
@@ -41,7 +43,7 @@ interface CustomBoqLine {
 
 const DRAFT_STORAGE_KEY = "isange_quote_draft_v2";
 const MAX_ATTACHMENT_COUNT = 5;
-const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
 
 const YARD_PICKUP_LABEL = "Yard Pickup — Isange Depot (Gisozi)";
 
@@ -155,11 +157,13 @@ export function QuoteFormClient() {
   // Submission state
   const [websiteTrap, setWebsiteTrap] = useState("");
   const [calcBanner, setCalcBanner] = useState<string | null>(null);
+  const [showAdvancedDetails, setShowAdvancedDetails] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<Quote | null>(null);
   const [draftHydrated, setDraftHydrated] = useState(false);
   const [confirmClearList, setConfirmClearList] = useState(false);
+  const errorAlertRef = useRef<HTMLDivElement | null>(null);
 
   const effectiveDeliveryLocation =
     fulfillmentMethod === "Gisozi Yard Pickup" ? YARD_PICKUP_LABEL : deliveryZone.trim();
@@ -171,8 +175,14 @@ export function QuoteFormClient() {
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, unknown>;
         if (typeof parsed.fullName === "string") setFullName(parsed.fullName);
-        if (typeof parsed.companyName === "string") setCompanyName(parsed.companyName);
-        if (typeof parsed.tinNumber === "string") setTinNumber(parsed.tinNumber);
+        if (typeof parsed.companyName === "string" && parsed.companyName) {
+          setCompanyName(parsed.companyName);
+          setShowAdvancedDetails(true);
+        }
+        if (typeof parsed.tinNumber === "string" && parsed.tinNumber) {
+          setTinNumber(parsed.tinNumber);
+          setShowAdvancedDetails(true);
+        }
         if (typeof parsed.phone === "string") setPhone(parsed.phone);
         if (typeof parsed.email === "string") setEmail(parsed.email);
         if (
@@ -348,7 +358,7 @@ export function QuoteFormClient() {
     const totalBytes = combined.reduce((sum, file) => sum + file.size, 0);
 
     if (combined.length > MAX_ATTACHMENT_COUNT || totalBytes > MAX_ATTACHMENT_BYTES) {
-      setFileError("Attach up to 5 files, 10 MB total.");
+      setFileError("Attach up to 5 files, 4 MB total (larger files can be sent via WhatsApp).");
       return;
     }
 
@@ -451,17 +461,24 @@ export function QuoteFormClient() {
     return sections.join("\n\n");
   }
 
+  function showValidationError(message: string) {
+    setErrorMessage(message);
+    window.requestAnimationFrame(() => {
+      errorAlertRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage(null);
 
     if (!fullName.trim() || !phone.trim()) {
-      setErrorMessage("Please enter your full name and phone / WhatsApp number.");
+      showValidationError("Please enter your full name and phone / WhatsApp number.");
       return;
     }
 
     if (fulfillmentMethod === "Site Delivery" && !effectiveDeliveryLocation) {
-      setErrorMessage("Please enter your delivery site, sector, or district.");
+      showValidationError("Please enter your delivery site, sector, or district.");
       return;
     }
 
@@ -471,51 +488,60 @@ export function QuoteFormClient() {
       !notes.trim() &&
       attachments.length === 0
     ) {
-      setErrorMessage(
+      showValidationError(
         "Add at least one catalog item, a custom BOQ line, an attached file, or enter material notes before submitting.",
       );
       return;
     }
 
-    const attachmentNote =
-      attachments.length > 0
-        ? `Attached files (to share): ${attachments.map((file) => file.name).join(", ")}`
-        : "";
-    const outgoingNotes = [notes.trim(), attachmentNote].filter(Boolean).join("\n");
+    const requestPayload = {
+      fullName: fullName.trim(),
+      companyName: companyName.trim(),
+      tinNumber: tinNumber.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      fulfillmentMethod,
+      deliveryLocation: effectiveDeliveryLocation,
+      truckAccess: fulfillmentMethod === "Site Delivery" ? truckAccess : "",
+      projectType,
+      paymentPreference,
+      neededByDate,
+      notes: notes.trim(),
+      website: websiteTrap,
+      items: resolvedItems.map((item) => ({
+        productId: item.product.id,
+        quantity: item.quantity,
+      })),
+      customItems: customItems.map(({ description, quantity }) => ({
+        description,
+        quantity,
+      })),
+    };
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/quotes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          companyName: companyName.trim(),
-          tinNumber: tinNumber.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          fulfillmentMethod,
-          deliveryLocation: effectiveDeliveryLocation,
-          truckAccess: fulfillmentMethod === "Site Delivery" ? truckAccess : "",
-          projectType,
-          paymentPreference,
-          neededByDate,
-          notes: outgoingNotes,
-          website: websiteTrap,
-          items: resolvedItems.map((item) => ({
-            productId: item.product.id,
-            quantity: item.quantity,
-          })),
-          customItems: customItems.map(({ description, quantity }) => ({
-            description,
-            quantity,
-          })),
-        }),
-      });
+      let response: Response;
+      if (attachments.length > 0) {
+        const formData = new FormData();
+        formData.append("payload", JSON.stringify(requestPayload));
+        for (const file of attachments) {
+          formData.append("files", file, file.name);
+        }
+        response = await fetch("/api/quotes", {
+          method: "POST",
+          body: formData,
+        });
+      } else {
+        response = await fetch("/api/quotes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(requestPayload),
+        });
+      }
 
       const data = (await response.json()) as Quote & { error?: string };
       if (!response.ok) {
-        setErrorMessage(data.error ?? "Unable to submit quote request. Please try again.");
+        showValidationError(data.error ?? "Unable to submit quote request. Please try again.");
         return;
       }
 
@@ -529,7 +555,7 @@ export function QuoteFormClient() {
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
-      setErrorMessage("Network error while submitting quote request. Please try again.");
+      showValidationError("Network error while submitting quote request. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -556,7 +582,16 @@ export function QuoteFormClient() {
     notes.trim().length > 0 ||
     attachments.length > 0;
   const hasContact = fullName.trim().length > 0 && phone.trim().length > 0;
+  const hasLocation =
+    fulfillmentMethod === "Gisozi Yard Pickup" || effectiveDeliveryLocation.length > 0;
+  const isReadyToSubmit = hasMaterials && hasContact && hasLocation;
   const totalScheduleLines = resolvedItems.length + customItems.length;
+  const optionalSummaryParts = [
+    companyName.trim() || null,
+    tinNumber.trim() ? `TIN ${tinNumber.trim()}` : null,
+    fulfillmentMethod === "Site Delivery" ? truckAccess.split(" (")[0] : null,
+    neededByDate || null,
+  ].filter(Boolean);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -585,48 +620,77 @@ export function QuoteFormClient() {
         </div>
       ) : null}
 
-      {/* Top Commercial Scope Strip */}
-      <div className="mb-6 grid grid-cols-2 divide-x divide-y divide-line overflow-hidden rounded-lg border border-line bg-white sm:grid-cols-4 sm:divide-y-0">
-        <div className="px-4 py-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-            01 · Catalog Schedule
-          </p>
+      {/* Interactive 3-Step Commercial Progress Strip */}
+      <nav
+        aria-label="Quote builder steps"
+        className="mb-6 grid grid-cols-2 divide-x divide-y divide-line overflow-hidden rounded-lg border border-line bg-white shadow-[0_1px_2px_rgb(0_21_61/0.04)] sm:grid-cols-4 sm:divide-y-0"
+      >
+        <a href="#step-01" className="group block px-4 py-3 transition-colors hover:bg-paper">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-muted group-hover:text-ink">
+              01 · Materials
+            </p>
+            {resolvedItems.length > 0 ? (
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-700 text-white">
+                <Check className="h-2.5 w-2.5" />
+              </span>
+            ) : null}
+          </div>
           <p className="mt-0.5 font-display text-sm font-bold text-ink">
             {resolvedItems.length} {resolvedItems.length === 1 ? "line" : "lines"} · {totalUnits}{" "}
             {totalUnits === 1 ? "unit" : "units"}
           </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-            02 · Custom BOQ &amp; Files
-          </p>
+        </a>
+        <a href="#step-02" className="group block px-4 py-3 transition-colors hover:bg-paper">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-muted group-hover:text-ink">
+              02 · BOQ &amp; Files
+            </p>
+            {customItems.length > 0 || attachments.length > 0 ? (
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-700 text-white">
+                <Check className="h-2.5 w-2.5" />
+              </span>
+            ) : null}
+          </div>
           <p className="mt-0.5 font-display text-sm font-bold text-ink">
-            {customItems.length} lines · {attachments.length} {attachments.length === 1 ? "file" : "files"}
+            {customItems.length} lines · {attachments.length}{" "}
+            {attachments.length === 1 ? "file" : "files"}
           </p>
-        </div>
-        <div className="px-4 py-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-            03 · Fulfillment
-          </p>
+        </a>
+        <a href="#step-03" className="group block px-4 py-3 transition-colors hover:bg-paper">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-muted group-hover:text-ink">
+              03 · Delivery &amp; Contact
+            </p>
+            {hasContact && hasLocation ? (
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-700 text-white">
+                <Check className="h-2.5 w-2.5" />
+              </span>
+            ) : null}
+          </div>
           <p className="mt-0.5 truncate font-display text-sm font-bold text-ink">
             {fulfillmentMethod}
           </p>
-        </div>
+        </a>
         <div className="px-4 py-3">
           <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
             Desk Turnaround
           </p>
-          <p className="mt-0.5 font-display text-sm font-bold text-emerald-700">
-            &lt; 2 Business Hours
+          <p
+            className={`mt-0.5 font-display text-sm font-bold ${
+              isReadyToSubmit ? "text-emerald-700" : "text-ink"
+            }`}
+          >
+            {isReadyToSubmit ? "Ready · < 2 Hrs Quote" : "< 2 Business Hours"}
           </p>
         </div>
-      </div>
+      </nav>
 
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* LEFT MAIN WORKSPACE (8 Cols) */}
         <div className="space-y-6 lg:col-span-8">
           {/* STEP 01: Material Schedule (Catalog Lines + Inline Quick-Add) */}
-          <section className="card overflow-hidden shadow-subtle">
+          <section id="step-01" className="card scroll-mt-24 overflow-hidden shadow-subtle">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ink font-mono text-xs font-bold text-white">
@@ -845,7 +909,7 @@ export function QuoteFormClient() {
           </section>
 
           {/* STEP 02: Unlisted BOQ Lines, Bulk Paste & File Attachments */}
-          <section className="card overflow-hidden shadow-subtle">
+          <section id="step-02" className="card scroll-mt-24 overflow-hidden shadow-subtle">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ink font-mono text-xs font-bold text-white">
@@ -992,7 +1056,7 @@ export function QuoteFormClient() {
                   id="boq-files"
                   type="file"
                   multiple
-                  accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.heic"
+                  accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp"
                   onChange={handleFilesChange}
                   className="peer sr-only"
                 />
@@ -1019,7 +1083,8 @@ export function QuoteFormClient() {
                     Drop BOQ spreadsheets, architectural drawings, or photos here
                   </span>
                   <span className="text-xs text-muted">
-                    PDF, Excel, Word, CSV, JPG, PNG · Up to 5 files (10 MB max)
+                    PDF, Excel, Word, CSV, JPG, PNG · Up to 5 files (4 MB total) · Emailed directly
+                    with your quote
                   </span>
                 </label>
 
@@ -1036,7 +1101,7 @@ export function QuoteFormClient() {
                         {attachments.length} / {MAX_ATTACHMENT_COUNT} files attached
                       </span>
                       <span>
-                        {(totalAttachmentBytes / (1024 * 1024)).toFixed(2)} / 10.00 MB
+                        {(totalAttachmentBytes / (1024 * 1024)).toFixed(2)} / 4.00 MB
                       </span>
                     </div>
                     <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-white">
@@ -1075,18 +1140,18 @@ export function QuoteFormClient() {
           <form
             id="isange-quote-form"
             onSubmit={handleSubmit}
-            className="card overflow-hidden shadow-subtle"
+            className="card scroll-mt-24 overflow-hidden shadow-subtle"
           >
-            <div className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
+            <div id="step-03" className="flex items-center gap-3 border-b border-line px-5 py-4 sm:px-6">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-ink font-mono text-xs font-bold text-white">
                 03
               </span>
               <div>
                 <h2 className="font-display text-lg font-bold text-ink">
-                  Client, EBM VAT &amp; Site Logistics Details
+                  Delivery &amp; Contact Details
                 </h2>
                 <p className="text-xs text-muted">
-                  Complete your contact and site logistics for a formal RWF proforma invoice.
+                  Enter where to send your RWF proforma and where to deliver or load your order.
                 </p>
               </div>
             </div>
@@ -1106,6 +1171,7 @@ export function QuoteFormClient() {
 
               {errorMessage ? (
                 <div
+                  ref={errorAlertRef}
                   role="alert"
                   className="flex items-start gap-2.5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
                 >
@@ -1178,7 +1244,7 @@ export function QuoteFormClient() {
                 </div>
               </div>
 
-              {/* Contact & EBM Billing */}
+              {/* Essential Contact & Delivery Details */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="fullName" className="label">
@@ -1207,45 +1273,14 @@ export function QuoteFormClient() {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+250 788 ..."
+                    placeholder="+250 7XX XXX XXX"
                     className="input mt-1.5 font-mono"
                   />
                 </div>
 
-                <div>
-                  <label htmlFor="companyName" className="label">
-                    Company / Contractor / Site Name
-                  </label>
-                  <input
-                    id="companyName"
-                    name="companyName"
-                    type="text"
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder="e.g. Kigali Build Partners Ltd"
-                    className="input mt-1.5"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="tinNumber" className="label">
-                    RRA TIN Number (for EBM VAT Invoice)
-                  </label>
-                  <input
-                    id="tinNumber"
-                    name="tinNumber"
-                    type="text"
-                    inputMode="numeric"
-                    value={tinNumber}
-                    onChange={(e) => setTinNumber(e.target.value)}
-                    placeholder="e.g. 102345678"
-                    className="input mt-1.5 font-mono"
-                  />
-                </div>
-
-                <div>
+                <div className="sm:col-span-2">
                   <label htmlFor="email" className="label">
-                    Email for PDF Proforma
+                    Email for PDF Proforma <span className="font-normal text-muted">(Optional)</span>
                   </label>
                   <input
                     id="email"
@@ -1253,36 +1288,18 @@ export function QuoteFormClient() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="procurement@company.rw"
+                    placeholder="you@company.rw"
                     className="input mt-1.5"
                   />
                 </div>
 
-                <div>
-                  <label htmlFor="projectType" className="label">
-                    Project Category
-                  </label>
-                  <select
-                    id="projectType"
-                    name="projectType"
-                    value={projectType}
-                    onChange={(e) => setProjectType(e.target.value)}
-                    className="input mt-1.5"
-                  >
-                    {PROJECT_TYPES.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
                 {fulfillmentMethod === "Site Delivery" ? (
-                  <>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="deliveryLocation" className="label">
-                        Delivery Site / Location *
-                      </label>
+                  <div className="sm:col-span-2">
+                    <label htmlFor="deliveryLocation" className="label">
+                      Delivery Site / Location *
+                    </label>
+                    <div className="relative mt-1.5">
+                      <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                       <input
                         id="deliveryLocation"
                         name="deliveryLocation"
@@ -1292,97 +1309,191 @@ export function QuoteFormClient() {
                         value={deliveryZone}
                         onChange={(e) => setDeliveryZone(e.target.value)}
                         placeholder="Enter exact sector, street, landmark, or district (e.g. Kibagabaga KG 312 St, Nyamata…)"
-                        className="input mt-1.5"
+                        className="input pl-9"
                       />
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {DELIVERY_SUGGESTIONS.map((place) => {
-                          const selected = deliveryZone.trim().toLowerCase() === place.toLowerCase();
-                          return (
-                            <button
-                              key={place}
-                              type="button"
-                              onClick={() => setDeliveryZone(place)}
-                              className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
-                                selected
-                                  ? "border-ink bg-ink text-white"
-                                  : "border-line bg-paper text-muted hover:border-ink hover:text-ink"
-                              }`}
-                            >
-                              {place}
-                            </button>
-                          );
-                        })}
-                      </div>
                     </div>
-
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {DELIVERY_SUGGESTIONS.map((place) => {
+                        const selected = deliveryZone.trim().toLowerCase() === place.toLowerCase();
+                        return (
+                          <button
+                            key={place}
+                            type="button"
+                            onClick={() => setDeliveryZone(place)}
+                            className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                              selected
+                                ? "border-ink bg-ink text-white"
+                                : "border-line bg-paper text-muted hover:border-ink hover:text-ink"
+                            }`}
+                          >
+                            {place}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-2 text-[11px] text-muted">
+                      Same-day dispatch across Kigali (1–4 hrs) · Next-day 5-ton+ truck upcountry.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex items-start gap-2.5 rounded-md border border-line bg-paper px-3.5 py-3 text-xs text-ink sm:col-span-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                     <div>
-                      <label htmlFor="truckAccess" className="label">
-                        Vehicle / Site Access
-                      </label>
-                      <select
-                        id="truckAccess"
-                        name="truckAccess"
-                        value={truckAccess}
-                        onChange={(e) => setTruckAccess(e.target.value)}
-                        className="input mt-1.5"
-                      >
-                        {TRUCK_ACCESS_OPTIONS.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
+                      <p className="font-semibold">Direct Yard Loading — {SITE_CONFIG.landmark}</p>
+                      <p className="mt-0.5 text-muted">{SITE_CONFIG.hoursWeekday}</p>
                     </div>
-                  </>
-                ) : null}
-
-                <div className="min-w-0">
-                  <label htmlFor="neededByDate" className="label">
-                    Target Site Delivery / Pickup Date
-                  </label>
-                  <input
-                    id="neededByDate"
-                    name="neededByDate"
-                    type="date"
-                    value={neededByDate}
-                    onChange={(e) => setNeededByDate(e.target.value)}
-                    className="input mt-1.5 block w-full min-w-0 max-w-full appearance-none"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="paymentPreference" className="label">
-                    Preferred Payment Method
-                  </label>
-                  <select
-                    id="paymentPreference"
-                    name="paymentPreference"
-                    value={paymentPreference}
-                    onChange={(e) => setPaymentPreference(e.target.value)}
-                    className="input mt-1.5"
-                  >
-                    {PAYMENT_PREFERENCES.map((method) => (
-                      <option key={method} value={method}>
-                        {method}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                  </div>
+                )}
 
                 <div className="sm:col-span-2">
                   <label htmlFor="notes" className="label">
-                    BOQ Notes, Brand Substitutions, or Offloading Instructions
+                    BOQ Notes, Brand Preferences, or Offloading Instructions
                   </label>
                   <textarea
                     id="notes"
                     name="notes"
-                    rows={4}
+                    rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Specify exact site sector/road landmark, preferred cement/rebar brands, phased delivery schedule, or tender requirements..."
+                    placeholder="Preferred cement/rebar brands, phased delivery schedule, gate width, or tender notes..."
                     className="input mt-1.5"
                   />
                 </div>
+              </div>
+
+              {/* Optional Business / EBM VAT & Site Logistics Accordion */}
+              <div className="overflow-hidden rounded-lg border border-line bg-paper">
+                <button
+                  type="button"
+                  onClick={() => setShowAdvancedDetails((prev) => !prev)}
+                  aria-expanded={showAdvancedDetails}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-concrete/60"
+                >
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold text-ink">
+                      Business / EBM VAT Invoice &amp; Delivery Logistics{" "}
+                      <span className="font-sans text-xs font-normal text-muted">(Optional)</span>
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-muted">
+                      {optionalSummaryParts.length > 0
+                        ? optionalSummaryParts.join(" · ")
+                        : "Add company name, RRA TIN, vehicle access, target date & payment method"}
+                    </p>
+                  </div>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${
+                      showAdvancedDetails ? "rotate-180 text-ink" : ""
+                    }`}
+                  />
+                </button>
+
+                {showAdvancedDetails ? (
+                  <div className="grid grid-cols-1 gap-4 border-t border-line bg-white p-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="companyName" className="label">
+                        Company / Contractor / Site Name
+                      </label>
+                      <input
+                        id="companyName"
+                        name="companyName"
+                        type="text"
+                        value={companyName}
+                        onChange={(e) => setCompanyName(e.target.value)}
+                        placeholder="e.g. Kigali Build Partners Ltd"
+                        className="input mt-1.5"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="tinNumber" className="label">
+                        RRA TIN Number (for EBM VAT Invoice)
+                      </label>
+                      <input
+                        id="tinNumber"
+                        name="tinNumber"
+                        type="text"
+                        inputMode="numeric"
+                        value={tinNumber}
+                        onChange={(e) => setTinNumber(e.target.value)}
+                        placeholder="e.g. 102345678"
+                        className="input mt-1.5 font-mono"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="projectType" className="label">
+                        Project Category
+                      </label>
+                      <select
+                        id="projectType"
+                        name="projectType"
+                        value={projectType}
+                        onChange={(e) => setProjectType(e.target.value)}
+                        className="input mt-1.5"
+                      >
+                        {PROJECT_TYPES.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {fulfillmentMethod === "Site Delivery" ? (
+                      <div>
+                        <label htmlFor="truckAccess" className="label">
+                          Vehicle / Site Access
+                        </label>
+                        <select
+                          id="truckAccess"
+                          name="truckAccess"
+                          value={truckAccess}
+                          onChange={(e) => setTruckAccess(e.target.value)}
+                          className="input mt-1.5"
+                        >
+                          {TRUCK_ACCESS_OPTIONS.map((option) => (
+                            <option key={option} value={option}>
+                              {option}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : null}
+
+                    <div className="min-w-0">
+                      <label htmlFor="neededByDate" className="label">
+                        Target Site Delivery / Pickup Date
+                      </label>
+                      <input
+                        id="neededByDate"
+                        name="neededByDate"
+                        type="date"
+                        value={neededByDate}
+                        onChange={(e) => setNeededByDate(e.target.value)}
+                        className="input mt-1.5 block w-full min-w-0 max-w-full appearance-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="paymentPreference" className="label">
+                        Preferred Payment Method
+                      </label>
+                      <select
+                        id="paymentPreference"
+                        name="paymentPreference"
+                        value={paymentPreference}
+                        onChange={(e) => setPaymentPreference(e.target.value)}
+                        className="input mt-1.5"
+                      >
+                        {PAYMENT_PREFERENCES.map((method) => (
+                          <option key={method} value={method}>
+                            {method}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                ) : null}
               </div>
 
               {/* Mobile / Tablet Inline Submit Row */}
@@ -1489,10 +1600,20 @@ export function QuoteFormClient() {
                     </span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white">
-                      <Check className="h-2.5 w-2.5" />
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                        hasLocation
+                          ? "bg-emerald-700 text-white"
+                          : "border border-line-strong bg-white"
+                      }`}
+                    >
+                      {hasLocation ? <Check className="h-2.5 w-2.5" /> : null}
                     </span>
-                    <span className="font-medium text-ink">Fulfillment &amp; zone selected</span>
+                    <span className={hasLocation ? "font-medium text-ink" : "text-muted"}>
+                      {fulfillmentMethod === "Gisozi Yard Pickup"
+                        ? "Gisozi yard pickup selected"
+                        : "Delivery site or district entered"}
+                    </span>
                   </li>
                 </ul>
               </div>

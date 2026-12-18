@@ -8,6 +8,12 @@ dns.setDefaultResultOrder("ipv4first");
 const WEBHOOK_TIMEOUT_MS = 8_000;
 const SMTP_TIMEOUT_MS = 6_000;
 
+export interface QuoteAttachment {
+  filename: string;
+  contentType: string;
+  content: Buffer;
+}
+
 function sanitizeHeader(value: string): string {
   return value.replace(/[\r\n\u0000-\u001f]+/g, " ").trim();
 }
@@ -59,7 +65,12 @@ export function formatQuoteSummary(quote: Quote): string {
   return lines.filter((line): line is string => line !== null).join("\n");
 }
 
-function renderQuoteEmailHtml(quote: Quote, heading: string, intro: string): string {
+function renderQuoteEmailHtml(
+  quote: Quote,
+  heading: string,
+  intro: string,
+  attachments: QuoteAttachment[] = [],
+): string {
   const { customer } = quote;
   const metaRows: Array<[string, string]> = [
     ["Reference", quote.quoteReference],
@@ -138,6 +149,20 @@ function renderQuoteEmailHtml(quote: Quote, heading: string, intro: string): str
       </table>`
     : "";
 
+  const attachmentsHtml =
+    attachments.length > 0
+      ? `
+      <h3 style="margin:20px 0 8px;font-size:15px;color:#001e56;">Attached BOQ / Drawing Files (${attachments.length})</h3>
+      <ul style="margin:0;padding:12px 12px 12px 28px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:13px;color:#14532d;">
+        ${attachments
+          .map(
+            (file) =>
+              `<li style="margin:2px 0;"><strong>${escapeHtml(file.filename)}</strong> (${Math.max(1, Math.round(file.content.length / 1024))} KB)</li>`,
+          )
+          .join("")}
+      </ul>`
+      : "";
+
   const notesHtml = customer.notes
     ? `
       <h3 style="margin:20px 0 8px;font-size:15px;color:#001e56;">Project Notes / Material List</h3>
@@ -154,6 +179,7 @@ function renderQuoteEmailHtml(quote: Quote, heading: string, intro: string): str
         <p style="margin:0 0 16px;font-size:14px;color:#334155;line-height:1.5;">${escapeHtml(intro)}</p>
         <table style="width:100%;border-collapse:collapse;">${metaHtml}</table>
         ${itemsTableHtml}
+        ${attachmentsHtml}
         ${notesHtml}
         <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
           ${escapeHtml(SITE_CONFIG.legalName)} · ${escapeHtml(SITE_CONFIG.landmark)}<br/>
@@ -218,6 +244,7 @@ async function sendWithTransport(
   smtp: NonNullable<ReturnType<typeof getSmtpConfig>>,
   port: number,
   quote: Quote,
+  attachments: QuoteAttachment[],
 ): Promise<void> {
   const secure = port === 465;
   const transporter = nodemailer.createTransport({
@@ -255,23 +282,33 @@ async function sendWithTransport(
         quote,
         `New Quote Request · ${quote.quoteReference}`,
         `A new contractor/customer quote request was submitted on the Isange Hardware website.`,
+        attachments,
       ),
+      ...(attachments.length > 0
+        ? {
+            attachments: attachments.map((file) => ({
+              filename: file.filename,
+              content: file.content,
+              contentType: file.contentType,
+            })),
+          }
+        : {}),
     });
   } finally {
     transporter.close();
   }
 }
 
-async function sendQuoteEmails(quote: Quote): Promise<boolean> {
+async function sendQuoteEmails(quote: Quote, attachments: QuoteAttachment[]): Promise<boolean> {
   const smtp = getSmtpConfig();
   if (!smtp) return false;
 
   try {
-    await sendWithTransport(smtp, smtp.port, quote);
+    await sendWithTransport(smtp, smtp.port, quote, attachments);
   } catch (error) {
     if (smtp.isGmailUser && isTransientConnectionError(error)) {
       const fallbackPort = smtp.port === 465 ? 587 : 465;
-      await sendWithTransport(smtp, fallbackPort, quote);
+      await sendWithTransport(smtp, fallbackPort, quote, attachments);
     } else {
       throw error;
     }
@@ -316,9 +353,12 @@ export type DeliveryChannel = "smtp" | "webhook" | "log";
  * - If QUOTE_WEBHOOK_URL is set, also POSTs the quote JSON to the webhook.
  * - If neither is configured, writes the quote to server logs so it is not silently lost.
  */
-export async function deliverQuote(quote: Quote): Promise<DeliveryChannel[]> {
+export async function deliverQuote(
+  quote: Quote,
+  attachments: QuoteAttachment[] = [],
+): Promise<DeliveryChannel[]> {
   const channels: DeliveryChannel[] = [];
-  if (await sendQuoteEmails(quote)) channels.push("smtp");
+  if (await sendQuoteEmails(quote, attachments)) channels.push("smtp");
   if (await sendQuoteWebhook(quote)) channels.push("webhook");
 
   if (channels.length === 0) {

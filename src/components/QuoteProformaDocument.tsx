@@ -153,39 +153,79 @@ export function QuoteProformaDocument({
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 print:max-w-none print:p-0">
       {/* Status Banner + Action Bar (hidden when printing) */}
-      <div className="mb-6 flex flex-col gap-4 rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-          <div>
-            <p className="font-display text-sm font-bold text-ink">
-              Proforma request registered — Ref{" "}
-              <span className="font-mono text-emerald-800">{confirmation.quoteReference}</span>
-            </p>
-            <p className="mt-0.5 text-xs text-muted">
-              Our Gisozi procurement desk will verify stock and return an itemised RWF &amp; EBM
-              proforma within 2 business hours.
-            </p>
+      <div className="mb-5 overflow-hidden rounded-lg border border-emerald-200 bg-white shadow-subtle print:hidden">
+        <div className="flex flex-col gap-4 bg-emerald-50/80 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+            <div>
+              <p className="font-display text-base font-bold text-ink">
+                Quote request sent — Ref{" "}
+                <span className="font-mono text-emerald-800">{confirmation.quoteReference}</span>
+              </p>
+              <p className="mt-0.5 text-xs text-muted">
+                Received by our Gisozi procurement desk ({SITE_CONFIG.email}). Expect your itemised
+                RWF &amp; EBM proforma within <strong className="text-ink">2 business hours</strong>.
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <a
+              href={whatsappConfirmedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp btn-sm"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              Fast-Track WhatsApp
+            </a>
+            <button type="button" onClick={() => window.print()} className="btn btn-dark btn-sm">
+              <Printer className="h-3.5 w-3.5" />
+              Print / Save PDF
+            </button>
+            <button type="button" onClick={handleExportCsv} className="btn btn-outline btn-sm">
+              <Download className="h-3.5 w-3.5" />
+              CSV
+            </button>
           </div>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
-          <button type="button" onClick={() => window.print()} className="btn btn-dark btn-sm">
-            <Printer className="h-3.5 w-3.5" />
-            Print / Save PDF
-          </button>
-          <button type="button" onClick={handleExportCsv} className="btn btn-outline btn-sm">
-            <Download className="h-3.5 w-3.5" />
-            Export CSV
-          </button>
-          <a
-            href={whatsappConfirmedUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-whatsapp btn-sm"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            Fast-Track WhatsApp
-          </a>
-        </div>
+
+        {/* 3-Step Delivery & Pricing Timeline */}
+        <ol className="grid grid-cols-1 divide-y divide-line border-t border-emerald-100 text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <li className="flex items-start gap-2.5 px-4 py-3">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white">
+              <Check className="h-3 w-3" />
+            </span>
+            <div>
+              <p className="font-display font-bold text-ink">1. Request Received</p>
+              <p className="mt-0.5 text-muted">
+                Schedule{attachments.length > 0 ? ` + ${attachments.length} attached file(s)` : ""}{" "}
+                emailed to our Gisozi counter.
+              </p>
+            </div>
+          </li>
+          <li className="flex items-start gap-2.5 bg-paper/60 px-4 py-3">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-[10px] font-bold text-white">
+              2
+            </span>
+            <div>
+              <p className="font-display font-bold text-ink">2. Stock &amp; RWF Proforma</p>
+              <p className="mt-0.5 text-muted">
+                We confirm stock, bulk rates &amp; transport within 2 business hours.
+              </p>
+            </div>
+          </li>
+          <li className="flex items-start gap-2.5 px-4 py-3">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-white font-mono text-[10px] font-bold text-muted">
+              3
+            </span>
+            <div>
+              <p className="font-display font-bold text-ink">3. Approve &amp; Dispatch</p>
+              <p className="mt-0.5 text-muted">
+                Same-day Kigali truck, next-day upcountry, or direct Gisozi yard loading.
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
 
       {/* Printable Official A4 Document */}
@@ -227,10 +267,13 @@ export function QuoteProformaDocument({
                   type="button"
                   onClick={handleCopyReference}
                   aria-label="Copy quote reference"
-                  className="cursor-pointer rounded p-1 text-muted transition-colors hover:bg-concrete hover:text-ink print:hidden"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-concrete hover:text-ink print:hidden"
                 >
                   {copiedRef ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-700" />
+                      <span className="text-emerald-700">Copied</span>
+                    </>
                   ) : (
                     <ClipboardCopy className="h-3.5 w-3.5" />
                   )}
@@ -462,50 +505,49 @@ export function QuoteProformaDocument({
             </div>
           ) : null}
 
-          {/* Attached BOQ Files Handoff */}
+          {/* Attached BOQ Files Confirmation */}
           {attachments.length > 0 ? (
-            <div className="mt-5 rounded-md border border-line border-l-4 border-l-brand bg-paper p-4">
+            <div className="mt-5 rounded-md border border-emerald-200 border-l-4 border-l-emerald-600 bg-emerald-50/40 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-display text-sm font-bold text-ink">
                   Attached BOQ / Drawing Files ({attachments.length})
                 </h4>
-                <span className="font-mono text-xs font-semibold text-muted">
-                  Ref: {confirmation.quoteReference}
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
+                  <Check className="h-3 w-3" />
+                  Delivered with your quote email
                 </span>
               </div>
-              <ul className="mt-2 space-y-1 text-xs text-muted">
+              <ul className="mt-2 space-y-1 text-xs text-ink/80">
                 {attachments.map((file) => (
                   <li key={file.name} className="font-mono">
                     • {file.name} ({Math.max(1, Math.round(file.size / 1024))} KB)
                   </li>
                 ))}
               </ul>
-              <div className="mt-3 flex flex-wrap items-center gap-3 print:hidden">
+              <div className="mt-3 flex flex-wrap items-center gap-2.5 print:hidden">
                 <button
                   type="button"
                   onClick={handleShareFiles}
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-outline btn-sm"
                 >
                   <Share2 className="h-3.5 w-3.5" />
-                  Share Files
+                  Also Share Copy
                 </button>
                 <a href={mailtoHref} className="btn btn-outline btn-sm">
                   <Mail className="h-3.5 w-3.5" />
-                  Email Attachments
+                  Send Extra Files by Email
                 </a>
               </div>
-              <p
-                className={`mt-2 text-xs print:hidden ${
-                  shareFallback ? "font-semibold text-ink" : "text-muted"
-                }`}
-              >
-                Include reference <span className="font-mono font-semibold">{confirmation.quoteReference}</span>{" "}
-                when emailing{" "}
-                <a href={mailtoHref} className="font-mono underline decoration-brand">
-                  {SITE_CONFIG.email}
-                </a>{" "}
-                or messaging WhatsApp <span className="font-mono">{SITE_CONFIG.phoneDisplay}</span>.
-              </p>
+              {shareFallback ? (
+                <p className="mt-2 text-xs font-medium text-ink print:hidden">
+                  Mention ref <span className="font-mono font-semibold">{confirmation.quoteReference}</span>{" "}
+                  if sending additional files to{" "}
+                  <a href={mailtoHref} className="font-mono underline decoration-brand">
+                    {SITE_CONFIG.email}
+                  </a>{" "}
+                  or WhatsApp <span className="font-mono">{SITE_CONFIG.phoneDisplay}</span>.
+                </p>
+              ) : null}
             </div>
           ) : null}
 

@@ -201,4 +201,59 @@ describe("POST /api/quotes", () => {
     const blocked = await POST(makeRequest(goodBody, { ip }));
     expect(blocked.headers.get("Retry-After")).toMatch(/^\d+$/);
   });
+
+  it("accepts multipart/form-data with BOQ file attachments and passes them to SMTP", async () => {
+    vi.stubEnv("SMTP_USER", "isangehardware@gmail.com");
+    vi.stubEnv("SMTP_PASS", "abcd efgh ijkl mnop");
+    vi.stubEnv("QUOTE_TO_EMAIL", "isangehardware@gmail.com");
+
+    const sendMail = vi.fn().mockResolvedValue({ messageId: "<att@gmail.com>" });
+    const close = vi.fn();
+    vi.spyOn(nodemailer, "createTransport").mockReturnValue({
+      sendMail,
+      close,
+    } as unknown as ReturnType<typeof nodemailer.createTransport>);
+
+    const formData = new FormData();
+    formData.append(
+      "payload",
+      JSON.stringify({
+        fullName: "Alice Mukamana",
+        phone: "+250791961509",
+        deliveryLocation: "Kibagabaga, Kigali",
+        items: [],
+        customItems: [],
+      }),
+    );
+    formData.append(
+      "files",
+      new File(["item,qty\ncement,50\n"], "site-boq.csv", { type: "text/csv" }),
+    );
+
+    const req = new Request("http://localhost/api/quotes", {
+      method: "POST",
+      headers: { "x-real-ip": "198.51.100.250" },
+      body: formData,
+    });
+    const response = await POST(req);
+    expect(response.status).toBe(201);
+    expect(sendMail).toHaveBeenCalledTimes(1);
+    expect(sendMail.mock.calls[0][0].attachments).toHaveLength(1);
+    expect(sendMail.mock.calls[0][0].attachments[0].filename).toBe("site-boq.csv");
+  });
+
+  it("rejects disallowed file extensions in multipart uploads", async () => {
+    const formData = new FormData();
+    formData.append("payload", JSON.stringify(goodBody));
+    formData.append("files", new File(["bad"], "malware.exe", { type: "application/octet-stream" }));
+
+    const req = new Request("http://localhost/api/quotes", {
+      method: "POST",
+      headers: { "x-real-ip": "198.51.100.251" },
+      body: formData,
+    });
+    const response = await POST(req);
+    expect(response.status).toBe(400);
+    expect((await response.json()).error).toMatch(/Unsupported file type/i);
+  });
 });
