@@ -45,12 +45,19 @@ const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 
 const YARD_PICKUP_LABEL = "Yard Pickup — Isange Depot (Gisozi)";
 
-const DELIVERY_AREAS = [
-  "Gasabo — Gisozi / Kagugu / Kacyiru",
-  "Gasabo — Kimironko / Kibagabaga / Nyarutarama",
-  "Nyarugenge — CBD / Muhima / Nyamirambo",
-  "Kicukiro — Kagarama / Niboye / Kanombe / Masaka",
-  "Upcountry — Musanze / Rubavu / Huye / Rwamagana / Bugesera",
+const DELIVERY_SUGGESTIONS = [
+  "Gisozi, Kigali",
+  "Kacyiru, Kigali",
+  "Kimironko, Kigali",
+  "Kibagabaga, Kigali",
+  "Nyarutarama, Kigali",
+  "Kicukiro, Kigali",
+  "Nyarugenge / CBD",
+  "Nyamata (Bugesera)",
+  "Musanze",
+  "Huye",
+  "Rubavu",
+  "Rwamagana",
 ];
 
 const TRUCK_ACCESS_OPTIONS = [
@@ -128,7 +135,7 @@ export function QuoteFormClient() {
   const [fulfillmentMethod, setFulfillmentMethod] = useState<"Site Delivery" | "Gisozi Yard Pickup">(
     "Site Delivery",
   );
-  const [deliveryZone, setDeliveryZone] = useState(DELIVERY_AREAS[0]);
+  const [deliveryZone, setDeliveryZone] = useState("");
   const [truckAccess, setTruckAccess] = useState(TRUCK_ACCESS_OPTIONS[0]);
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0]);
   const [paymentPreference, setPaymentPreference] = useState(PAYMENT_PREFERENCES[0]);
@@ -155,7 +162,7 @@ export function QuoteFormClient() {
   const [confirmClearList, setConfirmClearList] = useState(false);
 
   const effectiveDeliveryLocation =
-    fulfillmentMethod === "Gisozi Yard Pickup" ? YARD_PICKUP_LABEL : deliveryZone;
+    fulfillmentMethod === "Gisozi Yard Pickup" ? YARD_PICKUP_LABEL : deliveryZone.trim();
 
   // Hydrate saved draft + calculator query parameter
   useEffect(() => {
@@ -174,7 +181,7 @@ export function QuoteFormClient() {
         ) {
           setFulfillmentMethod(parsed.fulfillmentMethod);
         }
-        if (typeof parsed.deliveryZone === "string" && DELIVERY_AREAS.includes(parsed.deliveryZone)) {
+        if (typeof parsed.deliveryZone === "string") {
           setDeliveryZone(parsed.deliveryZone);
         }
         if (
@@ -388,7 +395,7 @@ export function QuoteFormClient() {
     setPhone("");
     setEmail("");
     setFulfillmentMethod("Site Delivery");
-    setDeliveryZone(DELIVERY_AREAS[0]);
+    setDeliveryZone("");
     setTruckAccess(TRUCK_ACCESS_OPTIONS[0]);
     setProjectType(PROJECT_TYPES[0]);
     setPaymentPreference(PAYMENT_PREFERENCES[0]);
@@ -411,7 +418,7 @@ export function QuoteFormClient() {
       companyName.trim() ? `Company: ${companyName.trim()}` : null,
       tinNumber.trim() ? `RRA TIN: ${tinNumber.trim()}` : null,
       phone.trim() ? `Phone: ${phone.trim()}` : null,
-      `Fulfillment: ${fulfillmentMethod} — ${effectiveDeliveryLocation}`,
+      `Fulfillment: ${fulfillmentMethod}${effectiveDeliveryLocation ? ` — ${effectiveDeliveryLocation}` : ""}`,
       fulfillmentMethod === "Site Delivery" ? `Vehicle / Access: ${truckAccess}` : null,
       `Project: ${projectType}`,
       `Payment: ${paymentPreference}`,
@@ -450,6 +457,11 @@ export function QuoteFormClient() {
 
     if (!fullName.trim() || !phone.trim()) {
       setErrorMessage("Please enter your full name and phone / WhatsApp number.");
+      return;
+    }
+
+    if (fulfillmentMethod === "Site Delivery" && !effectiveDeliveryLocation) {
+      setErrorMessage("Please enter your delivery site, sector, or district.");
       return;
     }
 
@@ -1267,23 +1279,40 @@ export function QuoteFormClient() {
 
                 {fulfillmentMethod === "Site Delivery" ? (
                   <>
-                    <div>
+                    <div className="sm:col-span-2">
                       <label htmlFor="deliveryLocation" className="label">
-                        Delivery Zone *
+                        Delivery Site / Location *
                       </label>
-                      <select
+                      <input
                         id="deliveryLocation"
                         name="deliveryLocation"
+                        type="text"
+                        required
+                        maxLength={120}
                         value={deliveryZone}
                         onChange={(e) => setDeliveryZone(e.target.value)}
+                        placeholder="Enter exact sector, street, landmark, or district (e.g. Kibagabaga KG 312 St, Nyamata…)"
                         className="input mt-1.5"
-                      >
-                        {DELIVERY_AREAS.map((area) => (
-                          <option key={area} value={area}>
-                            {area}
-                          </option>
-                        ))}
-                      </select>
+                      />
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {DELIVERY_SUGGESTIONS.map((place) => {
+                          const selected = deliveryZone.trim().toLowerCase() === place.toLowerCase();
+                          return (
+                            <button
+                              key={place}
+                              type="button"
+                              onClick={() => setDeliveryZone(place)}
+                              className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                                selected
+                                  ? "border-ink bg-ink text-white"
+                                  : "border-line bg-paper text-muted hover:border-ink hover:text-ink"
+                              }`}
+                            >
+                              {place}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
 
                     <div>
@@ -1424,7 +1453,7 @@ export function QuoteFormClient() {
                     {fulfillmentMethod}
                   </dt>
                   <dd className="mt-0.5 text-xs font-semibold text-ink">
-                    {effectiveDeliveryLocation}
+                    {effectiveDeliveryLocation || "Enter delivery site in Step 03"}
                   </dd>
                 </div>
               </dl>
