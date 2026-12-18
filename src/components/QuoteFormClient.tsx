@@ -1307,7 +1307,7 @@ export function QuoteFormClient() {
                   </>
                 ) : null}
 
-                <div>
+                <div className="min-w-0">
                   <label htmlFor="neededByDate" className="label">
                     Target Site Delivery / Pickup Date
                   </label>
@@ -1317,7 +1317,7 @@ export function QuoteFormClient() {
                     type="date"
                     value={neededByDate}
                     onChange={(e) => setNeededByDate(e.target.value)}
-                    className="input mt-1.5"
+                    className="input mt-1.5 block w-full min-w-0 max-w-full appearance-none"
                   />
                 </div>
 

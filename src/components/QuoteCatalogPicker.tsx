@@ -120,23 +120,23 @@ export function QuoteCatalogPicker() {
                 return (
                   <li
                     key={product.id}
-                    className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 sm:flex-nowrap"
+                    className="flex flex-col gap-2.5 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded border border-line bg-concrete">
+                      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded border border-line bg-concrete">
                         <Image
                           src={product.image}
                           alt={product.name}
                           fill
-                          sizes="40px"
+                          sizes="44px"
                           className="object-cover"
                         />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="line-clamp-2 text-sm font-semibold leading-snug text-ink">
                           {product.name}
                         </p>
-                        <p className="font-mono text-[11px] text-muted">
+                        <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
                           {product.sku} · per {product.unit}
                           {inQty > 0 ? (
                             <span className="ml-2 font-semibold text-emerald-700">
@@ -147,7 +147,7 @@ export function QuoteCatalogPicker() {
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex shrink-0 items-center justify-end gap-2 pl-14 sm:pl-0">
                       <input
                         type="number"
                         min={1}
@@ -162,7 +162,7 @@ export function QuoteCatalogPicker() {
                       <button
                         type="button"
                         onClick={() => handleAdd(product.id)}
-                        className={`btn btn-sm h-9 px-3 ${added ? "bg-emerald-700 text-white" : "btn-dark"}`}
+                        className={`btn btn-sm h-9 px-3.5 ${added ? "bg-emerald-700 text-white" : "btn-dark"}`}
                       >
                         {added ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
                         <span>{added ? "Added" : "Add"}</span>

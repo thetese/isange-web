@@ -1,12 +1,21 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import { ClipboardList, MessageCircle, Phone } from "lucide-react";
 import { useQuoteCart } from "@/context/QuoteCartContext";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
+const HIDDEN_ON = ["/quote"];
+
 export function MobileActionBar() {
+  const pathname = usePathname();
   const { distinctItems, openDrawer } = useQuoteCart();
+
+  if (HIDDEN_ON.some((path) => pathname.startsWith(path))) {
+    return null;
+  }
+
   const whatsappHref = buildWhatsAppUrl(
     "Hello Isange Hardware, I would like to inquire about hardware supplies and pricing.",
   );
