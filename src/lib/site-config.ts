@@ -1,6 +1,8 @@
 export const SITE_CONFIG = {
   name: "Isange Hardware",
   legalName: "Isange Hardware Ltd",
+  url: "https://www.isangehardware.com",
+  ogImage: "/images/shop-cement-delivery-truck.webp",
   tagline: "Industrial Hardware, Building Materials & Contractor Supply",
   location: "Gisozi, Gasabo District, Kigali, Rwanda",
   landmark: "Gisozi Hardware Zone • KG 14 Ave (Near ULK)",

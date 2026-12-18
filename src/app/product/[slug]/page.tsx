@@ -31,9 +31,34 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) {
     return { title: "Product Not Found" };
   }
+  const title = `${product.name} (${product.sku})`;
+  const description = `${product.shortDescription} Request an itemised quote per ${product.unit} from Isange Hardware, Kigali.`;
+  const canonicalPath = `/product/${product.slug}`;
+
   return {
-    title: `${product.name} (${product.sku})`,
-    description: `${product.shortDescription} Request an itemised quote per ${product.unit} from Isange Hardware, Kigali.`,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "website",
+      url: canonicalPath,
+      title: `${title} | Isange Hardware — Kigali, Rwanda`,
+      description,
+      images: [
+        {
+          url: product.image,
+          alt: product.name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Isange Hardware — Kigali, Rwanda`,
+      description,
+      images: [product.image],
+    },
   };
 }
 
@@ -62,8 +87,60 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         ? "bg-brand text-white"
         : "bg-ink text-white";
 
+  const productUrl = `${SITE_CONFIG.url}/product/${product.slug}`;
+  const breadcrumbItems = [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+    { "@type": "ListItem", position: 2, name: "Catalog", item: `${SITE_CONFIG.url}/catalog` },
+    ...(category
+      ? [
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: category.title,
+            item: `${SITE_CONFIG.url}/catalog?category=${category.slug}`,
+          },
+          { "@type": "ListItem", position: 4, name: product.name, item: productUrl },
+        ]
+      : [{ "@type": "ListItem", position: 3, name: product.name, item: productUrl }]),
+  ];
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": `${productUrl}#product`,
+        name: product.name,
+        sku: product.sku,
+        url: productUrl,
+        image: `${SITE_CONFIG.url}${product.image}`,
+        description: product.shortDescription,
+        brand: {
+          "@type": "Brand",
+          name: product.brand,
+        },
+        ...(category ? { category: category.title } : {}),
+        additionalProperty: product.specs.map((spec) => ({
+          "@type": "PropertyValue",
+          name: spec.label,
+          value: spec.value,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbItems,
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Breadcrumb Bar */}
       <div className="border-b border-line bg-paper print:hidden">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">

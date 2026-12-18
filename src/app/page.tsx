@@ -168,8 +168,47 @@ export default function HomePage() {
     "Hello Isange Hardware, I have a contractor Bill of Quantities (BOQ) to quote for a construction project.",
   );
 
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_CONFIG.url}/#website`,
+        url: SITE_CONFIG.url,
+        name: SITE_CONFIG.legalName,
+        publisher: { "@id": `${SITE_CONFIG.url}/#store` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE_CONFIG.url}/catalog?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_CONFIG.url}/#faq`,
+        mainEntity: CONTRACTOR_FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* 1. Full-Bleed Architectural Hero — All 3 Yard Videos */}
       <section className="relative overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute inset-0">

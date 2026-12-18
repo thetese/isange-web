@@ -5,11 +5,36 @@ import { ArrowRight } from "lucide-react";
 import { CatalogClient } from "@/components/CatalogClient";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductCardSkeleton, Skeleton } from "@/components/ui/Skeleton";
+import { SITE_CONFIG } from "@/lib/site-config";
+
+const CATALOG_TITLE = "Hardware Product Catalog";
+const CATALOG_DESCRIPTION =
+  "Browse cement, deformed rebar, Bosch & Makita power tools, PPR plumbing, electrical cables, paints, and roofing hardware in RWF from Isange Hardware, Kigali.";
 
 export const metadata: Metadata = {
-  title: "Hardware Product Catalog",
-  description:
-    "Browse cement, deformed rebar, Bosch & Makita power tools, PPR plumbing, electrical cables, paints, and roofing hardware in RWF from Isange Hardware, Kigali.",
+  title: CATALOG_TITLE,
+  description: CATALOG_DESCRIPTION,
+  alternates: {
+    canonical: "/catalog",
+  },
+  openGraph: {
+    type: "website",
+    url: "/catalog",
+    title: `${CATALOG_TITLE} | Isange Hardware — Kigali, Rwanda`,
+    description: CATALOG_DESCRIPTION,
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        alt: "Isange Hardware Product Catalog — Kigali, Rwanda",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${CATALOG_TITLE} | Isange Hardware — Kigali, Rwanda`,
+    description: CATALOG_DESCRIPTION,
+    images: [SITE_CONFIG.ogImage],
+  },
 };
 
 function CatalogFallback() {
