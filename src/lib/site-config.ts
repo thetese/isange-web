@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   ogImage: "/images/shop-cement-delivery-truck.webp",
   tagline: "Industrial Hardware, Building Materials & Contractor Supply",
   location: "Gisozi, Gasabo District, Kigali, Rwanda",
-  landmark: "Gisozi Hardware Zone • KG 14 Ave (Near ULK)",
+  landmark: "Gisozi Hardware Zone • KG 667 St",
   phoneDisplay: "+250 791 961 509",
   phoneHref: "tel:+250791961509",
   whatsappNumber: "250791961509",

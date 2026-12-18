@@ -109,7 +109,7 @@ const hardwareStoreJsonLd = {
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "KG 14 Ave, Gisozi (Near ULK)",
+    streetAddress: "KG 667 St, Gisozi",
     addressLocality: "Kigali",
     addressRegion: "Gasabo",
     addressCountry: "RW",

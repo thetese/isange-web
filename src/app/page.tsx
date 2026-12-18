@@ -97,7 +97,7 @@ const VALUE_PROPS = [
     icon: Truck,
     title: "Direct yard pickup or delivery",
     description:
-      "Load your own truck at KG 14 Ave or schedule same-day Kigali and next-day upcountry flatbeds.",
+      "Load your own truck at KG 667 St, Gisozi or schedule same-day Kigali and next-day upcountry flatbeds.",
   },
   {
     num: "04",

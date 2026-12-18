@@ -1237,7 +1237,7 @@ export function QuoteFormClient() {
                             : "text-muted"
                         }`}
                       >
-                        Load directly at KG 14 Ave (Near ULK)
+                        Load directly at KG 667 St, Gisozi
                       </p>
                     </div>
                   </button>
