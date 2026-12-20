@@ -146,6 +146,13 @@ const hardwareStoreJsonLd = {
       areaServed: "RW",
       availableLanguage: ["en", "fr", "rw"],
     },
+    {
+      "@type": "ContactPoint",
+      telephone: SITE_CONFIG.secondaryPhoneDisplay,
+      contactType: "customer service",
+      areaServed: "RW",
+      availableLanguage: ["en", "fr", "rw"],
+    },
   ],
 };
 

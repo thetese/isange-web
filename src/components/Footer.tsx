@@ -107,11 +107,19 @@ export function Footer() {
                   <span className="block text-xs text-white/55">{SITE_CONFIG.landmark}</span>
                 </span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-white/50" />
-                <a href={SITE_CONFIG.phoneHref} className="font-mono hover:text-white">
-                  {SITE_CONFIG.phoneDisplay}
-                </a>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-white/50" />
+                <div>
+                  <a href={SITE_CONFIG.phoneHref} className="block font-mono hover:text-white">
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
+                  <a
+                    href={SITE_CONFIG.secondaryPhoneHref}
+                    className="block font-mono text-xs text-white/60 hover:text-white"
+                  >
+                    {SITE_CONFIG.secondaryPhoneDisplay}
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-white/50" />

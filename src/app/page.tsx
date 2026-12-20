@@ -663,6 +663,12 @@ export default function HomePage() {
                         {SITE_CONFIG.phoneDisplay}
                       </a>
                       <a
+                        href={SITE_CONFIG.secondaryPhoneHref}
+                        className="font-mono text-muted hover:text-ink"
+                      >
+                        {SITE_CONFIG.secondaryPhoneDisplay}
+                      </a>
+                      <a
                         href={`mailto:${SITE_CONFIG.email}`}
                         className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
                       >

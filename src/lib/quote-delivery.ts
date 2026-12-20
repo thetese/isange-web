@@ -183,7 +183,7 @@ function renderQuoteEmailHtml(
         ${notesHtml}
         <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
           ${escapeHtml(SITE_CONFIG.legalName)} · ${escapeHtml(SITE_CONFIG.landmark)}<br/>
-          Phone / WhatsApp: ${escapeHtml(SITE_CONFIG.phoneDisplay)} · Email: ${escapeHtml(SITE_CONFIG.email)}
+          Phone / WhatsApp: ${escapeHtml(SITE_CONFIG.phoneDisplay)} · Alt: ${escapeHtml(SITE_CONFIG.secondaryPhoneDisplay)} · Email: ${escapeHtml(SITE_CONFIG.email)}
         </p>
       </div>
     </div>`;

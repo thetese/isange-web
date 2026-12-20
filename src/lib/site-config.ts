@@ -8,6 +8,8 @@ export const SITE_CONFIG = {
   landmark: "Gisozi Hardware Zone • KG 667 St",
   phoneDisplay: "+250 791 961 509",
   phoneHref: "tel:+250791961509",
+  secondaryPhoneDisplay: "+250 786 361 717",
+  secondaryPhoneHref: "tel:+250786361717",
   whatsappNumber: "250791961509",
   email: "isangehardware@gmail.com",
   hoursWeekday: "Mon – Sat: 7:30 AM – 6:30 PM",

@@ -246,7 +246,8 @@ export function QuoteProformaDocument({
                 <p>{SITE_CONFIG.location}</p>
                 <p>{SITE_CONFIG.landmark}</p>
                 <p className="font-mono text-ink">
-                  {SITE_CONFIG.phoneDisplay} · {SITE_CONFIG.email}
+                  {SITE_CONFIG.phoneDisplay} / {SITE_CONFIG.secondaryPhoneDisplay} ·{" "}
+                  {SITE_CONFIG.email}
                 </p>
               </div>
             </div>
