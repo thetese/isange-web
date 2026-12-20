@@ -43,11 +43,7 @@ const DEFAULT_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   icons: {
-    icon: [
-      { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/icon.png", type: "image/png", sizes: "256x256" },
-    ],
-    shortcut: "/favicon.ico",
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }],
     apple: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }],
   },
   title: {
