@@ -42,6 +42,9 @@ const DEFAULT_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  verification: {
+    google: "U_IWuLai7AjQc7Gdlxce1Z1KNsrwFNXQz1Q4joGreC4",
+  },
   icons: {
     icon: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }],
     apple: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }],
