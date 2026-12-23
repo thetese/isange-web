@@ -104,30 +104,26 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       : [{ "@type": "ListItem", position: 3, name: product.name, item: productUrl }]),
   ];
 
-  const productJsonLd = {
+  const pageJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": `${productUrl}#product`,
-        name: product.name,
-        sku: product.sku,
+        "@type": "ItemPage",
+        "@id": `${productUrl}#webpage`,
         url: productUrl,
-        image: `${SITE_CONFIG.url}${product.image}`,
+        name: `${product.name} (${product.sku})`,
         description: product.shortDescription,
-        brand: {
-          "@type": "Brand",
-          name: product.brand,
+        isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.url}${product.image}`,
+          caption: product.name,
         },
-        ...(category ? { category: category.title } : {}),
-        additionalProperty: product.specs.map((spec) => ({
-          "@type": "PropertyValue",
-          name: spec.label,
-          value: spec.value,
-        })),
+        breadcrumb: { "@id": `${productUrl}#breadcrumb` },
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${productUrl}#breadcrumb`,
         itemListElement: breadcrumbItems,
       },
     ],
@@ -138,7 +134,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(pageJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       {/* Breadcrumb Bar */}
