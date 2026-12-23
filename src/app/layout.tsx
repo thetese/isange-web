@@ -47,11 +47,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", type: "image/x-icon", sizes: "256x256" },
-      { url: "/icon.png", type: "image/png", sizes: "256x256" },
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
     ],
     shortcut: "/favicon.ico",
-    apple: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }],
+    apple: [{ url: "/icon.png", type: "image/png", sizes: "192x192" }],
   },
   title: {
     default: DEFAULT_TITLE,
